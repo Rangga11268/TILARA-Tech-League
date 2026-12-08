@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>TILARA — Inclusive Access &amp; Verified T</title>
+  <!-- Open-access bridge wings forming the T crossbar (Emerald #10B981) -->
+  <path fill="#10B981" d="M24 84 L52 56 L128 96 L204 56 L232 84 L128 136 Z"/>
+  <!-- Focus / human head node centered above the bridge (#10B981) -->
+  <circle cx="128" cy="48" r="20" fill="#10B981"/>
+  <!-- Grounded T pillar with 45-degree verified cut (Deep Ink #0F172A) -->
+  <path fill="#0F172A" d="M106 136 H150 V220 L106 176 Z"/>
+</svg>

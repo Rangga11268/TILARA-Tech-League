@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>TILARA — Sliced T Monolith v3</title>
+  <!-- Bold top bar with 45-degree negative-space slice (#10B981) -->
+  <path fill="#10B981" d="M28 48 H228 L188 88 H28 Z"/>
+  <!-- Separated lower stem with matching 45-degree bevel (#0F172A) -->
+  <path fill="#0F172A" d="M104 108 H152 V212 L104 164 Z"/>
+</svg>

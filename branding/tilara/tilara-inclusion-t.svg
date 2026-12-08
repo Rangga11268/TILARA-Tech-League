@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>TILARA — Inclusive Focus T</title>
+  <!-- Centered focal/human node (#10B981) -->
+  <circle cx="128" cy="48" r="24" fill="#10B981"/>
+  <!-- Chunky 1:1 T with subtle open-arms cradle crossbar (#0F172A) -->
+  <path fill="#0F172A" d="M24 56 C24 96 68 112 128 112 C188 112 232 96 232 56 L232 96 C232 132 192 148 158 152 V224 H98 V152 C64 148 24 132 24 96 Z"/>
+</svg>

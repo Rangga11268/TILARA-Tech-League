@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TILARA — Pitch Deck Tech League GDGoC IPB</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --surface: #131a2a;
+      --surface-2: #1a2338;
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --blue: #4285f4;
+      --green: #34a853;
+      --yellow: #fbbc05;
+      --red: #ea4335;
+      --accent: #38bdf8;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+    }
+
+    .progress-bar {
+      position: fixed;
+      top: 0; left: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--blue), var(--green), var(--yellow), var(--red));
+      transition: width 0.3s ease;
+      z-index: 100;
+    }
+
+    .slide-deck {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      margin: auto;
+    }
+
+    @media (min-width: 900px) {
+      .slide-deck {
+        max-width: calc(100vh * 16 / 9);
+        max-height: calc(100vw * 9 / 16);
+        position: absolute;
+        inset: 0;
+      }
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 48px 64px 72px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(8px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+      background: radial-gradient(circle at top right, rgba(66, 133, 244, 0.12), transparent 45%),
+                  radial-gradient(circle at bottom left, rgba(52, 168, 83, 0.08), transparent 40%),
+                  var(--bg);
+    }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 6px 14px;
+      border-radius: 999px;
+      width: fit-content;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(36px, 5.2vw, 68px);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin-bottom: 18px;
+    }
+
+    h2 {
+      font-size: clamp(26px, 3.4vw, 44px);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+      margin-bottom: 24px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #60a5fa, #34d399);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      font-size: clamp(16px, 1.8vw, 22px);
+      color: var(--muted);
+      line-height: 1.5;
+      max-width: 780px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      width: 100%;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      width: 100%;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      width: 100%;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card.highlight {
+      border-color: rgba(56, 189, 248, 0.45);
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.08), var(--surface));
+    }
+
+    .card-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .card-desc {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .stat {
+      font-size: clamp(30px, 3.5vw, 48px);
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      width: fit-content;
+    }
+    .badge-red { background: rgba(234, 67, 53, 0.16); color: #fca5a5; }
+    .badge-green { background: rgba(52, 168, 83, 0.18); color: #86efac; }
+    .badge-yellow { background: rgba(251, 188, 5, 0.18); color: #fde047; }
+    .badge-blue { background: rgba(66, 133, 244, 0.18); color: #93c5fd; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      font-size: 14px;
+    }
+
+    th, td {
+      padding: 13px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--surface-2);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    .flow {
+      display: flex;
+      align-items: stretch;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .flow-step {
+      flex: 1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      position: relative;
+    }
+
+    .flow-num {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .code-box {
+      background: #070a12;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      font-family: 'JetBrains Mono', 'Fira Code', monospace;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .diff-del { color: #fca5a5; background: rgba(234, 67, 53, 0.12); display: block; padding: 2px 6px; border-radius: 4px; }
+    .diff-add { color: #86efac; background: rgba(52, 168, 83, 0.12); display: block; padding: 2px 6px; border-radius: 4px; margin-top: 4px; }
+
+    .nav-bar {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: rgba(19, 26, 42, 0.9);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 999px;
+      z-index: 100;
+    }
+
+    .nav-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+
+    .nav-btn:hover { background: var(--blue); }
+
+    .slide-counter {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+      min-width: 56px;
+      text-align: center;
+    }
+
+    @media (max-width: 768px) {
+      .slide { padding: 28px 20px 72px; overflow-y: auto; justify-content: flex-start; }
+      .grid-2, .grid-3, .grid-4, .flow { grid-template-columns: 1fr; flex-direction: column; }
+    }
+
+    @media print {
+      body { overflow: visible; background: #0b0f19; }
+      .slide { position: relative; opacity: 1; visibility: visible; transform: none; page-break-after: always; height: 100vh; }
+      .nav-bar, .progress-bar { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<main class="slide-deck">
+
+  <!-- SLIDE 1: COVER -->
+  <section class="slide active">
+    <div class="tag">Tech League GDGoC IPB • Software Development • #AgenticEra</div>
+    <h1><span class="gradient-text">TILARA</span></h1>
+    <p class="subtitle" style="font-size: clamp(20px, 2.3vw, 28px); color: #f8fafc; font-weight: 600; margin-bottom: 14px;">
+      Find. Fix. Prove. — Autonomous Web Accessibility Engineering Agent
+    </p>
+    <p class="subtitle">
+      Aplikasi web berbasis AI Agent yang tidak hanya mendeteksi cacat aksesibilitas, tetapi menguji perilaku keyboard &amp; semantik visual, membuat patch kode otomatis, membuktikan nol regresi di sandbox, hingga siap disetujui developer.
+    </p>
+    <div style="margin-top: 28px; display: flex; gap: 12px; flex-wrap: wrap;">
+      <span class="badge badge-blue">Platform: Web App (Desktop-First, Responsive)</span>
+      <span class="badge badge-green">Core AI: Gemini Multimodal + Tool Calling</span>
+      <span class="badge badge-yellow">Verification: Playwright + axe-core</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: MASALAH NYATA -->
+  <section class="slide">
+    <div class="tag">01 • Masalah Nyata</div>
+    <h2>Menemukan Bug Aksesibilitas Saja <span class="gradient-text">Tidak Cukup</span></h2>
+    <div class="grid-3">
+      <div class="card">
+        <div class="stat">~57%</div>
+        <div class="card-title">Batas Scanner Statis</div>
+        <p class="card-desc">Tool otomatis seperti <code>axe-core</code> hanya mendeteksi ~50–57% masalah WCAG. Jebakan fokus keyboard (<i>focus trap</i>) dan label yang tidak bermakna sering lolos.</p>
+      </div>
+      <div class="card">
+        <div class="stat">Manual</div>
+        <div class="card-title">Beban Developer Tinggi</div>
+        <p class="card-desc">Setelah scan keluar daftar panjang error, developer tetap harus melacak elemen, menulis perbaikan ARIA/CSS, dan menguji ulang satu per satu.</p>
+      </div>
+      <div class="card">
+        <div class="stat">Tersisih</div>
+        <div class="card-title">Dampak ke Pengguna Disabilitas</div>
+        <p class="card-desc">Tunanetra, pengguna <i>keyboard-only</i>, dan penderita buta warna gagal memakai tombol, form, maupun navigasi layanan publik &amp; UMKM.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: POSISI KOMPETITOR -->
+  <section class="slide">
+    <div class="tag">02 • Validasi Pasar &amp; Diferensiasi</div>
+    <h2>Mengapa Solusi Saat Ini <span class="gradient-text">Masih Punya Celah</span></h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Kategori Solusi</th>
+          <th>Contoh</th>
+          <th>Keterbatasan Utama</th>
+          <th>Keunggulan TILARA</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>JS Overlay Widget</strong></td>
+          <td>AccessiBe, UserWay</td>
+          <td>Hanya menambal DOM sementara di browser; source code tetap rusak.</td>
+          <td>Memperbaiki kode sumber permanen + bukti patch.</td>
+        </tr>
+        <tr>
+          <td><strong>Audit Scanner</strong></td>
+          <td>Silktide, Accesstive</td>
+          <td>Berhenti di laporan masalah; tidak memperbaiki atau menguji ulang.</td>
+          <td>End-to-end: Find → Fix → Verify → Approve.</td>
+        </tr>
+        <tr>
+          <td><strong>AI IDE / PR Bot</strong></td>
+          <td>Cursor + Axe MCP, Copilot</td>
+          <td>Tidak menjalankan uji navigasi keyboard nyata &amp; tidak ada simulasi empati.</td>
+          <td>Playwright Keyboard Probe + Screen Reader Before/After.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- SLIDE 4: PLATFORM WEB-FIRST -->
+  <section class="slide">
+    <div class="tag">03 • Arsitektur Platform</div>
+    <h2>Berbasis <span class="gradient-text">Web App</span> — Mengapa Tidak Perlu Mobile App?</h2>
+    <div class="grid-2">
+      <div class="card highlight">
+        <span class="badge badge-blue">Keputusan Platform</span>
+        <div class="card-title">1 Web App Tajam + Cloud Playwright Worker</div>
+        <p class="card-desc">
+          • <strong>Workflow Developer Ada di Browser:</strong> Audit URL, inspeksi code diff, dan GitHub PR dilakukan di desktop.<br><br>
+          • <strong>Mesin Uji Butuh Chromium Penuh:</strong> Playwright + <code>axe-core</code> + simulasi tombol <code>Tab/Enter/Esc</code> berjalan di worker cloud.<br><br>
+          • <strong>Tetap Mobile-Responsive:</strong> UI tetap rapi dibuka di HP, dan agen bisa mengaudit tampilan <i>mobile viewport</i> sebuah website.
+        </p>
+      </div>
+      <div class="card">
+        <span class="badge badge-green">Dua Mode Input Fleksibel</span>
+        <div class="card-title">Bisa Demo URL Publik &amp; Repo GitHub</div>
+        <p class="card-desc">
+          <strong>1. Live URL Sandbox:</strong> Masukkan URL website mana saja (termasuk contoh dari juri saat Q&amp;A) → Worker menyalin DOM/CSS ke sandbox untuk diperbaiki &amp; diuji ulang dalam 15 detik.<br><br>
+          <strong>2. GitHub / Code Mode:</strong> Hubungkan repo atau tempel komponen React/HTML → Patch yang disetujui langsung dikirim sebagai Pull Request.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: 3 LAPIS PEMERIKSAAN AGENTIC -->
+  <section class="slide">
+    <div class="tag">04 • Inti #AgenticEra</div>
+    <h2>Investigasi 3 Lapis: <span class="gradient-text">Rule + Perilaku + Semantik</span></h2>
+    <div class="grid-3">
+      <div class="card">
+        <span class="badge badge-blue">Lapis 1 • Deterministik</span>
+        <div class="card-title">1. Structural Scan (axe-core)</div>
+        <p class="card-desc">Mendeteksi pelanggaran teknis WCAG 2.2 secara objektif: kontras warna &lt; 4.5:1, input form tanpa <code>&lt;label&gt;</code>, heading melompat, dan <code>alt</code> kosong.</p>
+      </div>
+      <div class="card">
+        <span class="badge badge-yellow">Lapis 2 • Interaktif</span>
+        <div class="card-title">2. Keyboard Journey Probe</div>
+        <p class="card-desc">Playwright menekan <code>Tab</code>, <code>Shift+Tab</code>, <code>Enter</code>, dan <code>Esc</code> untuk menemukan <i>focus trap</i> serta tombol palsu (<code>&lt;div onClick&gt;</code>) yang gagal diakses tanpa mouse.</p>
+      </div>
+      <div class="card highlight">
+        <span class="badge badge-green">Lapis 3 • Gemini Vision</span>
+        <div class="card-title">3. Semantic Quality Audit</div>
+        <p class="card-desc">Menangkap cacat yang lolos dari <code>axe-core</code>, seperti gambar dengan <code>alt="IMG_2026.jpg"</code> atau tombol ikon berlabel <code>"btn-1"</code>, lalu menulis label bermakna dari konteks visual.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: FEEL THE FIX -->
+  <section class="slide">
+    <div class="tag">05 • Fitur Pembeda Utama</div>
+    <h2><span class="gradient-text">"Feel the Fix"</span> — Bukan Sekadar Code Diff</h2>
+    <div class="grid-2">
+      <div class="card">
+        <span class="badge badge-red">Before (Rusak)</span>
+        <div class="card-title">Pengalaman Pengguna Disabilitas</div>
+        <div class="code-box">
+          <span class="diff-del">&lt;div onclick="addCart()"&gt;&lt;img src="s.jpg" alt="IMG_01.jpg"&gt;&lt;/div&gt;</span>
+        </div>
+        <p class="card-desc" style="margin-top: 8px;">
+          🔊 <strong>Screen Reader Audio:</strong> <i>"Gambar, IMG_01.jpg."</i> (Tidak terbaca sebagai tombol, tidak bisa ditekan via keyboard).
+        </p>
+      </div>
+      <div class="card highlight">
+        <span class="badge badge-green">After (Terbukti Lolos • 0 Regresi)</span>
+        <div class="card-title">Hasil Perbaikan + Verifikasi Sandbox</div>
+        <div class="code-box">
+          <span class="diff-add">&lt;button type="button" aria-label="Tambah ke keranjang" onclick="addCart()"&gt;<br>&nbsp;&nbsp;&lt;img src="s.jpg" alt="Sepatu lari biru tampak samping"&gt;<br>&lt;/button&gt;</span>
+        </div>
+        <p class="card-desc" style="margin-top: 8px;">
+          🔊 <strong>Screen Reader Audio:</strong> <i>"Tombol, Tambah ke keranjang. Gambar, Sepatu lari biru tampak samping."</i>
+        </p>
+      </div>
+    </div>
+    <p class="subtitle" style="margin-top: 16px; font-size: 15px;">
+      Dilengkapi <strong>Simulasi Buta Warna (Deuteranopia)</strong> &amp; <strong>Focus-Ring Overlay</strong> langsung di viewport Before/After.
+    </p>
+  </section>
+
+  <!-- SLIDE 7: WORKFLOW DEMO -->
+  <section class="slide">
+    <div class="tag">06 • Alur Kerja &amp; Live Demo</div>
+    <h2>5 Langkah End-to-End dalam <span class="gradient-text">Satu Workspace</span></h2>
+    <div class="flow">
+      <div class="flow-step">
+        <div class="flow-num">STEP 01</div>
+        <div class="card-title">Input Target</div>
+        <p class="card-desc">Masukkan URL website atau pilih repositori GitHub.</p>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">STEP 02</div>
+        <div class="card-title">Agent Trace</div>
+        <p class="card-desc">Pantau real-time: <code>axe-core</code> + Tab Probe + Gemini Vision.</p>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">STEP 03</div>
+        <div class="card-title">Surgical Patch</div>
+        <p class="card-desc">Agen menyusun patch kode minimal sesuai WCAG 2.2.</p>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">STEP 04</div>
+        <div class="card-title">Proof-Gate</div>
+        <p class="card-desc">Sandbox menguji ulang hingga skor naik &amp; 0 regresi visual.</p>
+      </div>
+      <div class="flow-step" style="border-color: rgba(52, 168, 83, 0.5);">
+        <div class="flow-num" style="color: var(--green);">STEP 05</div>
+        <div class="card-title">Human Approve</div>
+        <p class="card-desc">Developer dengar audio Before/After lalu klik <strong>Create PR</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 8: TECH STACK -->
+  <section class="slide">
+    <div class="tag">07 • Arsitektur Teknis</div>
+    <h2>Stack Modern yang <span class="gradient-text">Stabil untuk Final Daring</span></h2>
+    <div class="grid-4">
+      <div class="card">
+        <div class="card-title">Frontend UI</div>
+        <p class="card-desc"><strong>Next.js + Tailwind</strong><br>4-Panel Inspector, Diff Viewer, &amp; Web Speech API (Vercel).</p>
+      </div>
+      <div class="card">
+        <div class="card-title">Agent Worker</div>
+        <p class="card-desc"><strong>Node.js + TypeScript</strong><br>Playwright + <code>@axe-core/playwright</code> dalam Docker (Railway/Render).</p>
+      </div>
+      <div class="card">
+        <div class="card-title">AI Reasoning</div>
+        <p class="card-desc"><strong>Gemini API</strong><br>Multimodal Vision + Function Calling + Structured JSON Output.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">Data &amp; GitOps</div>
+        <p class="card-desc"><strong>Supabase + GitHub</strong><br>Riwayat audit, log trace agen, &amp; pembuatan PR otomatis.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 9: SCOPE MVP & ROADMAP 32 HARI -->
+  <section class="slide">
+    <div class="tag">08 • Rencana Eksekusi (5 Des – 6 Jan 2027)</div>
+    <h2>Scope MVP Terukur dalam <span class="gradient-text">32 Hari</span></h2>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">5 Target Perbaikan Kunci (MVP)</div>
+        <p class="card-desc">
+          1. Missing / meaningless <code>alt</code> text (Gemini Vision)<br>
+          2. Unlabeled icon buttons &amp; form inputs<br>
+          3. Low color contrast (penyesuaian token CSS 4.5:1)<br>
+          4. Non-semantic clickable <code>&lt;div&gt;</code> / keyboard trap<br>
+          5. Heading hierarchy &amp; missing <code>:focus-visible</code>
+        </p>
+      </div>
+      <div class="card">
+        <div class="card-title">Milestone Mingguan</div>
+        <p class="card-desc">
+          • <strong>7–9 Des:</strong> Daftar Early Bird &amp; setup Next.js + Playwright Worker<br>
+          • <strong>10–18 Des:</strong> Core Agent (<code>axe-core</code> + Tab Probe + Gemini Patch)<br>
+          • <strong>19–27 Des:</strong> UI 4-Panel, Sandbox Re-verify, Audio Screen Reader<br>
+          • <strong>28 Des – 4 Jan:</strong> GitHub PR export, Poster, Video Demo, Submit!
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 10: CLOSING -->
+  <section class="slide">
+    <div class="tag">09 • Penutup</div>
+    <h1>Bukan Sekadar <span class="gradient-text">Lolos Audit</span>,<br>Tapi Terbukti Setara.</h1>
+    <p class="subtitle">
+      <strong>TILARA</strong> menjembatani celah antara deteksi otomatis dan perbaikan nyata—mengubah standar aksesibilitas web yang rumit menjadi alur kerja agentic yang cepat, terverifikasi, dan manusiawi.
+    </p>
+    <div style="margin-top: 28px; display: flex; gap: 12px; flex-wrap: wrap;">
+      <span class="badge badge-green">Find • Fix • Prove</span>
+      <span class="badge badge-blue">Tech League GDGoC IPB 2026/2027</span>
+    </div>
+  </section>
+
+</main>
+
+<nav class="nav-bar" aria-label="Navigasi Slide">
+  <button class="nav-btn" id="prevBtn" aria-label="Slide sebelumnya">←</button>
+  <span class="slide-counter" id="slideCounter">1 / 10</span>
+  <button class="nav-btn" id="nextBtn" aria-label="Slide berikutnya">→</button>
+</nav>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const counter = document.getElementById('slideCounter');
+  const progressBar = document.getElementById('progressBar');
+  let current = 0;
+
+  function showSlide(index) {
+    current = (index + slides.length) % slides.length;
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    counter.textContent = `${current + 1} / ${slides.length}`;
+    progressBar.style.width = `${((current + 1) / slides.length) * 100}%`;
+  }
+
+  document.getElementById('prevBtn').addEventListener('click', () => showSlide(current - 1));
+  document.getElementById('nextBtn').addEventListener('click', () => showSlide(current + 1));
+
+  document.addEventListener('keydown', (e) => {
+    if (['ArrowRight', ' ', 'PageDown'].includes(e.key)) {
+      e.preventDefault();
+      showSlide(current + 1);
+    } else if (['ArrowLeft', 'PageUp'].includes(e.key)) {
+      e.preventDefault();
+      showSlide(current - 1);
+    }
+  });
+
+  showSlide(0);
+</script>
+</body>
+</html>

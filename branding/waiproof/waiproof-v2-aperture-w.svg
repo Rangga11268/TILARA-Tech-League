@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>WaiProof — Carved W Aperture</title>
+  <!-- Unboxed circle carved with 45-degree negative-space W channels (Stark x Linear style) -->
+  <path fill="#0F172A" fill-rule="evenodd" d="M128 28 A100 100 0 1 1 127.99 28 Z M52 84 L96 168 L128 112 L160 168 L204 84 L180 84 L156 132 L128 84 L100 132 L76 84 Z"/>
+</svg>

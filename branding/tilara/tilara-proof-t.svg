@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>TILARA — Verified Proof T</title>
+  <!-- Chunky 1:1 T monoblock with shield-bevel base & 45-deg proof cut (#0F172A + #10B981) -->
+  <path fill="#0F172A" d="M28 36 H228 V92 H160 V192 L128 224 L96 192 V92 H28 Z"/>
+  <!-- Crisp 45-degree negative-space / Emerald proof slice across junction -->
+  <path fill="#10B981" d="M96 124 L128 156 L188 96 L188 64 L128 124 L96 92 Z"/>
+</svg>

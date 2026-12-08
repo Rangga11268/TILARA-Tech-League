@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TILARA — Autonomous Web Accessibility Inspector</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background: #0B1120; color: #F8FAFC; font-family: 'Inter', system-ui, sans-serif; }
+    .panel { background: #0F172A; border: 1px solid rgba(255,255,255,0.08); }
+    .mint { color: #00D492; }
+    .bg-mint { background: #00D492; }
+    .bg-teal-cta { background: #059669; }
+    .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP HEADER BAR -->
+  <header class="border-b border-white/10 bg-[#0B1120]/90 px-5 py-3 flex flex-wrap items-center justify-between gap-4">
+    <div class="flex items-center gap-3">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" class="w-8 h-8">
+        <path fill="#F8FAFC" d="M24 52 H120 L92 84 H44 C32 84 24 74 24 62 Z"/>
+        <path fill="#F8FAFC" d="M68 100 H108 V208 L68 168 Z"/>
+        <path fill="#059669" d="M120 116 L152 84 V180 L120 212 Z"/>
+        <path fill="#00D492" d="M120 116 L184 52 H232 C232 68 222 84 204 84 H152 V136 L120 168 Z"/>
+      </svg>
+      <div>
+        <div class="font-bold tracking-wider text-base leading-none">TILARA</div>
+        <div class="text-[11px] text-slate-400">RiksaKarsa • Inspeksi • Perbaikan • Bukti</div>
+      </div>
+    </div>
+
+    <div class="flex-1 max-w-2xl flex items-center gap-2">
+      <input type="text" value="https://batiknusa-demo.vercel.app/checkout" readonly
+        class="w-full bg-[#0F172A] border border-white/15 rounded-lg px-3 py-2 text-xs mono text-slate-200 focus:outline-none focus:border-[#00D492]" />
+      <input type="text" value="riksakarsa/batiknusa-store" readonly
+        class="w-56 hidden md:block bg-[#0F172A] border border-white/15 rounded-lg px-3 py-2 text-xs mono text-slate-400" />
+      <button class="bg-teal-cta hover:bg-emerald-500 text-white text-xs font-semibold px-4 py-2 rounded-lg whitespace-nowrap transition">
+        ▶ Run Audit
+      </button>
+    </div>
+
+    <div class="flex items-center gap-2 text-xs">
+      <span class="px-2.5 py-1 rounded-md bg-rose-500/15 text-rose-300 border border-rose-500/30 font-semibold">Before: 54%</span>
+      <span class="text-slate-500">→</span>
+      <span class="px-2.5 py-1 rounded-md bg-emerald-500/15 text-[#00D492] border border-emerald-500/40 font-semibold">Verified After: 96%</span>
+    </div>
+  </header>
+
+  <!-- 3-PANEL WORKSPACE -->
+  <main class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-3 p-3 overflow-hidden">
+
+    <!-- PANEL 1: VISUAL CANVAS & FEEL THE FIX (5 cols) -->
+    <section class="lg:col-span-5 panel rounded-xl p-4 flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-slate-300">1. Visual Viewport &amp; Feel the Fix</h2>
+        <div class="flex gap-1.5 text-[11px]">
+          <button class="px-2 py-1 rounded bg-white/10 text-slate-200 hover:bg-white/20">Focus Order</button>
+          <button class="px-2 py-1 rounded bg-white/5 text-slate-400 hover:bg-white/15">Deuteranopia</button>
+        </div>
+      </div>
+
+      <!-- Simulated Target Storefront with Bounding Pins -->
+      <div class="relative rounded-lg border border-white/10 bg-slate-950 p-4 flex-1 flex flex-col justify-between overflow-hidden">
+        <div class="flex items-center justify-between border-b border-white/10 pb-2">
+          <span class="font-semibold text-sm text-amber-300">BatikNusa Store</span>
+          <div class="relative border-2 border-rose-500 rounded px-2 py-1 text-xs bg-rose-500/10">
+            🛒 <span class="text-rose-300 font-semibold">[#2 Unlabeled div]</span>
+          </div>
+        </div>
+
+        <div class="my-3 grid grid-cols-2 gap-3 items-center">
+          <div class="relative border-2 border-amber-400 rounded-lg p-3 bg-slate-900 text-center">
+            <div class="h-24 rounded bg-gradient-to-br from-amber-700/40 to-slate-800 flex items-center justify-center text-xs text-slate-300">
+              [Foto Batik Tulis]
+            </div>
+            <span class="mt-1.5 inline-block text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 mono">
+              #3 alt="DSC001.jpg"
+            </span>
+          </div>
+          <div class="space-y-2">
+            <div class="text-sm font-bold">Kemeja Batik Mega Mendung</div>
+            <div class="text-xs text-slate-400">Rp 285.000</div>
+            <div class="relative border-2 border-rose-500 rounded-lg p-2 bg-rose-500/10">
+              <div class="text-[11px] font-semibold text-rose-300">#1 Modal Promo (Keyboard Trap)</div>
+              <div class="text-[10px] text-slate-400">Tab terkunci, Esc tidak berfungsi</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Feel the Fix Audio Box -->
+        <div class="rounded-lg bg-[#0B1120] border border-emerald-500/30 p-3 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold mint">🔊 Feel the Fix — Screen Reader Simulator</span>
+            <button class="text-[11px] bg-teal-cta text-white px-2.5 py-1 rounded font-semibold">▶ Putar Before / After</button>
+          </div>
+          <div class="grid grid-cols-2 gap-2 text-[11px]">
+            <div class="p-2 rounded bg-rose-500/10 border border-rose-500/20 text-rose-200">
+              <div class="font-semibold text-rose-400 mb-0.5">Before:</div>
+              "Tombol tidak berlabel. Gambar, DSC001.jpg."
+            </div>
+            <div class="p-2 rounded bg-emerald-500/10 border border-emerald-500/20 text-emerald-200">
+              <div class="font-semibold mint mb-0.5">After (Verified):</div>
+              "Tombol Keranjang Belanja. Gambar, Kemeja Batik Tulis Mega Mendung."
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 2: LIVE AGENT TRACE (3 cols) -->
+    <section class="lg:col-span-3 panel rounded-xl p-4 flex flex-col gap-3">
+      <h2 class="text-xs font-bold uppercase tracking-wider text-slate-300">2. Live Agent Trace</h2>
+      <div class="space-y-2.5 text-xs flex-1 overflow-y-auto">
+        <div class="p-2.5 rounded-lg bg-slate-900 border border-white/10">
+          <div class="text-[10px] mint font-bold">STEP 1 • PLANNER</div>
+          <div class="text-slate-300 mt-0.5">Memecah audit checkout menjadi 4 sub-tugas paralel.</div>
+        </div>
+        <div class="p-2.5 rounded-lg bg-slate-900 border border-white/10">
+          <div class="text-[10px] text-sky-400 font-bold mono">TOOL: run_axe_audit</div>
+          <div class="text-slate-300 mt-0.5">Menemukan 2 pelanggaran kontras &amp; label kosong.</div>
+        </div>
+        <div class="p-2.5 rounded-lg bg-slate-900 border border-rose-500/30">
+          <div class="text-[10px] text-rose-400 font-bold mono">TOOL: run_headless_keyboard_sim</div>
+          <div class="text-slate-300 mt-0.5"><strong>Keyboard Trap</strong> terdeteksi pada <code>#promo-modal</code> (Tab ke-4 terkunci).</div>
+        </div>
+        <div class="p-2.5 rounded-lg bg-slate-900 border border-amber-500/30">
+          <div class="text-[10px] text-amber-400 font-bold mono">TOOL: analyze_visual_context</div>
+          <div class="text-slate-300 mt-0.5"><code>DSC001.jpg</code> tidak bermakna → disusun alt kontekstual.</div>
+        </div>
+        <div class="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/40">
+          <div class="text-[10px] mint font-bold mono">PROOF-GATE: verify_sandbox_patch</div>
+          <div class="text-emerald-200 mt-0.5">✔ Patch diuji ulang di sandbox: <strong>0 Regresi</strong>, trap terbuka.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 3: CODE DIFF & HITL APPROVAL (4 cols) -->
+    <section class="lg:col-span-4 panel rounded-xl p-4 flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-slate-300">3. Patch Diff &amp; Human Approval</h2>
+        <span class="text-[11px] px-2 py-0.5 rounded bg-emerald-500/15 mint border border-emerald-500/30 font-semibold">Verified 0-Regression</span>
+      </div>
+
+      <div class="text-xs text-slate-400 mono">src/components/CartButton.tsx</div>
+      <div class="rounded-lg bg-[#070B14] border border-white/10 p-3 mono text-[11px] leading-relaxed space-y-1 flex-1">
+        <div class="text-rose-300 bg-rose-500/10 px-2 py-1 rounded">- &lt;div onClick={openCart}&gt;&lt;CartIcon /&gt;&lt;/div&gt;</div>
+        <div class="text-emerald-300 bg-emerald-500/10 px-2 py-1 rounded">+ &lt;button type="button" aria-label="Buka keranjang belanja" onClick={openCart}&gt;&lt;CartIcon aria-hidden="true" /&gt;&lt;/button&gt;</div>
+        <div class="pt-3 text-slate-400">src/components/PromoModal.tsx</div>
+        <div class="text-rose-300 bg-rose-500/10 px-2 py-1 rounded">- &lt;div className="modal"&gt;</div>
+        <div class="text-emerald-300 bg-emerald-500/10 px-2 py-1 rounded">+ &lt;div role="dialog" aria-modal="true" onKeyDown={handleEsc}&gt;</div>
+      </div>
+
+      <div class="pt-2 border-t border-white/10 flex items-center justify-between gap-2">
+        <button class="px-3 py-2 rounded-lg border border-white/15 text-xs text-slate-300 hover:bg-white/10">Tolak</button>
+        <button class="flex-1 bg-teal-cta hover:bg-emerald-500 text-white text-xs font-bold py-2.5 px-4 rounded-lg transition shadow-lg shadow-emerald-900/30">
+          ✔ Approve &amp; Create GitHub PR
+        </button>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>

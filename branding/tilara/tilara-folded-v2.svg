@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>TILARA — Folded T Ribbon v2</title>
+  <!-- Top-left to right dynamic crossbar (#10B981) -->
+  <path fill="#10B981" d="M24 44 H232 L196 80 H60 Z"/>
+  <!-- Deep folded vertical stem (#047857) -->
+  <path fill="#047857" d="M104 80 H152 V216 L104 168 Z"/>
+  <!-- Ascending verification accent facet (#34D399) -->
+  <path fill="#34D399" d="M152 128 L208 72 L232 96 L152 176 Z"/>
+</svg>

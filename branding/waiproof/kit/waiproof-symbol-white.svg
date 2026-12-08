@@ -1,0 +1,9 @@
+<svg fill="#ffffff" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256"><title>WaiProof</title>
+  
+  <!-- Focus-visible outer frame (Deep Ink #0F172A) -->
+  <path fill="#ffffff" fill-rule="evenodd" d="M56 28 H200 A28 28 0 0 1 228 56 V200 A28 28 0 0 1 200 228 H56 A28 28 0 0 1 28 200 V56 A28 28 0 0 1 56 28 Z M64 56 A8 8 0 0 0 56 64 V192 A8 8 0 0 0 64 200 H192 A8 8 0 0 0 200 192 V64 A8 8 0 0 0 192 56 Z"/>
+  <!-- Inclusive head node (Deep Ink #0F172A) -->
+  <circle cx="128" cy="88" r="18" fill="#ffffff"/>
+  <!-- Verified Proof Checkmark (Verified Emerald #059669) with exact 45/60 deg geometry -->
+  <path fill="#ffffff" d="M84 148 L104 128 L124 148 L164 108 L184 128 L124 188 Z"/>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>TILARA — Carved T Aperture</title>
+  <!-- Unboxed circle carved with negative-space T & 45-degree lens cuts -->
+  <path fill="#0F172A" fill-rule="evenodd" d="M128 28 A100 100 0 1 1 127.99 28 Z M68 84 H188 V112 H142 V192 H114 V112 H68 Z"/>
+  <!-- Verified Emerald accent node -->
+  <circle cx="176" cy="176" r="14" fill="#10B981"/>
+</svg>

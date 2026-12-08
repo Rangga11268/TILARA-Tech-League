@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>WaiProof — Folded Geometric W</title>
+  <!-- Left V-ribbon (Emerald #10B981) -->
+  <path fill="#10B981" d="M20 72 H60 L104 116 L128 92 L148 112 L104 156 Z"/>
+  <!-- Right ascending Proof V-ribbon (Deep Emerald #047857) -->
+  <path fill="#047857" d="M128 92 L164 128 L216 76 L240 100 L164 176 L116 128 Z"/>
+</svg>
