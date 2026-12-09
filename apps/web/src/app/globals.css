@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="light"] {
+  --bg-canvas: #F5F5F5;
+  --layer-tray: #F6F6F6;
+  --layer-01: #FFFFFF;
+  --layer-02: #F8FAF8;
+  --border-hairline: rgba(13, 41, 0, 0.08);
+  --border-rim: #FFFFFF;
+  --fg-hero: #014203;
+  --fg-default: #002101;
+  --fg-muted: #636363;
+  --accent-primary: #035220;
+  --accent-hover: #023E18;
+  --accent-live: #00CA4E;
+  --shadow-tray: 0 2px 6px rgba(0, 0, 0, 0.03), 0 16px 32px -8px rgba(0, 0, 0, 0.06);
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.03), 0 10px 24px -6px rgba(0, 0, 0, 0.05);
+  --shadow-btn: 0 2px 4px rgba(0, 69, 7, 0.12), 0 10px 20px -4px rgba(0, 69, 7, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+[data-theme="dark"] {
+  --bg-canvas: #09090B;
+  --layer-tray: #111113;
+  --layer-01: #18181B;
+  --layer-02: #27272A;
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --border-rim: rgba(255, 255, 255, 0.06);
+  --fg-hero: #FAFAFA;
+  --fg-default: #F4F4F5;
+  --fg-muted: #A1A1AA;
+  --accent-primary: #10B981;
+  --accent-hover: #059669;
+  --accent-live: #10B981;
+  --shadow-tray: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.35);
+  --shadow-btn: 0 4px 14px rgba(16, 185, 129, 0.25);
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--fg-default);
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  font-size: 15px;
+}
+
+*:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

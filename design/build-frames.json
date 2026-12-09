@@ -1,0 +1,765 @@
+[
+  {
+    "command": "node.create",
+    "params": {
+      "type": "frame",
+      "name": "1. Design System (Tokens & Components)",
+      "x": 400,
+      "y": 0,
+      "width": 1200,
+      "height": 800,
+      "props": {
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#0B1120"
+          }
+        ]
+      },
+      "children": [
+        {
+          "type": "text",
+          "name": "DS Title",
+          "x": 48,
+          "y": 40,
+          "characters": "TILARA Design System \u2014 3-Tier Tokens (WCAG AA/AAA)",
+          "props": {
+            "fontSize": 28,
+            "fontWeight": 700,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#F8FAFC"
+              }
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "name": "DS Subtitle",
+          "x": 48,
+          "y": 84,
+          "characters": "RiksaKarsa \u2022 Inspeksi \u2022 Perbaikan \u2022 Bukti",
+          "props": {
+            "fontSize": 14,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#94A3B8"
+              }
+            ]
+          }
+        },
+        {
+          "type": "rectangle",
+          "name": "Swatch Canvas",
+          "x": 48,
+          "y": 140,
+          "width": 160,
+          "height": 100,
+          "props": {
+            "cornerRadius": 12,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#0B1120"
+              }
+            ],
+            "strokes": [
+              {
+                "type": "solid",
+                "color": "#334155"
+              }
+            ],
+            "strokeWeight": 1
+          }
+        },
+        {
+          "type": "rectangle",
+          "name": "Swatch Layer-01",
+          "x": 228,
+          "y": 140,
+          "width": 160,
+          "height": 100,
+          "props": {
+            "cornerRadius": 12,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#0F172A"
+              }
+            ],
+            "strokes": [
+              {
+                "type": "solid",
+                "color": "#334155"
+              }
+            ],
+            "strokeWeight": 1
+          }
+        },
+        {
+          "type": "rectangle",
+          "name": "Swatch Mint",
+          "x": 408,
+          "y": 140,
+          "width": 160,
+          "height": 100,
+          "props": {
+            "cornerRadius": 12,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#00D492"
+              }
+            ]
+          }
+        },
+        {
+          "type": "rectangle",
+          "name": "Swatch Teal CTA",
+          "x": 588,
+          "y": 140,
+          "width": 160,
+          "height": 100,
+          "props": {
+            "cornerRadius": 12,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#059669"
+              }
+            ]
+          }
+        },
+        {
+          "type": "rectangle",
+          "name": "Swatch Critical",
+          "x": 768,
+          "y": 140,
+          "width": 160,
+          "height": 100,
+          "props": {
+            "cornerRadius": 12,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#FB7185"
+              }
+            ]
+          }
+        },
+        {
+          "type": "rectangle",
+          "name": "Swatch Warning",
+          "x": 948,
+          "y": 140,
+          "width": 160,
+          "height": 100,
+          "props": {
+            "cornerRadius": 12,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#FBBF24"
+              }
+            ]
+          }
+        },
+        {
+          "type": "rectangle",
+          "name": "Btn Primary",
+          "x": 48,
+          "y": 300,
+          "width": 240,
+          "height": 44,
+          "props": {
+            "cornerRadius": 8,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#059669"
+              }
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "name": "Btn Primary Label",
+          "x": 74,
+          "y": 313,
+          "characters": "Approve & Create GitHub PR",
+          "props": {
+            "fontSize": 14,
+            "fontWeight": 600,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#FFFFFF"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "command": "node.create",
+    "params": {
+      "type": "frame",
+      "name": "2. Landing Page (/)",
+      "x": 1720,
+      "y": 0,
+      "width": 1440,
+      "height": 900,
+      "props": {
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#0B1120"
+          }
+        ]
+      },
+      "children": [
+        {
+          "type": "rectangle",
+          "name": "Header",
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 72,
+          "props": {
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#0F172A"
+              }
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "name": "Brand",
+          "x": 64,
+          "y": 24,
+          "characters": "TILARA",
+          "props": {
+            "fontSize": 22,
+            "fontWeight": 800,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#F8FAFC"
+              }
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "name": "Hero Title",
+          "x": 160,
+          "y": 180,
+          "characters": "Inspeksi. Perbaikan. Bukti.",
+          "props": {
+            "fontSize": 52,
+            "fontWeight": 800,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#F8FAFC"
+              }
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "name": "Hero Sub",
+          "x": 160,
+          "y": 256,
+          "characters": "Autonomous Web Accessibility Engineering Agent \u2014 Menemukan keyboard trap & semantic alt, lalu membuktikan 0 regresi.",
+          "props": {
+            "fontSize": 18,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#94A3B8"
+              }
+            ]
+          }
+        },
+        {
+          "type": "rectangle",
+          "name": "Input Box",
+          "x": 160,
+          "y": 330,
+          "width": 760,
+          "height": 56,
+          "props": {
+            "cornerRadius": 10,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#0F172A"
+              }
+            ],
+            "strokes": [
+              {
+                "type": "solid",
+                "color": "#334155"
+              }
+            ],
+            "strokeWeight": 1
+          }
+        },
+        {
+          "type": "text",
+          "name": "Input Placeholder",
+          "x": 184,
+          "y": 348,
+          "characters": "https://batiknusa-demo.vercel.app/checkout",
+          "props": {
+            "fontSize": 15,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#94A3B8"
+              }
+            ]
+          }
+        },
+        {
+          "type": "rectangle",
+          "name": "Run CTA",
+          "x": 936,
+          "y": 330,
+          "width": 220,
+          "height": 56,
+          "props": {
+            "cornerRadius": 10,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#059669"
+              }
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "name": "Run CTA Text",
+          "x": 968,
+          "y": 348,
+          "characters": "Run Autonomous Audit",
+          "props": {
+            "fontSize": 15,
+            "fontWeight": 700,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#FFFFFF"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "command": "node.create",
+    "params": {
+      "type": "frame",
+      "name": "3. Inspector Workspace (/audit/[id])",
+      "x": 3280,
+      "y": 0,
+      "width": 1440,
+      "height": 900,
+      "props": {
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#0B1120"
+          }
+        ]
+      },
+      "children": [
+        {
+          "type": "rectangle",
+          "name": "Top Bar",
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 64,
+          "props": {
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#0F172A"
+              }
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "name": "Top Title",
+          "x": 24,
+          "y": 20,
+          "characters": "TILARA Inspector  \u2022  Before: 54%  ->  Verified After: 96% (0 Regression)",
+          "props": {
+            "fontSize": 16,
+            "fontWeight": 700,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#00D492"
+              }
+            ]
+          }
+        },
+        {
+          "type": "rectangle",
+          "name": "Panel 1 Visual Viewport",
+          "x": 24,
+          "y": 88,
+          "width": 560,
+          "height": 788,
+          "props": {
+            "cornerRadius": 16,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#0F172A"
+              }
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "name": "P1 Title",
+          "x": 48,
+          "y": 112,
+          "characters": "1. Visual Viewport & Feel the Fix",
+          "props": {
+            "fontSize": 14,
+            "fontWeight": 700,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#F8FAFC"
+              }
+            ]
+          }
+        },
+        {
+          "type": "rectangle",
+          "name": "Panel 2 Agent Trace",
+          "x": 604,
+          "y": 88,
+          "width": 340,
+          "height": 788,
+          "props": {
+            "cornerRadius": 16,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#0F172A"
+              }
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "name": "P2 Title",
+          "x": 628,
+          "y": 112,
+          "characters": "2. Live Agent Trace",
+          "props": {
+            "fontSize": 14,
+            "fontWeight": 700,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#F8FAFC"
+              }
+            ]
+          }
+        },
+        {
+          "type": "rectangle",
+          "name": "Panel 3 Diff & HITL",
+          "x": 964,
+          "y": 88,
+          "width": 452,
+          "height": 788,
+          "props": {
+            "cornerRadius": 16,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#0F172A"
+              }
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "name": "P3 Title",
+          "x": 988,
+          "y": 112,
+          "characters": "3. Patch Diff & Human Approval",
+          "props": {
+            "fontSize": 14,
+            "fontWeight": 700,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#F8FAFC"
+              }
+            ]
+          }
+        },
+        {
+          "type": "rectangle",
+          "name": "HITL Approve Btn",
+          "x": 988,
+          "y": 804,
+          "width": 404,
+          "height": 48,
+          "props": {
+            "cornerRadius": 8,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#059669"
+              }
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "name": "HITL Label",
+          "x": 1074,
+          "y": 818,
+          "characters": "Approve & Create GitHub PR",
+          "props": {
+            "fontSize": 14,
+            "fontWeight": 700,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#FFFFFF"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "command": "node.create",
+    "params": {
+      "type": "frame",
+      "name": "4. Audit History (/history)",
+      "x": 4840,
+      "y": 0,
+      "width": 1440,
+      "height": 900,
+      "props": {
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#0B1120"
+          }
+        ]
+      },
+      "children": [
+        {
+          "type": "text",
+          "name": "History Title",
+          "x": 64,
+          "y": 48,
+          "characters": "Audit History & Compliance Reports",
+          "props": {
+            "fontSize": 32,
+            "fontWeight": 700,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#F8FAFC"
+              }
+            ]
+          }
+        },
+        {
+          "type": "rectangle",
+          "name": "History Table",
+          "x": 64,
+          "y": 120,
+          "width": 1312,
+          "height": 680,
+          "props": {
+            "cornerRadius": 16,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#0F172A"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "command": "node.create",
+    "params": {
+      "type": "frame",
+      "name": "5. Poster 4:5 (1080x1350)",
+      "x": 6400,
+      "y": 0,
+      "width": 1080,
+      "height": 1350,
+      "props": {
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#0B1120"
+          }
+        ]
+      },
+      "children": [
+        {
+          "type": "text",
+          "name": "Poster Tag",
+          "x": 72,
+          "y": 64,
+          "characters": "TECH LEAGUE GDGoC IPB 2026  \u2022  TIM RIKSAKARSA",
+          "props": {
+            "fontSize": 18,
+            "fontWeight": 700,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#00D492"
+              }
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "name": "Poster Title",
+          "x": 72,
+          "y": 112,
+          "characters": "TILARA",
+          "props": {
+            "fontSize": 72,
+            "fontWeight": 800,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#F8FAFC"
+              }
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "name": "Poster Sub",
+          "x": 72,
+          "y": 204,
+          "characters": "Autonomous Web Accessibility Engineering Agent",
+          "props": {
+            "fontSize": 26,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#94A3B8"
+              }
+            ]
+          }
+        },
+        {
+          "type": "rectangle",
+          "name": "Before Card",
+          "x": 72,
+          "y": 290,
+          "width": 452,
+          "height": 340,
+          "props": {
+            "cornerRadius": 16,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#0F172A"
+              }
+            ],
+            "strokes": [
+              {
+                "type": "solid",
+                "color": "#FB7185"
+              }
+            ],
+            "strokeWeight": 2
+          }
+        },
+        {
+          "type": "rectangle",
+          "name": "After Card",
+          "x": 556,
+          "y": 290,
+          "width": 452,
+          "height": 340,
+          "props": {
+            "cornerRadius": 16,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#0F172A"
+              }
+            ],
+            "strokes": [
+              {
+                "type": "solid",
+                "color": "#00D492"
+              }
+            ],
+            "strokeWeight": 2
+          }
+        },
+        {
+          "type": "rectangle",
+          "name": "QR Placeholder",
+          "x": 72,
+          "y": 1060,
+          "width": 200,
+          "height": 200,
+          "props": {
+            "cornerRadius": 12,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#FFFFFF"
+              }
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "name": "QR Label",
+          "x": 296,
+          "y": 1130,
+          "characters": "Scan QR Code untuk Live Preview & Video Demo",
+          "props": {
+            "fontSize": 22,
+            "fontWeight": 700,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#F8FAFC"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+]
