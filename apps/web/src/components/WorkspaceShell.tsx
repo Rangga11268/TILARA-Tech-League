@@ -48,14 +48,14 @@ export function WorkspaceShell({
 
   return (
     <div className="min-h-screen flex flex-col lg:flex-row bg-[#FCFCFA] text-[#0B1120]">
-      {/* Left Rail (Mercury / Ramp warm stone 232px) */}
-      <aside className="lg:w-[236px] shrink-0 bg-[#F4F4F2] border-b lg:border-b-0 lg:border-r border-[#0B1120]/8 flex flex-col">
-        <div className="h-14 px-4 flex items-center justify-between border-b border-[#0B1120]/8">
+      {/* Left Rail (Mercury / Ramp warm stone 260px) */}
+      <aside className="lg:w-[260px] shrink-0 bg-[#F4F4F2] border-b lg:border-b-0 lg:border-r border-[#0B1120]/8 flex flex-col">
+        <div className="h-16 px-5 flex items-center justify-between border-b border-[#0B1120]/8">
           <Link href="/" className="flex items-center gap-2.5">
-            <TilaraLogo size={24} />
+            <TilaraLogo size={26} />
             <div>
-              <div className="text-sm font-bold tracking-tight leading-none">TILARA QRIS</div>
-              <div className="text-[10px] text-[#64748B] font-medium mt-0.5">
+              <div className="text-base font-bold tracking-tight leading-none">TILARA QRIS</div>
+              <div className="text-xs text-[#64748B] font-medium mt-0.5">
                 Audit &amp; Shield UMKM
               </div>
             </div>
@@ -63,18 +63,18 @@ export function WorkspaceShell({
         </div>
 
         {/* Merchant Profile Switcher */}
-        <div className="p-3 border-b border-[#0B1120]/8">
-          <label className="block text-[10px] font-semibold uppercase tracking-wider text-[#64748B] mb-1.5 px-1">
+        <div className="p-4 border-b border-[#0B1120]/8">
+          <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#64748B] mb-2 px-1">
             Profil Toko Aktif
           </label>
-          <div className="relative flex items-center bg-white border border-[#0B1120]/10 rounded-md px-2.5 py-1.5">
-            <Store className="w-3.5 h-3.5 text-[#059669] mr-2 shrink-0" />
+          <div className="relative flex items-center bg-white border border-[#0B1120]/10 rounded-md px-3 py-2">
+            <Store className="w-4 h-4 text-[#059669] mr-2 shrink-0" />
             <select
               aria-label="Pilih Profil Toko"
               value={activeMerchant.slug}
               onChange={(e) => onMerchantChange?.(e.target.value)}
               disabled={!onMerchantChange}
-              className="w-full bg-transparent text-xs font-medium text-[#0B1120] focus:outline-none cursor-pointer disabled:cursor-default"
+              className="w-full bg-transparent text-sm font-medium text-[#0B1120] focus:outline-none cursor-pointer disabled:cursor-default"
             >
               {DEMO_MERCHANTS.map((m) => (
                 <option key={m.slug} value={m.slug}>
@@ -83,7 +83,7 @@ export function WorkspaceShell({
               ))}
             </select>
           </div>
-          <div className="mt-1.5 px-1 text-[11px] text-[#64748B]">
+          <div className="mt-2 px-1 text-xs text-[#64748B]">
             Tarif BI:{" "}
             <span className="font-mono text-[#0B1120]">
               {activeMerchant.tier === "UMI"
@@ -94,7 +94,7 @@ export function WorkspaceShell({
         </div>
 
         {/* Primary Navigation */}
-        <nav className="p-2.5 flex lg:flex-col gap-1 overflow-x-auto lg:overflow-visible flex-1">
+        <nav className="p-3 flex lg:flex-col gap-1.5 overflow-x-auto lg:overflow-visible flex-1">
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
             const active = pathname === item.href;
@@ -102,14 +102,14 @@ export function WorkspaceShell({
               <Link
                 key={item.href}
                 href={item.href}
-                className={`flex items-center gap-2.5 px-3 py-2 rounded-md text-xs font-medium whitespace-nowrap transition-colors ${
+                className={`flex items-center gap-3 px-3.5 py-2.5 rounded-md text-sm font-medium whitespace-nowrap transition-colors ${
                   active
                     ? "bg-white text-[#0B1120] shadow-[0_1px_2px_rgba(11,17,32,0.06)] border border-[#0B1120]/8"
                     : "text-[#475569] hover:text-[#0B1120] hover:bg-black/[0.03]"
                 }`}
               >
                 <Icon
-                  className={`w-4 h-4 shrink-0 ${
+                  className={`w-[18px] h-[18px] shrink-0 ${
                     active ? "text-[#059669]" : "text-[#64748B]"
                   }`}
                 />
@@ -119,10 +119,10 @@ export function WorkspaceShell({
           })}
         </nav>
 
-        <div className="hidden lg:block p-4 border-t border-[#0B1120]/8 text-[11px] text-[#64748B] leading-relaxed">
+        <div className="hidden lg:block p-4 border-t border-[#0B1120]/8 text-xs text-[#64748B] leading-relaxed">
           <div className="font-semibold text-[#0B1120]">Tim makan kripik asik</div>
-          <div>Supabase PG17 • Gemini 2.5</div>
-          <div className="mt-1 text-[10px] font-mono text-[#059669]">
+          <div>Penjaga QRIS 2 Lapis</div>
+          <div className="mt-1 text-[11px] font-mono text-[#059669]">
             Akses Demo Tanpa Login
           </div>
         </div>
@@ -130,17 +130,17 @@ export function WorkspaceShell({
 
       {/* Main Content Area */}
       <div className="flex-1 min-w-0 flex flex-col">
-        <header className="h-14 px-6 bg-white/90 backdrop-blur border-b border-[#0B1120]/8 flex items-center justify-between gap-4 sticky top-0 z-20">
+        <header className="h-16 px-6 sm:px-8 bg-white/90 backdrop-blur border-b border-[#0B1120]/8 flex items-center justify-between gap-4 sticky top-0 z-20">
           <div className="min-w-0">
-            <h1 className="text-sm font-semibold text-[#0B1120] truncate">{title}</h1>
+            <h1 className="text-lg font-semibold text-[#0B1120] truncate">{title}</h1>
             {subtitle && (
-              <p className="text-[11px] text-[#64748B] truncate">{subtitle}</p>
+              <p className="text-xs sm:text-sm text-[#64748B] truncate">{subtitle}</p>
             )}
           </div>
-          {topAction && <div className="shrink-0 flex items-center gap-2">{topAction}</div>}
+          {topAction && <div className="shrink-0 flex items-center gap-2.5">{topAction}</div>}
         </header>
 
-        <main className="flex-1 p-5 sm:p-6 max-w-[1360px] w-full mx-auto">{children}</main>
+        <main className="flex-1 p-6 sm:p-8 max-w-[1400px] w-full mx-auto">{children}</main>
       </div>
     </div>
   );

@@ -405,7 +405,10 @@ export default function LandingPage() {
             aria-hidden="true"
             className="pt-6 select-none overflow-hidden text-center"
           >
-            <div className="font-pixel font-bold uppercase tracking-[0.04em] leading-[0.84] text-[clamp(4.5rem,18vw,13rem)] bg-gradient-to-b from-white/25 via-white/10 to-transparent bg-clip-text text-transparent">
+            <div
+              style={{ fontFamily: "var(--font-pixelify), monospace" }}
+              className="font-bold uppercase tracking-[0.04em] leading-[0.84] text-[clamp(4.5rem,18vw,13rem)] bg-gradient-to-b from-white/25 via-white/10 to-transparent bg-clip-text text-transparent"
+            >
               TILARA
             </div>
           </div>
