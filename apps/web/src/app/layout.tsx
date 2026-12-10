@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Instrument_Serif, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { Instrument_Serif, JetBrains_Mono, Plus_Jakarta_Sans, Silkscreen } from "next/font/google";
 import "./globals.css";
 
 const instrumentSerif = Instrument_Serif({
@@ -24,6 +24,13 @@ const jetBrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+const silkscreen = Silkscreen({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  variable: "--font-pixel",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: "TILARA QRIS — Penjaga 2 Lapis & Audit 3 Arah QRIS UMKM",
   description:
@@ -38,7 +45,7 @@ export default function RootLayout({
   return (
     <html
       lang="id"
-      className={`${instrumentSerif.variable} ${plusJakartaSans.variable} ${jetBrainsMono.variable}`}
+      className={`${instrumentSerif.variable} ${plusJakartaSans.variable} ${jetBrainsMono.variable} ${silkscreen.variable}`}
     >
       <body className="font-sans antialiased bg-[#FCFCFA] text-[#0B1120] selection:bg-[#059669]/20 selection:text-[#064E3B]">
         {children}

@@ -302,10 +302,6 @@ export default function LandingPage() {
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
-              <span className="inline-flex items-center gap-2 px-3 py-2 rounded-full bg-[#0F172A] border border-white/10 text-[11px] font-mono text-white/80">
-                <span className="w-2 h-2 rounded-full bg-[#00D492]" />
-                SUPABASE · PG17 · AKTIF
-              </span>
               <Link
                 href="/dashboard"
                 className="min-h-[44px] h-11 px-5 rounded-md bg-[#00D492] hover:bg-[#05C285] text-[#06211B] text-xs font-semibold inline-flex items-center justify-center transition"
@@ -401,6 +397,16 @@ export default function LandingPage() {
             </div>
             <div>
               Penjaga arus kas QRIS 2 lapis untuk UMKM Indonesia.
+            </div>
+          </div>
+
+          {/* Oversized Google-Style Pixel Wordmark */}
+          <div
+            aria-hidden="true"
+            className="pt-4 select-none overflow-hidden text-center"
+          >
+            <div className="font-pixel font-bold uppercase tracking-[0.08em] leading-[0.85] text-[clamp(4.25rem,17vw,11.5rem)] text-white/[0.08]">
+              TILARA
             </div>
           </div>
         </div>
