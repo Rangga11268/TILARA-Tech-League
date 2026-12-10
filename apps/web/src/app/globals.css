@@ -4,7 +4,7 @@
   --font-serif: var(--font-serif), Georgia, serif;
   --font-sans: var(--font-sans), system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
-  --font-pixel: var(--font-pixel), ui-monospace, monospace;
+  --font-pixel: var(--font-pixelify), ui-monospace, monospace;
 }
 
 :root {
