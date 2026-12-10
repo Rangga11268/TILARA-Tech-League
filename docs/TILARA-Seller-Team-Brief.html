@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>TILARA Seller — Briefing Konsep & Guidebook Tim makan kripik asik</title>
+  <style>
+    @page { size: A4; margin: 12mm 14mm 13mm 14mm; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: #111827;
+      background: #ffffff;
+      font-size: 8.8pt;
+      line-height: 1.42;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .page-break { page-break-before: always; break-before: page; }
+    .avoid-break { break-inside: avoid; page-break-inside: avoid; }
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid #111827;
+      padding-bottom: 9px;
+      margin-bottom: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-title { font-size: 15pt; font-weight: 700; letter-spacing: -0.02em; color: #0B1120; line-height: 1.1; }
+    .brand-sub { font-size: 8.2pt; color: #4B5563; margin-top: 2px; }
+    .meta-right { text-align: right; font-size: 7.8pt; color: #4B5563; line-height: 1.4; }
+    .meta-right strong { color: #0F766E; }
+    h1 { font-size: 14pt; font-weight: 700; letter-spacing: -0.02em; color: #0B1120; margin-bottom: 5px; }
+    h2 { font-size: 10.8pt; font-weight: 700; color: #0B1120; margin-top: 12px; margin-bottom: 6px; padding-bottom: 3px; border-bottom: 1px solid #E5E7EB; }
+    h3 { font-size: 9.2pt; font-weight: 700; color: #111827; margin-bottom: 4px; }
+    p { margin-bottom: 7px; color: #374151; }
+    ul, ol { padding-left: 16px; margin-bottom: 7px; color: #374151; }
+    li { margin-bottom: 3.5px; }
+    code { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 7.9pt; background: #F3F4F6; padding: 1px 4px; border-radius: 3px; color: #0B1120; }
+    .hero-box { background: #F7F7F5; border: 1px solid #E5E7EB; border-left: 4px solid #0F766E; border-radius: 6px; padding: 9px 12px; margin-bottom: 10px; }
+    .hero-box p:last-child { margin-bottom: 0; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-bottom: 10px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin-bottom: 9px; }
+    .card { border: 1px solid #E5E7EB; border-radius: 6px; padding: 8px 10px; background: #FFFFFF; }
+    .card-stat { font-size: 12.5pt; font-weight: 700; color: #0F766E; font-variant-numeric: tabular-nums; margin-bottom: 2px; }
+    .card-label { font-size: 8pt; font-weight: 600; color: #111827; margin-bottom: 2px; }
+    .card-desc { font-size: 7.8pt; color: #4B5563; line-height: 1.38; }
+    .warn-box { background: #FEF2F2; border: 1px solid #FECACA; border-left: 4px solid #B91C1C; border-radius: 6px; padding: 9px 11px; margin-top: 8px; margin-bottom: 9px; font-size: 8.2pt; color: #7F1D1D; }
+    .warn-box strong { color: #991B1B; }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 8px; font-size: 7.9pt; }
+    th { background: #F9FAFB; color: #111827; font-weight: 600; text-align: left; padding: 4.5px 6.5px; border: 1px solid #E5E7EB; }
+    td { padding: 4.5px 6.5px; border: 1px solid #E5E7EB; color: #374151; vertical-align: top; }
+    .num { font-variant-numeric: tabular-nums; }
+    .diagram-wrap { border: 1px solid #E5E7EB; border-radius: 6px; background: #FAFAF8; padding: 10px; margin-bottom: 10px; }
+    .footer-note { margin-top: 10px; padding-top: 7px; border-top: 1px solid #E5E7EB; font-size: 7.5pt; color: #6B7280; display: flex; justify-content: space-between; }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== HALAMAN 1 ==================== -->
+  <div class="top-bar">
+    <div class="brand">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="36" height="36">
+        <path fill="#0B1120" d="M24 52 H120 L92 84 H44 C32 84 24 74 24 62 Z"/>
+        <path fill="#0B1120" d="M68 100 H108 V208 L68 168 Z"/>
+        <path fill="#059669" d="M120 116 L152 84 V180 L120 212 Z"/>
+        <path fill="#00D492" d="M120 116 L184 52 H232 C232 68 222 84 204 84 H152 V136 L120 168 Z"/>
+      </svg>
+      <div>
+        <div class="brand-title">TILARA Seller — Penjaga Margin Marketplace (Briefing Tim)</div>
+        <div class="brand-sub">Penjaga 2 Lapis: Cek Harga Aman Sebelum Jual + Audit Pencairan Dana • Tim makan kripik asik</div>
+      </div>
+    </div>
+    <div class="meta-right">
+      <div><strong>Tech League GDGoC IPB 2026/2027</strong></div>
+      <div>Cabang: Software Development</div>
+      <div>Code Freeze: <strong>6 Januari 2027, 23:59 WIB</strong></div>
+    </div>
+  </div>
+
+  <div class="hero-box">
+    <h1>Kandidat #4: TILARA Seller — Penjaga Margin &amp; Audit Potongan Marketplace 2026</h1>
+    <p><strong>Autonomous 2-Layer Marketplace Margin Guard &amp; Payout Auditor.</strong> Web fullstack + AI Agent untuk penjual UMKM di Shopee, TikTok Shop, &amp; Tokopedia. Menjaga di <strong>2 waktu</strong>: (1) <strong>Sebelum jualan</strong> (menghitung harga jual aman anti-boncos terhadap tumpukan potongan 2026), dan (2) <strong>Sesudah dana cair</strong> (mengaudit file pencairan Seller Center baris-per-baris untuk menangkap produk rugi, salah potong ongkir volumetrik, dan salah potong PPh 22 0,5%).</p>
+  </div>
+
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-stat">15%&ndash;23%+</div>
+      <div class="card-label">Tumpukan Potongan Des 2026</div>
+      <div class="card-desc">Admin 2,5&ndash;12,2% + XTRA naik per 1 Des 2026 (s.d. 11&ndash;13% ukuran khusus &ge;20.000 cm&sup3;) + Rp 1.250/order.</div>
+    </div>
+    <div class="card">
+      <div class="card-stat">1 Okt 2026</div>
+      <div class="card-label">Pajak PMK 37/2025 Berlaku</div>
+      <div class="card-desc">4 marketplace resmi pungut PPh 22 0,5% mulai 1 Okt 2026 (setor perdana 20 Nov) jika seller &le; Rp 500 jt lupa Surat Pernyataan.</div>
+    </div>
+    <div class="card">
+      <div class="card-stat">10 / 10</div>
+      <div class="card-label">Anti-"Mending ChatGPT"</div>
+      <div class="card-desc">Audit ratusan baris CSV pencairan dengan tabel tarif 2026 deterministik + hitung ulang harga jual &amp; surat komplain.</div>
+    </div>
+  </div>
+
+  <h2>1. Masalah Nyata Seller UMKM Indonesia (2025&ndash;2026)</h2>
+  <p>Jutaan penjual UMKM di Shopee, TikTok Shop, dan Tokopedia sering merasa toko mereka ramai pesanan, tetapi <strong>uang di rekening malah menipis diam-diam</strong> karena aturan potongan marketplace yang makin rumit sepanjang 2025&ndash;2026:</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 25%;">Kebocoran Uang Seller</th>
+        <th style="width: 37%;">Kenapa Kalkulator Biasa / ChatGPT Gagal</th>
+        <th style="width: 38%;">Cara TILARA Seller Menyelesaikannya</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1. Harga Jual Ternyata Boncos</strong></td>
+        <td>Seller mengira potongan ~10%, padahal saat ikut XTRA (per 1 Des 2026 naik s.d. 11&ndash;13%) + admin (s.d. 10&ndash;12,2%) + Rp 1.250, margin minus.</td>
+        <td><strong>Lapis 1 (Sebelum Jual):</strong> Hitung harga jual aman minimal berbasis HPP, dimensi paket, &amp; skema potongan Des 2026 (+ cek diskon 50% UMK lokal).</td>
+      </tr>
+      <tr>
+        <td><strong>2. Salah Potong Ongkir Volumetrik &amp; Retur</strong></td>
+        <td>File pencairan berisi ratusan baris; seller tak sempat cek paket kecil yang kena tarif &ge;20.000 cm&sup3; atau Rp 1.250 hangus (TikTok Shop).</td>
+        <td><strong>Lapis 2 (Audit Pencairan):</strong> Cocokkan dimensi katalog vs potongan aktual tiap nomor pesanan secara deterministik.</td>
+      </tr>
+      <tr>
+        <td><strong>3. Salah Potong PPh 22 (PMK 37/2025)</strong></td>
+        <td>Seller orang pribadi beromzet &le; Rp 500 jt/tahun tetap dipotong 0,5% karena belum mengunggah Surat Pernyataan.</td>
+        <td>Deteksi otomatis potongan PPh 22 tak semestinya &amp; buatkan <strong>PDF Surat Pernyataan Bebas Pungut</strong> siap unggah.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="footer-note">
+    <span>Tim makan kripik asik — TILARA Seller</span>
+    <span>Paket #4 TILARA Seller • Detail 1/4</span>
+  </div>
+
+  <!-- ==================== HALAMAN 2 ==================== -->
+  <div class="page-break"></div>
+
+  <div class="top-bar">
+    <div class="brand">
+      <div class="brand-title" style="font-size: 13pt;">2. Poin Wajib Guidebook Tech League 2026/2027</div>
+    </div>
+    <div class="meta-right">
+      <div>Sumber: <code>docs/software-development.pdf</code> (27 halaman)</div>
+    </div>
+  </div>
+
+  <p><strong>Tema Resmi:</strong> <em>"Agentic Era: Human-AI Collaboration in the Digital Economy"</em>. Pemetaan 5 syarat wajib Guidebook pada <strong>TILARA Seller (2 Lapis)</strong>:</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 26%;">Syarat Wajib Guidebook</th>
+        <th style="width: 34%;">Artinya Bagi Tim Kita</th>
+        <th style="width: 40%;">Implementasi Nyata di TILARA Seller</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1 Masalah + 1 Pelanggan Utama</strong> (hal. 4)</td>
+        <td>Fokus ke satu masalah nyata ekonomi digital; tidak melebar.</td>
+        <td><strong>Pelanggan:</strong> Penjual UMKM Shopee/TikTok/Tokopedia.<br/><strong>Masalah:</strong> Kebocoran margin akibat potongan bertumpuk &amp; salah potong biaya.</td>
+      </tr>
+      <tr>
+        <td><strong>Pilar 1: Beyond Text Generation</strong> (hal. 6)</td>
+        <td>Bukan chatbot; antarmuka berupa ruang kerja bisnis nyata.</td>
+        <td><strong>Dashboard Laba Bersih per Produk</strong> + Simulasi Harga Aman + Tabel Audit Pencairan Dana ratusan pesanan.</td>
+      </tr>
+      <tr>
+        <td><strong>Pilar 2: Tool Calling / Action Execution</strong> (hal. 6)</td>
+        <td>Agen memanggil fungsi backend, kalkulasi pasti, &amp; ekspor nyata.</td>
+        <td><code>simulate_safe_price_2026</code>, <code>audit_marketplace_payout_csv</code>, <code>check_volumetric_and_pph22</code>, <code>generate_seller_dispute_pdf</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>Pilar 3: Reasoning &amp; Task Decomposition</strong> (hal. 6)</td>
+        <td>Memecah audit toko menjadi sub-tugas terstruktur &amp; prioritas aksi.</td>
+        <td>Parse CSV Pencairan &rarr; Audit Tarif 2026 &rarr; Deteksi SKU Boncos &amp; Selisih Ongkir &rarr; Susun Paket Harga Baru &amp; Komplain.</td>
+      </tr>
+      <tr>
+        <td><strong>Pilar 4: Human-in-the-Loop (HITL)</strong> (hal. 6)</td>
+        <td>Naikkan harga jual atau kirim komplain wajib izin pemilik toko.</td>
+        <td>Pemilik toko meninjau daftar produk rugi &amp; selisih dana, edit target untung, centang komplain, lalu klik <strong>Approve</strong>.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Aturan Main, Timeline Resmi &amp; Jebakan Pengurangan Poin / Diskualifikasi</h2>
+  <div class="grid-2">
+    <div class="card avoid-break">
+      <h3>Timeline Kritis (WIB / UTC+7)</h3>
+      <ul>
+        <li><strong>10 Des 2026 &ndash; 4 Jan 2027:</strong> Pengerjaan produk &amp; 7 berkas Preliminary <em>(target internal selesai 4 Jan)</em>.</li>
+        <li><strong>6 Jan 2027, 23:59 WIB:</strong> <strong>DEADLINE &amp; CODE FREEZE.</strong> Telat 1 menit = ditolak. Kode &amp; fitur inti dikunci.</li>
+        <li><strong>11 Jan 2027:</strong> Pengumuman Top 5 Finalis (konfirmasi sebelum 23:59 WIB).</li>
+        <li><strong>11 &ndash; 19 Jan 2027:</strong> Voting Juara Favorit di IG <code>@gdgoc.ipb</code> (Poster + QR Code).</li>
+        <li><strong>16 &amp; 17 Jan 2027:</strong> Pitch Deck Due (16 Jan) &amp; Live Demo Final Zoom (17 Jan).</li>
+        <li><strong>30 Jan 2027:</strong> Awarding Offline (wajib hadir min. 1 perwakilan tim).</li>
+      </ul>
+    </div>
+    <div class="card avoid-break">
+      <h3>7 Berkas Wajib Preliminary (Sebelum 6 Jan)</h3>
+      <ol>
+        <li><strong>Proposal PDF</strong> (<code>SoftDev_makan kripik asik_Ivano Wisnu Budi Laras_Proposal.pdf</code>, maks 10 MB, A4, L4/T3/R3/B3 cm, spasi 1,5, maks 10 hal isi + 1 hal IEEE + 5 hal lampiran 3&ndash;6 screenshot UI).</li>
+        <li><strong>Poster 4:5</strong> (<code>..._Poster.png/.jpg</code>, min 1080&times;1350 px, maks 5 MB, QR preview tanpa login).</li>
+        <li><strong>Surat Orisinalitas PDF</strong> (template resmi + <strong>deklarasi AI</strong>).</li>
+        <li><strong>Repo Publik GitHub</strong> (<code>README.md</code> 9 bagian wajib).</li>
+        <li><strong>Live App URL</strong> (tanpa login, aktif min. s.d. 19 Jan).</li>
+        <li><strong>Video Demo 90 dtk &ndash; 3 mnt</strong> (720p, <em>single-take</em>, data sintetis).</li>
+        <li><strong>Data Identitas Tim</strong> lengkap (4 dari 4 sudah terdaftar).</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="warn-box avoid-break">
+    <strong>Jebakan Fatal yang Wajib Dihindari Tim:</strong> (1) Salah format penamaan file = <strong>-5 poin</strong>; (2) Repo privat atau Live URL mati/terkunci login = <strong>tidak dinilai</strong>; (3) AI tidak dideklarasikan = <strong>DISKUALIFIKASI</strong>; (4) Gunakan <strong>file CSV sampel pencairan sintetis realistis</strong> (jangan pakai data pribadi toko asli) agar aman privasi &amp; stabil sampai Final 17 Jan.
+  </div>
+
+  <div class="footer-note">
+    <span>Tim makan kripik asik — TILARA Seller</span>
+    <span>Paket #4 TILARA Seller • Detail 2/4</span>
+  </div>
+
+  <!-- ==================== HALAMAN 3 ==================== -->
+  <div class="page-break"></div>
+
+  <div class="top-bar">
+    <div class="brand">
+      <div class="brand-title" style="font-size: 13pt;">3. Alur Kerja Sistem (End-to-End) &amp; Penjelasan Non-Tech</div>
+    </div>
+    <div class="meta-right">
+      <div>Prinsip: <strong>Cegah Rugi Sebelum Jual + Tagih Selisih Setelah Cair</strong></div>
+    </div>
+  </div>
+
+  <div class="diagram-wrap avoid-break">
+    <svg viewBox="0 0 740 220" width="100%" xmlns="http://www.w3.org/2000/svg">
+      <!-- Box 1 -->
+      <rect x="8" y="12" width="152" height="192" rx="6" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.2"/>
+      <rect x="8" y="12" width="152" height="24" rx="6" fill="#111827"/>
+      <text x="84" y="28" text-anchor="middle" font-size="9" font-weight="700" fill="#FFFFFF">1. INPUT SELLER</text>
+      <text x="20" y="54" font-size="8" font-weight="700" fill="#0F766E">Lapis 1 (Sebelum Jual):</text>
+      <text x="20" y="66" font-size="7.2" fill="#4B5563">Modal (HPP), ukuran paket,</text>
+      <text x="20" y="76" font-size="7.2" fill="#4B5563">&amp; target untung bersih</text>
+      <line x1="20" y1="90" x2="148" y2="90" stroke="#E5E7EB"/>
+      <text x="20" y="106" font-size="8" font-weight="700" fill="#111827">Lapis 2 (Setelah Cair):</text>
+      <text x="20" y="118" font-size="7.2" fill="#4B5563">File Excel/CSV Pencairan</text>
+      <text x="20" y="128" font-size="7.2" fill="#4B5563">Shopee / TikTok / Tokped</text>
+      <text x="20" y="152" font-size="7.2" fill="#6B7280">+ 1-Klik Data Sampel Demo</text>
+
+      <!-- Arrow -->
+      <line x1="160" y1="108" x2="184" y2="108" stroke="#0F766E" stroke-width="1.8"/>
+      <polygon points="184,103 194,108 184,113" fill="#0F766E"/>
+
+      <!-- Box 2 -->
+      <rect x="196" y="12" width="212" height="192" rx="6" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.5"/>
+      <rect x="196" y="12" width="212" height="24" rx="6" fill="#0F766E"/>
+      <text x="302" y="28" text-anchor="middle" font-size="9" font-weight="700" fill="#FFFFFF">2. AI AGENT &amp; RUMUS PASTI</text>
+
+      <rect x="208" y="45" width="188" height="28" rx="4" fill="#F0FDFA" stroke="#99F6E4"/>
+      <text x="216" y="57" font-size="7.8" font-weight="700" fill="#115E59">simulate_safe_price_2026()</text>
+      <text x="216" y="68" font-size="7" fill="#374151">Hitung harga aman anti-boncos (Admin+XTRA)</text>
+
+      <rect x="208" y="79" width="188" height="28" rx="4" fill="#F0FDFA" stroke="#99F6E4"/>
+      <text x="216" y="91" font-size="7.8" font-weight="700" fill="#115E59">audit_marketplace_payout()</text>
+      <text x="216" y="102" font-size="7" fill="#374151">Cek ratusan order: SKU rugi &amp; retur Rp 1.250</text>
+
+      <rect x="208" y="113" width="188" height="28" rx="4" fill="#F0FDFA" stroke="#99F6E4"/>
+      <text x="216" y="125" font-size="7.8" font-weight="700" fill="#115E59">check_volumetric_and_pph22()</text>
+      <text x="216" y="136" font-size="7" fill="#374151">Tangkap salah ongkir &amp; salah potong PPh 0,5%</text>
+
+      <rect x="208" y="147" width="188" height="44" rx="4" fill="#FFFBEB" stroke="#FDE68A"/>
+      <text x="216" y="159" font-size="7.8" font-weight="700" fill="#92400E">Gemini Profit Advisor</text>
+      <text x="216" y="170" font-size="7" fill="#374151">Rangkum produk terboncos &amp; susun</text>
+      <text x="216" y="181" font-size="7" fill="#374151">draf komplain (status PENDING_APPROVAL)</text>
+
+      <!-- Arrow -->
+      <line x1="408" y1="108" x2="432" y2="108" stroke="#B45309" stroke-width="1.8"/>
+      <polygon points="432,103 442,108 432,113" fill="#B45309"/>
+
+      <!-- Box 3 -->
+      <rect x="444" y="12" width="132" height="192" rx="6" fill="#FFFFFF" stroke="#111827" stroke-width="1.8"/>
+      <rect x="444" y="12" width="132" height="24" rx="6" fill="#B45309"/>
+      <text x="510" y="28" text-anchor="middle" font-size="9" font-weight="700" fill="#FFFFFF">3. HITL GATE</text>
+      <text x="510" y="54" text-anchor="middle" font-size="8.2" font-weight="700" fill="#111827">Pemilik Toko UMKM</text>
+      <text x="454" y="74" font-size="7.2" fill="#374151">[✓] Naikkan harga 3 SKU</text>
+      <text x="454" y="88" font-size="7.2" fill="#374151">[✓] Komplain selisih ongkir</text>
+      <text x="454" y="102" font-size="7.2" fill="#374151">[✓] Buat Surat Bebas PPh</text>
+      <text x="454" y="122" font-size="7" fill="#6B7280">Edit target margin bila perlu</text>
+      <rect x="454" y="148" width="112" height="24" rx="4" fill="#0F766E"/>
+      <text x="510" y="163" text-anchor="middle" font-size="7.4" font-weight="700" fill="#FFFFFF">Approve &amp; Buat Berkas</text>
+
+      <!-- Arrow -->
+      <line x1="576" y1="108" x2="598" y2="108" stroke="#0F766E" stroke-width="1.8"/>
+      <polygon points="598,103 608,108 598,113" fill="#0F766E"/>
+
+      <!-- Box 4 -->
+      <rect x="610" y="12" width="122" height="192" rx="6" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.2"/>
+      <rect x="610" y="12" width="122" height="24" rx="6" fill="#111827"/>
+      <text x="671" y="28" text-anchor="middle" font-size="9" font-weight="700" fill="#FFFFFF">4. HASIL NYATA</text>
+      <text x="620" y="54" font-size="7.8" font-weight="700" fill="#0F766E">• Daftar Harga Baru</text>
+      <text x="624" y="66" font-size="7.1" fill="#4B5563">PDF/Excel harga aman</text>
+      <text x="624" y="76" font-size="7.1" fill="#4B5563">anti-boncos tiap SKU</text>
+      <text x="620" y="98" font-size="7.8" font-weight="700" fill="#0F766E">• Surat Komplain PDF</text>
+      <text x="624" y="110" font-size="7.1" fill="#4B5563">Bukti selisih ongkir/</text>
+      <text x="624" y="120" font-size="7.1" fill="#4B5563">biaya ke Seller Center</text>
+      <text x="620" y="142" font-size="7.8" font-weight="700" fill="#0F766E">• Surat Bebas PPh 22</text>
+      <text x="624" y="154" font-size="7.1" fill="#4B5563">PDF siap unggah agar</text>
+      <text x="624" y="164" font-size="7.1" fill="#4B5563">tak dipotong 0,5%</text>
+    </svg>
+  </div>
+
+  <h2>Alur Pengguna dari Awal Sampai Akhir (Bahasa Sehari-hari / Non-Tech)</h2>
+  <div class="hero-box" style="padding: 8px 11px; margin-bottom: 8px;">
+    <p style="font-size: 8.1pt; margin: 0;"><strong>Fokus Utama Aplikasi:</strong> Membantu <strong>penjual UMKM di Shopee, TikTok Shop, &amp; Tokopedia</strong> agar tidak rugi diam-diam saat jualan ramai — baik dengan menghitung <strong>harga jual aman sebelum tayang</strong> maupun <strong>mengaudit laporan pencairan dana setelah terjual</strong>.</p>
+  </div>
+  <ol style="font-size: 8.1pt; line-height: 1.42; margin-bottom: 8px;">
+    <li><strong>Apa yang Dimasukkan User (Input):</strong> (a) <strong>Sebelum jualan:</strong> masukkan modal barang, ukuran/berat paket, dan target untung yang diinginkan; (b) <strong>Setelah jualan:</strong> unggah file laporan pencairan (Excel/CSV) yang memang bisa diunduh gratis dari Shopee/TikTok Seller Center.</li>
+    <li><strong>Apa yang Dikerjakan Sistem Secara Otomatis:</strong> Sistem menghitung tumpukan biaya Des 2026 (Admin 2,5&ndash;12,2%, Gratis Ongkir XTRA s.d. 11&ndash;13% per 1 Des 2026, biaya proses Rp 1.250, ongkir volumetrik, diskon 50% UMK lokal, &amp; pajak PPh 22 0,5% sejak 1 Okt 2026). Sistem langsung menyorot produk yang rugi per paket, pesanan salah potong ongkir, atau potongan pajak tak semestinya.</li>
+    <li><strong>Apa yang Harus Dicek &amp; Disetujui User (Kendali Manusia):</strong> Pemilik toko meninjau daftar produk yang boncos, memilih apakah mau menaikkan harga atau melepas program XTRA, serta mencentang pesanan salah potong mana saja yang ingin dikomplain, lalu klik <strong>Approve</strong>.</li>
+    <li><strong>Apa Hasil Nyata yang Didapat User (Output):</strong> (a) <strong>PDF/Excel Tabel Harga Jual Baru Anti-Boncos</strong> siap dipakai ubah harga di toko; (b) <strong>PDF Surat Komplain Selisih Biaya/Ongkir</strong> lengkap nomor pesanan siap unggah ke CS Seller Center; dan (c) <strong>PDF Surat Pernyataan Bebas Pungut PPh 22</strong> bagi seller beromzet &le; Rp 500 juta.</li>
+  </ol>
+
+  <div class="footer-note">
+    <span>Tim makan kripik asik — TILARA Seller</span>
+    <span>Paket #4 TILARA Seller • Detail 3/4</span>
+  </div>
+
+  <!-- ==================== HALAMAN 4 ==================== -->
+  <div class="page-break"></div>
+
+  <div class="top-bar">
+    <div class="brand">
+      <div class="brand-title" style="font-size: 13pt;">4. Peta Web Fullstack, Pembagian Peran &amp; Roadmap 27 Hari</div>
+    </div>
+    <div class="meta-right">
+      <div>Target Selesai Internal: <strong>4 Januari 2027</strong> (Buffer 2 Hari)</div>
+    </div>
+  </div>
+
+  <h2>Struktur Aplikasi Web Fullstack (Next.js + API Backend + Database)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 18%;">Rute Halaman</th>
+        <th style="width: 24%;">Nama Modul</th>
+        <th style="width: 58%;">Fungsi Utama di Aplikasi</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>/</code></td>
+        <td><strong>Landing Page</strong></td>
+        <td>Fakta tumpukan potongan marketplace 2026 (15&ndash;22%+), cara kerja 2 lapis, &amp; tombol <strong>"Coba Demo Toko UMKM (Tanpa Login)"</strong>.</td>
+      </tr>
+      <tr>
+        <td><code>/pricing</code></td>
+        <td><strong>Lapis 1: Cek Harga Aman</strong></td>
+        <td>Simulasi sebelum jualan: masukkan modal, ukuran paket, &amp; promo &rarr; langsung keluar peringatan boncos &amp; harga aman minimal.</td>
+      </tr>
+      <tr>
+        <td><code>/audit</code></td>
+        <td><strong>Lapis 2: Audit Pencairan</strong></td>
+        <td>Unggah CSV pencairan Shopee/TikTok (atau 1-klik sampel demo) &rarr; lihat <em>Agent Trace</em>, daftar SKU rugi, salah ongkir, &amp; tombol <strong>Approve</strong>.</td>
+      </tr>
+      <tr>
+        <td><code>/disputes</code></td>
+        <td><strong>Pusat Komplain &amp; PDF</strong></td>
+        <td>Unduh <strong>PDF Daftar Harga Baru</strong>, <strong>PDF Surat Komplain Selisih Ongkir/Biaya</strong>, &amp; <strong>PDF Surat Bebas PPh 22 (&le; Rp 500 jt)</strong>.</td>
+      </tr>
+      <tr>
+        <td><code>/history</code></td>
+        <td><strong>Riwayat Audit Toko</strong></td>
+        <td>Catatan perkembangan laba bersih bulanan dan riwayat komplain selisih dana yang sudah diajukan.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="grid-2">
+    <div class="card avoid-break">
+      <h3>Rencana Tech Stack Ringkas &amp; Produksi</h3>
+      <ul>
+        <li><strong>Frontend &amp; API:</strong> Next.js 16 (App Router, TypeScript) + Tailwind CSS.</li>
+        <li><strong>AI Agent:</strong> Google Gemini API (<code>@google/genai</code> — Function Calling &amp; Profit Advisor).</li>
+        <li><strong>Engine Deterministik:</strong> Rule engine tarif Shopee/TikTok 2026, volumetrik (P&times;L&times;T/6000), &amp; cek batas PPh 22 Rp 500 jt.</li>
+        <li><strong>Database &amp; Deploy:</strong> PostgreSQL (Supabase) / SQLite + Deploy Vercel.</li>
+      </ul>
+    </div>
+    <div class="card avoid-break">
+      <h3>Pembagian Peran Tim makan kripik asik (4 Orang)</h3>
+      <ul>
+        <li><strong>Backend &amp; Rule Engine (1 orang):</strong> Parser CSV pencairan, rumus potongan 2026 deterministik, Gemini Function Calling, &amp; generator PDF.</li>
+        <li><strong>Frontend &amp; UX (1 orang):</strong> 5 halaman fullstack (Cek Harga Aman + Audit Pencairan + HITL + Pusat PDF), deploy Vercel.</li>
+        <li><strong>Data &amp; QA (1 orang):</strong> Susun dataset sampel CSV Shopee/TikTok realistis, uji akurasi rumus, &amp; <em>smoke test</em> tanpa login.</li>
+        <li><strong>Proposal, Poster &amp; Video (1 orang):</strong> Proposal 10 hal (sitasi Bisnis/Katadata/Kompas 2026), Poster 4:5 + QR, Video Demo <em>single-take</em> &amp; Orisinalitas.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Roadmap Eksekusi Menuju Code Freeze (10 Des 2026 &ndash; 6 Jan 2027)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 22%;">Periode</th>
+        <th style="width: 26%;">Fase</th>
+        <th style="width: 52%;">Target Keluaran (Deliverables)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="num"><strong>10 &ndash; 13 Des 2026</strong></td>
+        <td>Kunci Ide &amp; Schema DB</td>
+        <td>Finalisasi kesepakatan tim, setup database (<code>products_hpp</code>, <code>payout_rows</code>, <code>audit_findings</code>, <code>disputes</code>) &amp; dataset CSV sampel.</td>
+      </tr>
+      <tr>
+        <td class="num"><strong>14 &ndash; 22 Des 2026</strong></td>
+        <td>Core Engine 2 Lapis</td>
+        <td>Bangun kalkulator harga aman 2026, auditor CSV deterministik (ongkir volumetrik + retur Rp 1.250 + PPh 22), Gemini Advisor &amp; ekspor PDF.</td>
+      </tr>
+      <tr>
+        <td class="num"><strong>23 &ndash; 30 Des 2026</strong></td>
+        <td>Fullstack UI &amp; Deploy</td>
+        <td>Integrasikan 5 halaman fullstack, uji coba <em>end-to-end</em> tanpa login, dan deploy ke Vercel.</td>
+      </tr>
+      <tr>
+        <td class="num"><strong>31 Des &ndash; 4 Jan 2027</strong></td>
+        <td>7 Berkas Preliminary</td>
+        <td>Susun Proposal 10 hal, Poster 4:5 + QR, rekam Video Demo <em>single-take</em>, lengkapi README 9 bagian &amp; Surat Orisinalitas + Deklarasi AI.</td>
+      </tr>
+      <tr>
+        <td class="num"><strong>5 &ndash; 6 Jan 2027</strong></td>
+        <td>Buffer &amp; Submit Final</td>
+        <td>Uji ulang semua link di mode Incognito, lalu submit final jauh sebelum <strong>6 Jan 2027, 23:59 WIB</strong>.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p style="font-size: 7.9pt; color: #4B5563; margin-top: 6px;"><strong>Keunggulan Strategis Konsep TILARA Seller:</strong> Menyelesaikan masalah paling menyakitkan penjual online Indonesia per Desember 2026 (kenaikan XTRA 1 Des 2026, potongan bertumpuk 15&ndash;23%+, &amp; PPh 22 PMK 37/2025 sejak 1 Okt 2026) dengan 2 lapis perlindungan dan 100% pas dengan brand <strong>TILARA</strong>.</p>
+
+  <div class="footer-note">
+    <span>Tim makan kripik asik — TILARA Seller</span>
+    <span>Paket #4 TILARA Seller • Detail 4/4</span>
+  </div>
+
+</body>
+</html>

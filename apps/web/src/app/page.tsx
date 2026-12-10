@@ -1,233 +1,405 @@
-"use client";
+import Link from "next/link";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { TilaraLogo } from "@/components/TilaraLogo";
+import {
+  FaqAccordion,
+  HeroFloatingFrame,
+  LifecycleAccordion,
+  MdrImpactSimulator,
+} from "@/components/LandingInteractive";
+import {
+  Hero3DBackdropCanvas,
+  Isometric3WayStack,
+  Tilt3DContainer,
+  Vault3DSculpture,
+} from "@/components/Landing3DVisuals";
+import {
+  BeforeAfterPipelineVisual,
+  MacroBiDataBento,
+} from "@/components/LandingDataVisuals";
 
-import { useState } from "react";
-import { useRouter } from "next/navigation";
-import { Navbar } from "@/components/Navbar";
+const CAPABILITY_MATRIX = [
+  {
+    col: "Lapis 1: Depan Kasir",
+    items: [
+      "Ekstraksi foto bukti bayar (Gemini Vision)",
+      "Verifikasi kode RRN ke ledger PJP (< 2 dtk)",
+      "Deteksi editan nominal vs settlement asli",
+      "Monitor Quishing Spike (3x gagal / 20 mnt)",
+    ],
+  },
+  {
+    col: "Lapis 2: Audit 3 Arah",
+    items: [
+      "Impor CSV POS, Multi-PJP, & Mutasi Bank",
+      "Pencocokan RRN lintas cut-off T+1 / T+2",
+      "Audit tarif BI 0% <= Rp100rb (1 Okt 2026)",
+      "Audit tarif UMi 0% <= Rp500rb (1 Des 2024)",
+    ],
+  },
+  {
+    col: "Deteksi Anomali",
+    items: [
+      "Dana nyangkut PJP belum cair ke rekening",
+      "Struk lunas di POS tanpa jejak RRN",
+      "Refund tunai laci tanpa izin supervisor",
+      "Audit drawer 3 titik (POS -> PJP -> Bank)",
+    ],
+  },
+  {
+    col: "Output Ramah UMKM",
+    items: [
+      "Gerbang persetujuan pemilik (HITL Gate)",
+      "PDF Laporan Tutup Shift Harian otomatis",
+      "PDF Surat Komplain RRN siap unggah CS",
+      "1-klik pesan WhatsApp & Email siap kirim",
+    ],
+  },
+];
 
-export default function HomePage() {
-  const router = useRouter();
-  const [targetUrl, setTargetUrl] = useState("");
-  const [repoUrl, setRepoUrl] = useState("");
-  const [loading, setLoading] = useState(false);
-
-  async function handleRunAudit(e: React.FormEvent) {
-    e.preventDefault();
-    const url = targetUrl.trim() || `${window.location.origin}/demo-store`;
-    setLoading(true);
-    try {
-      const resp = await fetch("/api/audit", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ targetUrl: url, repoUrl }),
-      });
-      if (resp.ok) {
-        const data = await resp.json();
-        sessionStorage.setItem("tilara-live-audit", JSON.stringify(data));
-      }
-    } catch {
-      // Fallback to demo audit if worker is offline
-    } finally {
-      setLoading(false);
-      router.push("/audit/batiknusa-demo");
-    }
-  }
-
-  function handleQuickDemo() {
-    setTargetUrl("https://batiknusa-demo.vercel.app/demo-store");
-    setRepoUrl("https://github.com/Rangga11268/TILARA-Tech-League");
-    router.push("/audit/batiknusa-demo");
-  }
-
+export default function LandingPage() {
   return (
-    <div className="min-h-screen flex flex-col">
-      <Navbar active="home" />
-      <main className="flex-1 max-w-6xl mx-auto w-full px-5 py-14 flex flex-col gap-16">
-        {/* HERO SECTION */}
-        <section className="text-center max-w-3xl mx-auto space-y-5 pt-2">
-          <h1 className="text-4xl sm:text-6xl font-semibold tracking-[-0.02em] leading-[1.08] text-[var(--fg-hero)]">
-            Inspeksi, perbaiki, dan buktikan aksesibilitas web.
+    <div className="min-h-screen bg-[#FCFCFA] text-[#0B1120]">
+      {/* ==================== 1. STICKY HEADER + LIVE TELEMETRY STRIP ==================== */}
+      <div className="bg-[#070B14] border-b border-white/10 text-white/80 text-xs py-2 px-6">
+        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+          <span className="font-mono">
+            STATUS SISTEM: <strong className="text-[#00D492]">AKTIF</strong> • Aturan MDR BI 1 Okt 2026 Terpasang
+          </span>
+          <span className="hidden sm:inline font-mono">
+            Tech League GDGoC IPB 2026/2027 • Tim makan kripik asik
+          </span>
+        </div>
+      </div>
+
+      {/* ==================== 2. ATMOSPHERIC EDITORIAL HERO + INTERACTIVE 3D FRAME ==================== */}
+      <section className="tilara-hero-atmosphere text-white relative overflow-hidden">
+        <Hero3DBackdropCanvas />
+        <header className="relative z-10 max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+          <Link href="/" className="flex items-center gap-3">
+            <TilaraLogo size={30} variant="light" />
+            <span className="text-base font-semibold tracking-tight text-white">
+              TILARA <span className="text-[#00D492] font-normal">QRIS</span>
+            </span>
+          </Link>
+
+          <nav className="hidden md:flex items-center gap-8 text-sm text-white/80">
+            <a href="#perbandingan" className="hover:text-white transition-colors">
+              Sebelum vs Sesudah
+            </a>
+            <a href="#alur-4-tahap" className="hover:text-white transition-colors">
+              Cara Kerja
+            </a>
+            <a href="#simulasi-mdr" className="hover:text-white transition-colors">
+              Simulasi MDR
+            </a>
+            <a href="#faq" className="hover:text-white transition-colors">
+              FAQ
+            </a>
+          </nav>
+
+          <div className="flex items-center gap-2.5">
+            <Link
+              href="/cashier-check"
+              className="hidden sm:inline-flex min-h-[44px] sm:h-10 px-4 rounded-md border border-white/15 hover:bg-white/10 text-white text-sm font-medium items-center transition"
+            >
+              Cek Kasir
+            </Link>
+            <Link
+              href="/dashboard"
+              className="min-h-[44px] sm:h-10 px-5 rounded-md bg-white text-[#0B1120] hover:bg-white/90 text-sm font-semibold inline-flex items-center transition"
+            >
+              Masuk Demo
+            </Link>
+          </div>
+        </header>
+
+        <div className="relative z-10 max-w-5xl mx-auto px-6 pt-10 sm:pt-14 pb-10 sm:pb-12 text-center">
+          <h1 className="font-serif text-4xl sm:text-7xl leading-[1.05] tracking-[-0.02em] text-white">
+            Jaga setiap rupiah QRIS,{" "}
+            <span className="italic text-white/85">
+              dari depan kasir sampai cair di rekening.
+            </span>
           </h1>
-          <p className="text-base sm:text-lg text-[var(--fg-muted)] leading-relaxed max-w-xl mx-auto">
-            Agen AI otonom yang menguji navigasi keyboard dan semantik visual, memverifikasi patch di sandbox, lalu membuka Pull Request GitHub.
+          <p className="mt-5 sm:mt-6 text-base sm:text-lg text-white/80 max-w-3xl mx-auto leading-relaxed">
+            QRIS Soundbox hanya membacakan suara uang masuk. TILARA QRIS memverifikasi
+            kode RRN struk pembeli dalam 2 detik sebelum barang diserahkan, lalu mengaudit
+            3 arah (POS &harr; Multi-PJP &harr; Mutasi Bank) sesuai tarif MDR Bank Indonesia 2026.
           </p>
 
-          <div
-            style={{ boxShadow: "var(--shadow-tray)" }}
-            className="rounded-[24px] bg-[var(--layer-tray)] p-3 border border-[var(--border-rim)] text-left"
-          >
-            <form
-              onSubmit={handleRunAudit}
-              style={{ boxShadow: "var(--shadow-card)" }}
-              className="rounded-[16px] bg-[var(--layer-01)] p-5 space-y-4"
+          <div className="mt-7 sm:mt-8 flex flex-wrap items-center justify-center gap-3.5">
+            <Link
+              href="/audit"
+              className="min-h-[44px] h-12 px-7 rounded-md bg-[#00D492] hover:bg-[#05C285] text-[#06211B] text-sm font-semibold inline-flex items-center gap-2 transition"
             >
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              Coba Audit 3 Arah Sekarang <ArrowRight className="w-4 h-4" />
+            </Link>
+            <Link
+              href="/cashier-check"
+              className="min-h-[44px] h-12 px-7 rounded-md border border-white/20 bg-white/5 hover:bg-white/10 text-white text-sm font-medium inline-flex items-center transition"
+            >
+              Uji Lapis 1: Cek Struk Kasir
+            </Link>
+          </div>
+        </div>
+
+        {/* Interactive Tabbed Floating Window with 3D Mouse Tilt */}
+        <div className="relative z-10 max-w-6xl mx-auto px-6 pb-20">
+          <Tilt3DContainer>
+            <HeroFloatingFrame />
+          </Tilt3DContainer>
+        </div>
+      </section>
+
+      {/* ==================== 3. VERIFIED 2026 BI MACRO IMPACT BENTO ==================== */}
+      <MacroBiDataBento />
+
+      {/* ==================== 4. INTERACTIVE BEFORE VS AFTER PIPELINE ==================== */}
+      <section id="perbandingan" className="max-w-7xl mx-auto px-6 py-12 sm:py-20">
+        <BeforeAfterPipelineVisual />
+      </section>
+
+      {/* ==================== 5. INTERACTIVE 3D ISOMETRIC STACK & 4-STAGE LIFECYCLE ==================== */}
+      <section id="alur-4-tahap" className="border-y border-[#0B1120]/8 bg-white">
+        <div className="max-w-7xl mx-auto px-6 py-12 sm:py-20 space-y-10 sm:space-y-14">
+          <Isometric3WayStack />
+
+          <div className="max-w-3xl pt-2">
+            <h2 className="font-serif text-3xl sm:text-5xl tracking-[-0.02em] text-[#0B1120]">
+              Klik setiap tahap untuk melihat bagaimana agen menjaga kas toko Anda.
+            </h2>
+          </div>
+
+          <LifecycleAccordion />
+        </div>
+      </section>
+
+      {/* ==================== 6. INTERACTIVE MID-PAGE BI MDR SIMULATOR ==================== */}
+      <section id="simulasi-mdr" className="max-w-7xl mx-auto px-6 py-12 sm:py-20">
+        <MdrImpactSimulator />
+      </section>
+
+      {/* ==================== 7. DARK ARCHITECTURE & 3D VAULT SHOWCASE ==================== */}
+      <section className="bg-[#0B1120] text-white">
+        <div className="max-w-7xl mx-auto px-6 py-12 sm:py-20 space-y-10 sm:space-y-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-7 space-y-4">
+              <h2 className="font-serif text-3xl sm:text-5xl">
+                AI bertugas membaca &amp; bernalar. Kode deterministik yang menghitung Rupiah.
+              </h2>
+              <p className="text-sm sm:text-base text-white/75 leading-relaxed max-w-2xl">
+                Seluruh angka Rupiah, batas tarif MDR BI 1 Okt 2026, dan pencocokan RRN
+                dijalankan oleh engine deterministik di atas PostgreSQL 17, bukan tebakan model bahasa.
+              </p>
+              <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4 pt-4 border-t border-white/10 text-sm">
                 <div>
-                  <label htmlFor="target-url" className="block text-xs font-medium text-[var(--fg-default)] mb-1.5">
-                    Target URL Website
-                  </label>
-                  <input
-                    id="target-url"
-                    type="text"
-                    value={targetUrl}
-                    onChange={(e) => setTargetUrl(e.target.value)}
-                    placeholder="https://toko-anda.vercel.app/checkout"
-                    className="w-full h-10 bg-[var(--layer-02)] border border-[var(--border-hairline)] rounded-lg px-3.5 text-xs font-mono text-[var(--fg-default)] placeholder:text-[var(--fg-muted)]/60"
-                  />
+                  <dt className="font-semibold text-[#00D492]">Presisi BIGINT + RLS</dt>
+                  <dd className="text-white/70 text-xs mt-1">Nominal Rupiah tersimpan utuh tanpa pembulatan float di Supabase PostgreSQL 17.</dd>
                 </div>
                 <div>
-                  <label htmlFor="repo-url" className="block text-xs font-medium text-[var(--fg-default)] mb-1.5">
-                    GitHub Repository (opsional)
-                  </label>
-                  <input
-                    id="repo-url"
-                    type="text"
-                    value={repoUrl}
-                    onChange={(e) => setRepoUrl(e.target.value)}
-                    placeholder="https://github.com/org/repo"
-                    className="w-full h-10 bg-[var(--layer-02)] border border-[var(--border-hairline)] rounded-lg px-3.5 text-xs font-mono text-[var(--fg-default)] placeholder:text-[var(--fg-muted)]/60"
-                  />
+                  <dt className="font-semibold text-[#00D492]">Gerbang Persetujuan HITL</dt>
+                  <dd className="text-white/70 text-xs mt-1">Pembukuan dan surat komplain hanya dieksekusi setelah pemilik klik Approve.</dd>
+                </div>
+                <div>
+                  <dt className="font-semibold text-[#00D492]">Ekspor PDF Siap Pakai</dt>
+                  <dd className="text-white/70 text-xs mt-1">Menghasilkan Laporan Tutup Shift dan Surat Sengketa RRN berformat PDF asli.</dd>
+                </div>
+                <div>
+                  <dt className="font-semibold text-[#00D492]">Audit Trail Permanen</dt>
+                  <dd className="text-white/70 text-xs mt-1">Setiap langkah agen dan siapa yang menyetujui tercatat rapi di audit log.</dd>
+                </div>
+              </dl>
+            </div>
+            <div className="lg:col-span-5">
+              <Vault3DSculpture />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ==================== 8. SCANNABLE CAPABILITY SPEC SHEET ==================== */}
+      <section className="max-w-7xl mx-auto px-6 py-12 sm:py-20 space-y-8">
+        <div className="max-w-3xl">
+          <h2 className="font-serif text-3xl sm:text-5xl text-[#0B1120]">
+            Semua alat yang dibutuhkan pemilik UMKM dalam satu workspace.
+          </h2>
+        </div>
+
+        <div className="bg-white border border-[#0B1120]/10 rounded-xl overflow-hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#0B1120]/8">
+          {CAPABILITY_MATRIX.map((col) => (
+            <div key={col.col} className="p-6 space-y-3.5">
+              <h3 className="text-sm font-bold text-[#0B1120] border-b border-[#0B1120]/8 pb-2.5">
+                {col.col}
+              </h3>
+              <ul className="space-y-2.5 text-sm text-[#475569]">
+                {col.items.map((it) => (
+                  <li key={it} className="flex items-start gap-2.5">
+                    <CheckCircle2 className="w-4 h-4 text-[#059669] shrink-0 mt-0.5" />
+                    <span>{it}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ==================== 9. FAQ ACCORDION + DUAL CONVERSION BAND ==================== */}
+      <section id="faq" className="border-t border-[#0B1120]/8 bg-white">
+        <div className="max-w-4xl mx-auto px-6 py-12 sm:py-20 space-y-8">
+          <div className="text-center space-y-2">
+            <h2 className="font-serif text-3xl sm:text-5xl text-[#0B1120]">
+              Pertanyaan yang paling sering diajukan pemilik usaha.
+            </h2>
+          </div>
+
+          <FaqAccordion />
+        </div>
+      </section>
+
+      <section className="max-w-7xl mx-auto px-6 py-10 sm:py-16">
+        <div className="rounded-2xl bg-[#0B1120] text-white p-7 sm:p-12 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="space-y-2.5 max-w-2xl">
+            <h3 className="font-serif text-3xl sm:text-4xl">
+              Mulai jaga arus kas QRIS toko Anda sekarang.
+            </h3>
+            <p className="text-sm text-white/75 leading-relaxed">
+              Buka Dashboard UMKM untuk melihat ringkasan, uji Cek Cepat Kasir di Lapis 1,
+              atau jalankan Audit 3 Arah Lapis 2 beserta unduhan PDF aslinya.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3 shrink-0">
+            <Link
+              href="/dashboard"
+              className="min-h-[44px] h-12 px-6 rounded-md bg-[#00D492] hover:bg-[#05C285] text-[#06211B] text-sm font-semibold inline-flex items-center transition"
+            >
+              Buka Dashboard UMKM
+            </Link>
+            <Link
+              href="/audit"
+              className="min-h-[44px] h-12 px-6 rounded-md border border-white/20 bg-white/5 hover:bg-white/10 text-white text-sm font-medium inline-flex items-center transition"
+            >
+              Jalankan Audit Shift
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ==================== ARCHITECTURAL SAAS MEGA-FOOTER ==================== */}
+      <footer className="bg-[#070B14] text-white border-t border-white/10 overflow-hidden">
+        <div className="max-w-7xl mx-auto px-6 pt-12 sm:pt-16 pb-10 space-y-10">
+          {/* Top Brand & Live Status Row */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-8 border-b border-white/10">
+            <div className="flex items-center gap-3">
+              <TilaraLogo size={26} variant="light" />
+              <div>
+                <div className="text-sm font-bold tracking-tight">TILARA QRIS</div>
+                <div className="text-[11px] text-white/55">
+                  Penjaga Arus Kas QRIS 2 Lapis untuk UMKM Indonesia
                 </div>
               </div>
+            </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                <div className="flex flex-wrap items-center gap-2.5">
-                  <button
-                    type="submit"
-                    disabled={loading}
-                    style={{ boxShadow: "var(--shadow-btn)" }}
-                    className="h-10 bg-[var(--accent-primary)] hover:bg-[var(--accent-hover)] text-white text-xs font-semibold px-5 rounded-lg transition cursor-pointer disabled:opacity-60"
-                  >
-                    {loading ? "Running Playwright..." : "Run Autonomous Audit"}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={handleQuickDemo}
-                    style={{ boxShadow: "var(--shadow-card)" }}
-                    className="h-10 bg-[var(--layer-01)] hover:bg-[var(--layer-02)] text-[var(--fg-default)] border border-[var(--border-hairline)] text-xs font-medium px-4 rounded-lg transition cursor-pointer"
-                  >
-                    Load BatikNusa Demo
-                  </button>
-                </div>
-                <span className="text-xs font-mono text-[var(--fg-muted)]">54% → 96% Verified</span>
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-[11px] font-mono text-white/80">
+                <span className="w-2 h-2 rounded-full bg-[#00D492]" />
+                Supabase PG17 (ap-southeast-1) • Aktif
+              </span>
+              <Link
+                href="/dashboard"
+                className="h-8 px-3.5 rounded-md bg-[#00D492] hover:bg-[#05C285] text-[#06211B] text-xs font-semibold inline-flex items-center gap-1.5 transition"
+              >
+                Buka Workspace <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+          </div>
+
+          {/* 5-Column Mega Navigation */}
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-8 text-xs">
+            <div className="space-y-3">
+              <div className="font-mono text-[10px] uppercase tracking-wider text-white/45">
+                Workspace
               </div>
-            </form>
-          </div>
-        </section>
-
-        {/* DATA & URGENSI INDONESIA */}
-        <section aria-label="Fakta & Data Aksesibilitas" className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div style={{ boxShadow: "var(--shadow-card)" }} className="rounded-[16px] bg-[var(--layer-01)] p-6 space-y-1.5">
-            <div className="text-3xl font-semibold tracking-tight text-[var(--fg-hero)]">22,5 Juta+</div>
-            <div className="text-xs font-semibold text-[var(--fg-default)]">Penyandang Disabilitas di Indonesia</div>
-            <p className="text-xs text-[var(--fg-muted)] leading-relaxed">
-              Sekitar 17 juta berada di usia produktif (Susenas BPS), namun sering terblokir dari transaksi e-commerce akibat tombol &amp; modal tak aksesibel.
-            </p>
-          </div>
-          <div style={{ boxShadow: "var(--shadow-card)" }} className="rounded-[16px] bg-[var(--layer-01)] p-6 space-y-1.5">
-            <div className="text-3xl font-semibold tracking-tight text-[var(--fg-hero)]">100%</div>
-            <div className="text-xs font-semibold text-[var(--fg-default)]">Portal Lokal Gagal WCAG 2.0 AA</div>
-            <p className="text-xs text-[var(--fg-muted)] leading-relaxed">
-              Studi terhadap 41 portal siber Indonesia menemukan rata-rata 635 error per situs pada konten non-teks dan navigasi keyboard.
-            </p>
-          </div>
-          <div style={{ boxShadow: "var(--shadow-card)" }} className="rounded-[16px] bg-[var(--layer-01)] p-6 space-y-1.5">
-            <div className="text-3xl font-semibold tracking-tight text-[var(--fg-hero)]">~57%</div>
-            <div className="text-xs font-semibold text-[var(--fg-default)]">Batas Maksimal Scanner Statis</div>
-            <p className="text-xs text-[var(--fg-muted)] leading-relaxed">
-              Tool otomatis biasa gagal menangkap <em>keyboard trap</em> dan atribut <code className="font-mono">alt=&quot;DSC001.jpg&quot;</code> yang tidak bermakna.
-            </p>
-          </div>
-        </section>
-
-        {/* 3 PILAR WORKFLOW */}
-        <section
-          aria-label="Arsitektur Kerja"
-          style={{ boxShadow: "var(--shadow-tray)" }}
-          className="rounded-[24px] bg-[var(--layer-tray)] p-3 border border-[var(--border-rim)]"
-        >
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-            <div style={{ boxShadow: "var(--shadow-card)" }} className="rounded-[16px] bg-[var(--layer-01)] p-6 space-y-2">
-              <div className="text-xs font-mono text-[var(--accent-primary)] font-semibold">01 / Deteksi</div>
-              <h2 className="text-base font-semibold text-[var(--fg-default)]">Rule + Keyboard + Vision</h2>
-              <p className="text-xs text-[var(--fg-muted)] leading-relaxed">
-                Menggabungkan <code className="font-mono">axe-core</code>, simulasi tombol <code className="font-mono">Tab/Esc</code> Playwright, dan Gemini Vision.
-              </p>
+              <ul className="space-y-2 text-white/75">
+                <li><Link href="/dashboard" className="hover:text-[#00D492] transition-colors">Dashboard UMKM</Link></li>
+                <li><Link href="/cashier-check" className="hover:text-[#00D492] transition-colors">Cek Cepat Kasir</Link></li>
+                <li><Link href="/audit" className="hover:text-[#00D492] transition-colors">Audit Tutup Shift</Link></li>
+                <li><Link href="/disputes" className="hover:text-[#00D492] transition-colors">Pusat Sengketa PDF</Link></li>
+                <li><Link href="/history" className="hover:text-[#00D492] transition-colors">Riwayat &amp; Audit Log</Link></li>
+              </ul>
             </div>
-            <div style={{ boxShadow: "var(--shadow-card)" }} className="rounded-[16px] bg-[var(--layer-01)] p-6 space-y-2">
-              <div className="text-xs font-mono text-[var(--accent-primary)] font-semibold">02 / Verifikasi</div>
-              <h2 className="text-base font-semibold text-[var(--fg-default)]">Sandbox Proof-Gate</h2>
-              <p className="text-xs text-[var(--fg-muted)] leading-relaxed">
-                Setiap patch diterapkan dan diuji ulang di sandbox terisolasi untuk memastikan 0 regresi sebelum disetujui.
-              </p>
+
+            <div className="space-y-3">
+              <div className="font-mono text-[10px] uppercase tracking-wider text-white/45">
+                Kemampuan Agen
+              </div>
+              <ul className="space-y-2 text-white/75">
+                <li><a href="#perbandingan" className="hover:text-[#00D492] transition-colors">Ekstraksi RRN Vision</a></li>
+                <li><a href="#alur-4-tahap" className="hover:text-[#00D492] transition-colors">Deteksi Quishing 3x</a></li>
+                <li><a href="#alur-4-tahap" className="hover:text-[#00D492] transition-colors">Rekonsiliasi 3 Arah</a></li>
+                <li><a href="#simulasi-mdr" className="hover:text-[#00D492] transition-colors">Simulasi MDR BI 2026</a></li>
+              </ul>
             </div>
-            <div style={{ boxShadow: "var(--shadow-card)" }} className="rounded-[16px] bg-[var(--layer-01)] p-6 space-y-2">
-              <div className="text-xs font-mono text-[var(--accent-primary)] font-semibold">03 / Kendali</div>
-              <h2 className="text-base font-semibold text-[var(--fg-default)]">Audio &amp; GitHub PR</h2>
-              <p className="text-xs text-[var(--fg-muted)] leading-relaxed">
-                Dengarkan simulasi suara Screen Reader Before vs After, sunting diff bila perlu, lalu kirim Pull Request.
-              </p>
+
+            <div className="space-y-3">
+              <div className="font-mono text-[10px] uppercase tracking-wider text-white/45">
+                Unduh Sampel CSV
+              </div>
+              <ul className="space-y-2 text-white/75">
+                <li><a href="/api/templates/pos" className="hover:text-[#00D492] transition-colors">Sample POS.csv</a></li>
+                <li><a href="/api/templates/pjp" className="hover:text-[#00D492] transition-colors">Sample Multi-PJP.csv</a></li>
+                <li><a href="/api/templates/bank" className="hover:text-[#00D492] transition-colors">Sample Mutasi Bank.csv</a></li>
+              </ul>
+            </div>
+
+            <div className="space-y-3">
+              <div className="font-mono text-[10px] uppercase tracking-wider text-white/45">
+                Regulasi Acuan
+              </div>
+              <ul className="space-y-2 text-white/75">
+                <li>BI MDR 0% &le; Rp 100rb (1 Okt 2026)</li>
+                <li>BI UMi 0% &le; Rp 500rb (Des 2024)</li>
+                <li>RDG BI Nov 2026 (51,31 Jt Merchant)</li>
+                <li>Akses Demo Tanpa Login</li>
+              </ul>
+            </div>
+
+            <div className="space-y-3">
+              <div className="font-mono text-[10px] uppercase tracking-wider text-white/45">
+                Tim makan kripik asik
+              </div>
+              <ul className="space-y-2 text-white/75">
+                <li>Ivano Wisnu Budi Laras (Kapten)</li>
+                <li>Darell Rangga Putra Rachman</li>
+                <li>Alfatih</li>
+                <li>Ahmad Khoir Al-baasith</li>
+              </ul>
             </div>
           </div>
-        </section>
 
-        {/* PERBANDINGAN DENGAN SCANNER BIASA */}
-        <section className="space-y-4">
-          <div className="text-center space-y-1">
-            <h2 className="text-2xl font-semibold text-[var(--fg-hero)]">Mengapa TILARA Berbeda?</h2>
-            <p className="text-xs text-[var(--fg-muted)]">Perbandingan langsung dengan scanner aksesibilitas statis dan overlay widget.</p>
+          {/* Integrated Regulatory Footnotes */}
+          <div className="pt-8 border-t border-white/10 space-y-1.5 text-[11px] text-white/50 leading-relaxed">
+            <div>
+              <strong className="text-white/75">[1]</strong> Data adopsi QRIS Bank Indonesia per Oktober 2026 (RDG BI 18 Nov 2026): 71,91 juta pengguna, 51,31 juta merchant, pertumbuhan volume +70,95% YoY; proporsi 96,68% merchant UMKM berdasarkan rilis data BI Juni 2026.
+            </div>
+            <div>
+              <strong className="text-white/75">[2]</strong> Kebijakan tarif MDR QRIS 0% untuk transaksi s.d. Rp 100.000 bagi seluruh kategori merchant berlaku efektif 1 Oktober 2026 (di atas Rp 100.000 berlaku 0,7% reguler, 0,6% pendidikan, 0,4% SPBU).
+            </div>
+            <div>
+              <strong className="text-white/75">[3]</strong> Kategori Usaha Mikro (UMi) tetap memperoleh tarif MDR 0% untuk transaksi s.d. Rp 500.000 (berlaku sejak 1 Desember 2024) dan 0,3% untuk transaksi di atas Rp 500.000.
+            </div>
           </div>
-          <div
-            style={{ boxShadow: "var(--shadow-card)" }}
-            className="rounded-[16px] bg-[var(--layer-01)] border border-[var(--border-hairline)] overflow-x-auto"
-          >
-            <table className="w-full text-left text-xs">
-              <thead className="bg-[var(--layer-02)] text-[var(--fg-muted)] border-b border-[var(--border-hairline)]">
-                <tr>
-                  <th className="px-5 py-3 font-medium">Kemampuan</th>
-                  <th className="px-5 py-3 font-medium">Scanner Statis (Lighthouse / WAVE)</th>
-                  <th className="px-5 py-3 font-semibold text-[var(--accent-primary)]">TILARA Agent</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[var(--border-hairline)]">
-                <tr>
-                  <td className="px-5 py-3 font-medium text-[var(--fg-default)]">Deteksi Keyboard Trap (Tab / Esc)</td>
-                  <td className="px-5 py-3 text-[var(--fg-muted)]">Tidak terdeteksi</td>
-                  <td className="px-5 py-3 font-semibold text-[var(--accent-primary)]">Ya (Playwright Headless Probe)</td>
-                </tr>
-                <tr>
-                  <td className="px-5 py-3 font-medium text-[var(--fg-default)]">Audit Semantik Alt Text</td>
-                  <td className="px-5 py-3 text-[var(--fg-muted)]">Hanya cek kosong/tidak</td>
-                  <td className="px-5 py-3 font-semibold text-[var(--accent-primary)]">Ya (Gemini Vision Kontekstual)</td>
-                </tr>
-                <tr>
-                  <td className="px-5 py-3 font-medium text-[var(--fg-default)]">Perbaikan Kode &amp; Bukti 0-Regresi</td>
-                  <td className="px-5 py-3 text-[var(--fg-muted)]">Hanya laporan teks</td>
-                  <td className="px-5 py-3 font-semibold text-[var(--accent-primary)]">Patch + Re-Verify Sandbox + GitHub PR</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
 
-        {/* FAQ SINGKAT */}
-        <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div style={{ boxShadow: "var(--shadow-card)" }} className="rounded-[16px] bg-[var(--layer-01)] p-5 space-y-1.5">
-            <h3 className="text-sm font-semibold text-[var(--fg-default)]">Apakah agen langsung mengubah kode produksi?</h3>
-            <p className="text-xs text-[var(--fg-muted)] leading-relaxed">
-              Tidak. TILARA menerapkan gerbang <em>Human-in-the-Loop</em>: developer meninjau diff, mendengar audio Before/After, lalu klik Approve sebelum PR dibuat.
-            </p>
+          {/* Subtle Editorial Oversized Wordmark */}
+          <div className="pt-4 border-t border-white/5 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div className="font-serif text-4xl sm:text-6xl tracking-tight text-white/10 select-none leading-none">
+              TILARA QRIS
+            </div>
+            <div className="text-[11px] font-mono text-white/45">
+              Tech League GDGoC IPB University 2026/2027 • Software Development
+            </div>
           </div>
-          <div style={{ boxShadow: "var(--shadow-card)" }} className="rounded-[16px] bg-[var(--layer-01)] p-5 space-y-1.5">
-            <h3 className="text-sm font-semibold text-[var(--fg-default)]">Bagaimana cara mencoba tanpa repositori GitHub?</h3>
-            <p className="text-xs text-[var(--fg-muted)] leading-relaxed">
-              Cukup masukkan URL publik apa saja atau klik <strong>Load BatikNusa Demo</strong> untuk menguji alur lengkap di sandbox terisolasi.
-            </p>
-          </div>
-        </section>
-      </main>
-
-      <footer className="border-t border-[var(--border-hairline)] py-6 text-center text-xs text-[var(--fg-muted)]">
-        TILARA • Tim RiksaKarsa • Tech League GDGoC IPB University 2026
+        </div>
       </footer>
     </div>
   );

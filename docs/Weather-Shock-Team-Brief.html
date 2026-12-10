@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Weather-Shock Agent — Briefing Konsep & Guidebook Tim makan kripik asik</title>
+  <style>
+    @page { size: A4; margin: 12mm 14mm 13mm 14mm; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: #111827;
+      background: #ffffff;
+      font-size: 8.8pt;
+      line-height: 1.42;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .page-break { page-break-before: always; break-before: page; }
+    .avoid-break { break-inside: avoid; page-break-inside: avoid; }
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid #111827;
+      padding-bottom: 9px;
+      margin-bottom: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-title { font-size: 15pt; font-weight: 700; letter-spacing: -0.02em; color: #0B1120; line-height: 1.1; }
+    .brand-sub { font-size: 8.2pt; color: #4B5563; margin-top: 2px; }
+    .meta-right { text-align: right; font-size: 7.8pt; color: #4B5563; line-height: 1.4; }
+    .meta-right strong { color: #0F766E; }
+    h1 { font-size: 14pt; font-weight: 700; letter-spacing: -0.02em; color: #0B1120; margin-bottom: 5px; }
+    h2 { font-size: 10.8pt; font-weight: 700; color: #0B1120; margin-top: 12px; margin-bottom: 6px; padding-bottom: 3px; border-bottom: 1px solid #E5E7EB; }
+    h3 { font-size: 9.2pt; font-weight: 700; color: #111827; margin-bottom: 4px; }
+    p { margin-bottom: 7px; color: #374151; }
+    ul, ol { padding-left: 16px; margin-bottom: 7px; color: #374151; }
+    li { margin-bottom: 3.5px; }
+    code { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 7.9pt; background: #F3F4F6; padding: 1px 4px; border-radius: 3px; color: #0B1120; }
+    .hero-box { background: #F7F7F5; border: 1px solid #E5E7EB; border-left: 4px solid #0F766E; border-radius: 6px; padding: 11px 13px; margin-bottom: 12px; }
+    .hero-box p:last-child { margin-bottom: 0; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-bottom: 12px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin-bottom: 10px; }
+    .card { border: 1px solid #E5E7EB; border-radius: 6px; padding: 9px 11px; background: #FFFFFF; }
+    .card-stat { font-size: 12.5pt; font-weight: 700; color: #0F766E; font-variant-numeric: tabular-nums; margin-bottom: 2px; }
+    .card-label { font-size: 8pt; font-weight: 600; color: #111827; margin-bottom: 2px; }
+    .card-desc { font-size: 7.8pt; color: #4B5563; line-height: 1.38; }
+    .warn-box { background: #FEF2F2; border: 1px solid #FECACA; border-left: 4px solid #B91C1C; border-radius: 6px; padding: 9px 11px; margin-top: 8px; margin-bottom: 10px; font-size: 8.2pt; color: #7F1D1D; }
+    .warn-box strong { color: #991B1B; }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 9px; font-size: 8pt; }
+    th { background: #F9FAFB; color: #111827; font-weight: 600; text-align: left; padding: 5px 7px; border: 1px solid #E5E7EB; }
+    td { padding: 5px 7px; border: 1px solid #E5E7EB; color: #374151; vertical-align: top; }
+    .num { font-variant-numeric: tabular-nums; }
+    .diagram-wrap { border: 1px solid #E5E7EB; border-radius: 6px; background: #FAFAF8; padding: 10px; margin-bottom: 12px; }
+    .footer-note { margin-top: 12px; padding-top: 7px; border-top: 1px solid #E5E7EB; font-size: 7.5pt; color: #6B7280; display: flex; justify-content: space-between; }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== HALAMAN 1 ==================== -->
+  <div class="top-bar">
+    <div class="brand">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="36" height="36">
+        <path fill="#0B1120" d="M24 52 H120 L92 84 H44 C32 84 24 74 24 62 Z"/>
+        <path fill="#0B1120" d="M68 100 H108 V208 L68 168 Z"/>
+        <path fill="#059669" d="M120 116 L152 84 V180 L120 212 Z"/>
+        <path fill="#00D492" d="M120 116 L184 52 H232 C232 68 222 84 204 84 H152 V136 L120 168 Z"/>
+      </svg>
+      <div>
+        <div class="brand-title">Weather-Shock Dark Store Agent — Briefing Tim</div>
+        <div class="brand-sub">Kandidat Potensial #2 (B2B Operasional Paling Visual) • Tim makan kripik asik</div>
+      </div>
+    </div>
+    <div class="meta-right">
+      <div><strong>Tech League GDGoC IPB 2026/2027</strong></div>
+      <div>Cabang: Software Development</div>
+      <div>Code Freeze: <strong>6 Januari 2027, 23:59 WIB</strong></div>
+    </div>
+  </div>
+
+  <div class="hero-box">
+    <h1>Kandidat #2: Quick-Commerce "Weather-Shock" Dark Store Rebalancing Agent</h1>
+    <p><strong>Autonomous City Operations &amp; Fleet Rebalancing Agent.</strong> Web fullstack operasional dengan peta kota <em>real-time</em> untuk <em>City Operations Manager</em> layanan <em>quick-commerce</em> (pengiriman 15&ndash;30 menit). Saat hujan lokal mendadak memicu lonjakan pesanan dan kurir berteduh, agen otomatis menghitung simulasi SLA &amp; biaya, meminta persetujuan manajer (HITL), lalu memangkas radius toko dan mengirim insentif kurir zona tetangga.</p>
+  </div>
+
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-stat">58m &rarr; 26m</div>
+      <div class="card-label">Penyelamatan SLA Visual</div>
+      <div class="card-desc">Efek demo paling dramatis: lingkaran radius di peta menyusut dari 5 km ke 2,5 km dan SLA kembali di bawah 30 menit.</div>
+    </div>
+    <div class="card">
+      <div class="card-stat">10 / 10</div>
+      <div class="card-label">Anti-"Mending ChatGPT"</div>
+      <div class="card-desc">Tanpa kotak chat sama sekali; pemicu cuaca + query SQL + rumus antrean deterministik + mutasi peta &amp; webhook.</div>
+    </div>
+    <div class="card">
+      <div class="card-stat">ROI 28&times;</div>
+      <div class="card-label">Dampak Ekonomi Terukur</div>
+      <div class="card-desc">Biaya micro-bonus kurir Rp 60.000 menyelamatkan ~14 order batal (potensi omzet hilang Rp 1.680.000).</div>
+    </div>
+  </div>
+
+  <h2>1. Masalah Nyata di Lapangan &amp; Mengapa Perlu AI Agent</h2>
+  <p>Di kota besar seperti Jabodetabek, hujan deras lokal sering turun mendadak hanya di 1&ndash;2 kecamatan (misal Kemang), sementara kecamatan tetangga (Kebayoran Baru, Cilandak) cerah. Dalam 10 menit pertama, pesanan belanja harian melonjak sementara kurir menepi berteduh:</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 25%;">Masalah Operasional</th>
+        <th style="width: 37%;">Dampak Jika Direspons Manual</th>
+        <th style="width: 38%;">Solusi Otonom Weather-Shock Agent</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1. Antrean Meledak Melebihi SLA</strong></td>
+        <td>Janji pengiriman 30 menit molor ke 60&ndash;90 menit; pelanggan marah dan membatalkan pesanan.</td>
+        <td>Deteksi otomatis saat <code>rainfall &gt; 15 mm/jam</code> dan <code>order/rider &gt; 3,5</code> tanpa menunggu prompt manusia.</td>
+      </tr>
+      <tr>
+        <td><strong>2. Armada Tidak Seimbang</strong></td>
+        <td>Kurir menumpuk menganggur (<em>idle</em>) di zona cerah tetangga (radius 3&ndash;5 km), sementara zona hujan kekurangan kurir.</td>
+        <td>Query SQL ke tabel <code>riders</code> zona tetangga lalu hitung insentif minimal untuk menarik kurir <em>idle</em>.</td>
+      </tr>
+      <tr>
+        <td><strong>3. Dilema Omzet vs Margin</strong></td>
+        <td>Pangkas radius = tolak order baru; kasih bonus kurir = potong margin. Manajer bingung memilih angka aman.</td>
+        <td>Bandingkan 3 skenario (Pangkas Radius / Insentif / Hybrid) dengan <strong>rumus SLA &amp; ROI deterministik</strong>, lalu serahkan ke HITL Manajer.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="footer-note">
+    <span>Tim makan kripik asik — Weather-Shock Dark Store Agent</span>
+    <span>Paket #3 Weather-Shock • Detail 1/4</span>
+  </div>
+
+  <!-- ==================== HALAMAN 2 ==================== -->
+  <div class="page-break"></div>
+
+  <div class="top-bar">
+    <div class="brand">
+      <div class="brand-title" style="font-size: 13pt;">2. Poin Wajib Guidebook Tech League 2026/2027</div>
+    </div>
+    <div class="meta-right">
+      <div>Sumber: <code>docs/software-development.pdf</code> (27 halaman)</div>
+    </div>
+  </div>
+
+  <p><strong>Tema Resmi:</strong> <em>"Agentic Era: Human-AI Collaboration in the Digital Economy"</em>. Berikut pemetaan ketat 5 syarat wajib Guidebook terhadap konsep <strong>Weather-Shock Dark Store Rebalancing Agent</strong>:</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 26%;">Syarat Wajib Guidebook</th>
+        <th style="width: 34%;">Artinya Bagi Tim Kita</th>
+        <th style="width: 40%;">Implementasi Nyata di Weather-Shock Agent</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1 Masalah + 1 Pelanggan Utama</strong> (hal. 4)</td>
+        <td>Fokus satu masalah produktivitas ekonomi digital; tidak melebar.</td>
+        <td><strong>Pelanggan:</strong> City Operations Manager quick-commerce.<br/><strong>Masalah:</strong> Krisis SLA &amp; pembatalan order saat hujan lokal mendadak.</td>
+      </tr>
+      <tr>
+        <td><strong>Pilar 1: Beyond Text Generation</strong> (hal. 6)</td>
+        <td>Antarmuka bukan chatbot; harus berupa perangkat lunak operasional.</td>
+        <td><strong>Live City Operations Map</strong> (peta 4 dark store + lingkaran radius) &amp; pemicu anomali cuaca <em>event-driven</em>.</td>
+      </tr>
+      <tr>
+        <td><strong>Pilar 2: Tool Calling / Action Execution</strong> (hal. 6)</td>
+        <td>Agen mengeksekusi fungsi backend/DB/API nyata secara terukur.</td>
+        <td><code>get_weather_telemetry</code> (Open-Meteo/sim), <code>query_store_and_fleet_db</code>, <code>calculate_sla_simulation</code>, <code>execute_store_radius_update</code>, webhook.</td>
+      </tr>
+      <tr>
+        <td><strong>Pilar 3: Reasoning &amp; Task Decomposition</strong> (hal. 6)</td>
+        <td>Memecah insiden menjadi sub-tugas &amp; menimbang <em>trade-off</em>.</td>
+        <td>Audit Kapasitas Toko &rarr; Audit Kurir Tetangga &rarr; Simulasi 3 Skenario (Radius/Insentif/Hybrid) &rarr; Susun <em>Action Payload</em>.</td>
+      </tr>
+      <tr>
+        <td><strong>Pilar 4: Human-in-the-Loop (HITL)</strong> (hal. 6)</td>
+        <td>Aksi berdampak finansial wajib terkunci sebelum izin manusia.</td>
+        <td>Manajer meninjau perbandingan <strong>Tanpa Tindakan vs Rekomendasi Agen</strong>, geser slider radius/bonus, lalu klik <strong>Approve &amp; Execute</strong>.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Aturan Main, Timeline Resmi &amp; Jebakan Pengurangan Poin / Diskualifikasi</h2>
+  <div class="grid-2">
+    <div class="card avoid-break">
+      <h3>Timeline Kritis (WIB / UTC+7)</h3>
+      <ul>
+        <li><strong>10 Des 2026 &ndash; 4 Jan 2027:</strong> Pengerjaan produk &amp; 7 berkas Preliminary <em>(target internal selesai 4 Jan)</em>.</li>
+        <li><strong>6 Jan 2027, 23:59 WIB:</strong> <strong>DEADLINE &amp; CODE FREEZE.</strong> Telat 1 menit = ditolak. Kode &amp; fitur inti dikunci.</li>
+        <li><strong>11 Jan 2027:</strong> Pengumuman Top 5 Finalis (konfirmasi sebelum 23:59 WIB).</li>
+        <li><strong>11 &ndash; 19 Jan 2027:</strong> Voting Juara Favorit di IG <code>@gdgoc.ipb</code> (Poster + QR Code).</li>
+        <li><strong>16 &amp; 17 Jan 2027:</strong> Pitch Deck Due (16 Jan) &amp; Live Demo Final Zoom (17 Jan).</li>
+        <li><strong>30 Jan 2027:</strong> Awarding Offline (wajib hadir min. 1 perwakilan tim).</li>
+      </ul>
+    </div>
+    <div class="card avoid-break">
+      <h3>7 Berkas Wajib Preliminary (Sebelum 6 Jan)</h3>
+      <ol>
+        <li><strong>Proposal PDF</strong> (<code>SoftDev_makan kripik asik_Ivano Wisnu Budi Laras_Proposal.pdf</code>, maks 10 MB, A4, L4/T3/R3/B3 cm, spasi 1,5, maks 10 hal isi + 1 hal IEEE + 5 hal lampiran 3&ndash;6 screenshot UI).</li>
+        <li><strong>Poster 4:5</strong> (<code>..._Poster.png/.jpg</code>, min 1080&times;1350 px, maks 5 MB, QR preview tanpa login).</li>
+        <li><strong>Surat Orisinalitas PDF</strong> (template resmi + <strong>deklarasi AI</strong>).</li>
+        <li><strong>Repo Publik GitHub</strong> (<code>README.md</code> 9 bagian wajib).</li>
+        <li><strong>Live App URL</strong> (tanpa login, aktif min. s.d. 19 Jan).</li>
+        <li><strong>Video Demo 90 dtk &ndash; 3 mnt</strong> (720p, <em>single-take</em>, data sintetis).</li>
+        <li><strong>Data Identitas Tim</strong> lengkap (2&ndash;4 orang, tidak boleh solo).</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="warn-box avoid-break">
+    <strong>Jebakan Fatal &amp; Catatan Khusus Ide Ini:</strong> (1) Salah nama file = <strong>-5 poin</strong>; (2) Repo privat / URL mati = <strong>tidak dinilai</strong>; (3) AI tidak dideklarasikan = <strong>DISKUALIFIKASI</strong>; (4) Karena data dark store bersifat sintetis, kita wajib pasang <strong>Live Open-Meteo Weather API</strong> (koordinat Jakarta Selatan) + rumus antrean nyata agar tidak dianggap "simulasi mainan" oleh juri bisnis.
+  </div>
+
+  <div class="footer-note">
+    <span>Tim makan kripik asik — Weather-Shock Dark Store Agent</span>
+    <span>Paket #3 Weather-Shock • Detail 2/4</span>
+  </div>
+
+  <!-- ==================== HALAMAN 3 ==================== -->
+  <div class="page-break"></div>
+
+  <div class="top-bar">
+    <div class="brand">
+      <div class="brand-title" style="font-size: 13pt;">3. Alur Kerja Sistem (End-to-End) &amp; Arsitektur AI Agent</div>
+    </div>
+    <div class="meta-right">
+      <div>Pola Juara 1 Hackathon 2025&ndash;2026: <strong>Control-Room Ops + HITL</strong></div>
+    </div>
+  </div>
+
+  <div class="diagram-wrap avoid-break">
+    <svg viewBox="0 0 740 245" width="100%" xmlns="http://www.w3.org/2000/svg">
+      <!-- Box 1 -->
+      <rect x="8" y="18" width="152" height="205" rx="6" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.2"/>
+      <rect x="8" y="18" width="152" height="26" rx="6" fill="#111827"/>
+      <text x="84" y="35" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">1. EVENT TRIGGER</text>
+      <text x="20" y="64" font-size="8.5" font-weight="600" fill="#111827">• Live Open-Meteo API</text>
+      <text x="26" y="76" font-size="7.5" fill="#4B5563">Cuaca real-time Jakarta</text>
+      <text x="20" y="100" font-size="8.5" font-weight="600" fill="#B91C1C">• Tombol Simulator</text>
+      <text x="26" y="112" font-size="7.5" fill="#4B5563">"Hujan Deras - Kemang"</text>
+      <text x="26" y="123" font-size="7.5" fill="#4B5563">(untuk smoke test juri)</text>
+      <line x1="20" y1="142" x2="148" y2="142" stroke="#E5E7EB" stroke-width="1"/>
+      <text x="20" y="160" font-size="8" font-weight="700" fill="#111827">Ambang Anomali:</text>
+      <text x="20" y="175" font-size="7.6" fill="#374151">rainfall &gt; 15 mm/jam</text>
+      <text x="20" y="189" font-size="7.6" fill="#374151">order/rider &gt; 3,5</text>
+
+      <!-- Arrow -->
+      <line x1="160" y1="120" x2="184" y2="120" stroke="#0F766E" stroke-width="1.8"/>
+      <polygon points="184,115 194,120 184,125" fill="#0F766E"/>
+
+      <!-- Box 2 -->
+      <rect x="196" y="18" width="212" height="205" rx="6" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.5"/>
+      <rect x="196" y="18" width="212" height="26" rx="6" fill="#0F766E"/>
+      <text x="302" y="35" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">2. AI AGENT &amp; TOOL CALLING</text>
+
+      <rect x="208" y="54" width="188" height="32" rx="4" fill="#F0FDFA" stroke="#99F6E4"/>
+      <text x="216" y="67" font-size="8" font-weight="700" fill="#115E59">get_weather_telemetry(zone)</text>
+      <text x="216" y="79" font-size="7.2" fill="#374151">Konfirmasi curah hujan &amp; status zona</text>
+
+      <rect x="208" y="92" width="188" height="32" rx="4" fill="#F0FDFA" stroke="#99F6E4"/>
+      <text x="216" y="105" font-size="8" font-weight="700" fill="#115E59">query_store_and_fleet_db()</text>
+      <text x="216" y="117" font-size="7.2" fill="#374151">SQL: orders aktif &amp; kurir idle tetangga</text>
+
+      <rect x="208" y="130" width="188" height="32" rx="4" fill="#F0FDFA" stroke="#99F6E4"/>
+      <text x="216" y="143" font-size="8" font-weight="700" fill="#115E59">calculate_sla_simulation()</text>
+      <text x="216" y="155" font-size="7.2" fill="#374151">Deterministik: SLA, order batal &amp; ROI Rp</text>
+
+      <rect x="208" y="168" width="188" height="44" rx="4" fill="#FFFBEB" stroke="#FDE68A"/>
+      <text x="216" y="181" font-size="8" font-weight="700" fill="#92400E">Gemini Trade-Off Reasoning</text>
+      <text x="216" y="193" font-size="7.2" fill="#374151">Bandingkan 3 skenario &amp; simpan draf</text>
+      <text x="216" y="204" font-size="7.2" fill="#374151">rencana status PENDING_APPROVAL</text>
+
+      <!-- Arrow -->
+      <line x1="408" y1="120" x2="432" y2="120" stroke="#B45309" stroke-width="1.8"/>
+      <polygon points="432,115 442,120 432,125" fill="#B45309"/>
+
+      <!-- Box 3 -->
+      <rect x="444" y="18" width="132" height="205" rx="6" fill="#FFFFFF" stroke="#111827" stroke-width="1.8"/>
+      <rect x="444" y="18" width="132" height="26" rx="6" fill="#B45309"/>
+      <text x="510" y="35" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">3. HITL GATE</text>
+      <text x="510" y="62" text-anchor="middle" font-size="8.3" font-weight="700" fill="#111827">City Ops Manager</text>
+      <text x="454" y="82" font-size="7.4" fill="#B91C1C" font-weight="600">Tanpa Aksi: 58 mnt</text>
+      <text x="454" y="94" font-size="7.2" fill="#374151">(~14 batal / Rp 1,68 jt)</text>
+      <text x="454" y="112" font-size="7.4" fill="#0F766E" font-weight="600">Rekomendasi: 26 mnt</text>
+      <text x="454" y="124" font-size="7.2" fill="#374151">(Radius 2,5km • Rp 60rb)</text>
+      <text x="454" y="144" font-size="7.2" fill="#4B5563">Slider edit radius/bonus</text>
+      <rect x="456" y="162" width="108" height="24" rx="4" fill="#0F766E"/>
+      <text x="510" y="177" text-anchor="middle" font-size="7.8" font-weight="700" fill="#FFFFFF">Approve &amp; Execute</text>
+      <text x="510" y="206" text-anchor="middle" font-size="7.2" fill="#6B7280">Terkunci sebelum izin</text>
+
+      <!-- Arrow -->
+      <line x1="576" y1="120" x2="598" y2="120" stroke="#0F766E" stroke-width="1.8"/>
+      <polygon points="598,115 608,120 598,125" fill="#0F766E"/>
+
+      <!-- Box 4 -->
+      <rect x="610" y="18" width="122" height="205" rx="6" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.2"/>
+      <rect x="610" y="18" width="122" height="26" rx="6" fill="#111827"/>
+      <text x="671" y="35" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">4. HASIL NYATA</text>
+      <text x="620" y="64" font-size="8" font-weight="700" fill="#0F766E">• Jarak Toko Berubah</text>
+      <text x="624" y="76" font-size="7.2" fill="#4B5563">Radius di peta otomatis</text>
+      <text x="624" y="86" font-size="7.2" fill="#4B5563">menyusut 5 &rarr; 2,5 km</text>
+      <text x="620" y="108" font-size="8" font-weight="700" fill="#0F766E">• Notif ke HP Kurir</text>
+      <text x="624" y="120" font-size="7.2" fill="#4B5563">Tawaran bonus langsung</text>
+      <text x="624" y="130" font-size="7.2" fill="#4B5563">masuk ke kurir sekitar</text>
+      <text x="620" y="152" font-size="8" font-weight="700" fill="#0F766E">• Laporan PDF Insiden</text>
+      <text x="624" y="164" font-size="7.2" fill="#4B5563">Ringkasan SLA &amp; omzet</text>
+      <text x="624" y="174" font-size="7.2" fill="#4B5563">terselamatkan utk bos</text>
+    </svg>
+  </div>
+
+  <h2>Alur Pengguna dari Awal Sampai Akhir (Bahasa Sehari-hari / Non-Tech)</h2>
+  <div class="hero-box" style="padding: 8px 11px; margin-bottom: 8px;">
+    <p style="font-size: 8.1pt; margin: 0;"><strong>Fokus Utama Aplikasi:</strong> Membantu <strong>Manajer Operasional layanan belanja instan (15&ndash;30 menit)</strong> menjaga pengiriman tetap tepat waktu saat hujan deras mendadak turun di satu kecamatan, tanpa membakar uang bonus kurir secara berlebihan.</p>
+  </div>
+  <ol style="font-size: 8.1pt; line-height: 1.42; margin-bottom: 9px;">
+    <li><strong>Apa yang Dimasukkan User / Pemicu Awal (Input):</strong> Manajer <strong>tidak perlu mengetik apa-apa</strong>. Aplikasi terus memantau cuaca &amp; antrean pesanan di peta kota. Begitu hujan deras turun di satu area (misal Kemang) dan antrean pesanan melonjak sementara kurir berteduh, alarm di peta langsung menyala merah. <em>(Untuk tes juri, cukup tekan 1 tombol "Simulasikan Hujan Deras Kemang".)</em></li>
+    <li><strong>Apa yang Dikerjakan Sistem Secara Otomatis:</strong> Sistem langsung memeriksa berapa banyak pesanan menumpuk di toko yang kebanjiran order, lalu mencari ada berapa kurir yang sedang menganggur di kecamatan tetangga yang cerah (Kebayoran/Cilandak). Sistem kemudian menghitung perbandingan: <em>kalau dibiarkan, pesanan bakal telat 58 menit dan 14 order batal (rugi Rp 1,68 juta)</em> vs <em>kalau jangkauan toko diperkecil &amp; kurir tetangga diberi bonus Rp 4.000/order, pengiriman kembali normal 26 menit dengan biaya cuma Rp 60.000</em>.</li>
+    <li><strong>Apa yang Harus Dicek &amp; Disetujui User (Kendali Manusia):</strong> Karena memperkecil jarak toko berarti menolak pembeli yang jauh, dan memberi bonus berarti keluar biaya perusahaan, sistem <strong>menunggu izin Manajer dulu</strong>. Manajer bisa menggeser tombol pengatur jarak (km) atau besaran bonus (Rp) sesuai anggaran hari itu, lalu menekan tombol <strong>Approve &amp; Jalankan</strong>.</li>
+    <li><strong>Apa Hasil Nyata yang Didapat User (Output):</strong> (a) Lingkaran jangkauan toko di peta &amp; aplikasi langsung menyusut otomatis tanpa perlu atur manual satu per satu; (b) <strong>Notifikasi tawaran bonus langsung masuk ke layar HP kurir</strong> yang menganggur di kecamatan sebelah; dan (c) Keluar <strong>Laporan PDF Ringkasan Insiden &amp; Penghematan Omzet</strong> (SLA turun 58m &rarr; 26m) untuk laporan ke atasan.</li>
+  </ol>
+  <p style="font-size: 7.7pt; color: #4B5563; margin-bottom: 0;"><strong>Catatan Teknis Singkat:</strong> Perhitungan waktu antar &amp; rugi-untung Rupiah 100% dihitung rumus antrean pasti (anti-halusinasi), sementara AI Gemini bertugas menimbang 3 skenario solusi dan menjelaskan alasannya kepada manajer.</p>
+
+  <div class="footer-note">
+    <span>Tim makan kripik asik — Weather-Shock Dark Store Agent</span>
+    <span>Paket #3 Weather-Shock • Detail 3/4</span>
+  </div>
+
+  <!-- ==================== HALAMAN 4 ==================== -->
+  <div class="page-break"></div>
+
+  <div class="top-bar">
+    <div class="brand">
+      <div class="brand-title" style="font-size: 13pt;">4. Peta Web Fullstack, Pembagian Peran &amp; Roadmap 27 Hari</div>
+    </div>
+    <div class="meta-right">
+      <div>Target Selesai Internal: <strong>4 Januari 2027</strong> (Buffer 2 Hari)</div>
+    </div>
+  </div>
+
+  <h2>Struktur Aplikasi Web Fullstack (Next.js + API Backend + Database)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 18%;">Rute Halaman</th>
+        <th style="width: 24%;">Nama Modul</th>
+        <th style="width: 58%;">Fungsi Utama di Aplikasi</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>/</code></td>
+        <td><strong>Landing Page</strong></td>
+        <td>Penjelasan masalah krisis SLA hujan di quick-commerce, arsitektur 4 pilar, dan tombol <strong>"Buka Control Room Demo (Tanpa Login)"</strong>.</td>
+      </tr>
+      <tr>
+        <td><code>/ops</code></td>
+        <td><strong>Live City Control Room</strong></td>
+        <td>Peta 4 dark store Jakarta Selatan (radius menyusut <em>real-time</em>), KPI SLA/Orders/Riders, tombol Simulator Cuaca + Live Open-Meteo, &amp; HITL Gate.</td>
+      </tr>
+      <tr>
+        <td><code>/fleet</code></td>
+        <td><strong>Manajemen Zona &amp; Kurir</strong></td>
+        <td>Tabel detail <code>dark_stores</code>, <code>orders</code>, dan <code>riders</code> per kecamatan serta konfigurasi batas anggaran insentif harian.</td>
+      </tr>
+      <tr>
+        <td><code>/webhooks</code></td>
+        <td><strong>Log Webhook &amp; Insentif</strong></td>
+        <td>Menampilkan payload JSON nyata yang dikirim ke sistem kurir pasca-approval beserta status pengiriman.</td>
+      </tr>
+      <tr>
+        <td><code>/history</code></td>
+        <td><strong>Audit Trail Insiden</strong></td>
+        <td>Riwayat permanen insiden hujan, perbandingan SLA sebelum vs sesudah, total omzet terselamatkan, dan log mutasi SQL.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="grid-2">
+    <div class="card avoid-break">
+      <h3>Tech Stack Ringkas &amp; Produksi</h3>
+      <ul>
+        <li><strong>Frontend &amp; API:</strong> Next.js 16 (App Router, TypeScript) + Tailwind CSS + Interactive SVG/Leaflet Map.</li>
+        <li><strong>AI Agent:</strong> Google Gemini API (<code>@google/genai</code> — Function Calling &amp; Trade-Off Reasoning).</li>
+        <li><strong>External API:</strong> Open-Meteo Live Weather API (gratis, tanpa API key) + Simulator internal.</li>
+        <li><strong>Database &amp; Deploy:</strong> PostgreSQL (Supabase) / SQLite + Deploy Vercel.</li>
+      </ul>
+    </div>
+    <div class="card avoid-break">
+      <h3>Saran Pembagian Peran Tim (2&ndash;4 Orang)</h3>
+      <ul>
+        <li><strong>Backend &amp; AI Agent (1 orang):</strong> Schema SQL, Deterministic SLA/ROI Engine, Open-Meteo integration, Gemini Function Calling, Webhook receiver.</li>
+        <li><strong>Frontend &amp; Map UI (1 orang):</strong> 5 halaman fullstack, Peta interaktif radius &amp; garis kurir, HITL slider, Audit Log, Deploy Vercel.</li>
+        <li><strong>Product, Proposal &amp; Media (1&ndash;2 orang):</strong> Proposal 10 hal, Poster 4:5 + QR, Video Demo <em>single-take</em>, Surat Orisinalitas &amp; Pitch Deck Final.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Roadmap Eksekusi Menuju Code Freeze (10 Des 2026 &ndash; 6 Jan 2027)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 22%;">Periode</th>
+        <th style="width: 26%;">Fase</th>
+        <th style="width: 52%;">Target Keluaran (Deliverables)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="num"><strong>10 &ndash; 13 Des 2026</strong></td>
+        <td>Kunci Ide &amp; Schema DB</td>
+        <td>Finalisasi kesepakatan tim, setup tabel <code>dark_stores</code>, <code>orders</code>, <code>riders</code>, <code>rebalance_plans</code>, <code>audit_logs</code> &amp; seed data Jakarta Selatan.</td>
+      </tr>
+      <tr>
+        <td class="num"><strong>14 &ndash; 22 Des 2026</strong></td>
+        <td>Core Agent &amp; SLA Engine</td>
+        <td>Bangun Deterministic SLA/ROI Engine, integrasi Live Open-Meteo + Simulator, Gemini Function Calling (3 skenario), &amp; endpoint mutasi + webhook.</td>
+      </tr>
+      <tr>
+        <td class="num"><strong>23 &ndash; 30 Des 2026</strong></td>
+        <td>Fullstack Map UI &amp; Deploy</td>
+        <td>Sambungkan 5 halaman fullstack ke API asli, sempurnakan animasi peta &amp; HITL slider, uji coba tanpa login, dan deploy ke Vercel.</td>
+      </tr>
+      <tr>
+        <td class="num"><strong>31 Des &ndash; 4 Jan 2027</strong></td>
+        <td>7 Berkas Preliminary</td>
+        <td>Susun Proposal 10 hal, Poster 4:5 + QR, rekam Video Demo <em>single-take</em> (90 dtk&ndash;3 mnt), README 9 bagian &amp; Surat Orisinalitas + Deklarasi AI.</td>
+      </tr>
+      <tr>
+        <td class="num"><strong>5 &ndash; 6 Jan 2027</strong></td>
+        <td>Buffer &amp; Submit Final</td>
+        <td>Uji ulang semua link di Incognito, lalu submit final jauh sebelum <strong>6 Jan 2027, 23:59 WIB</strong>.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p style="font-size: 7.9pt; color: #4B5563; margin-top: 6px;"><strong>Catatan Perbandingan:</strong> Ide ini adalah yang <strong>paling visual di demo 10 menit</strong> dan paling kebal tuduhan wrapper. Namun dibanding <strong>#1 TILARA QRIS</strong> (<code>docs/TILARA-QRIS-Team-Brief.pdf</code>), targetnya lebih spesifik ke B2B quick-commerce (bukan masyarakat/UMKM luas) dan kemungkinan perlu penyesuaian nama produk di luar nama TILARA.</p>
+
+  <div class="footer-note">
+    <span>Tim makan kripik asik — Weather-Shock Dark Store Agent</span>
+    <span>Paket #3 Weather-Shock • Detail 4/4</span>
+  </div>
+
+</body>
+</html>

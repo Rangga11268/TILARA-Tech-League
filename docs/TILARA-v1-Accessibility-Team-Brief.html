@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>TILARA v1 (Web Accessibility Agent) — Briefing Konsep & Guidebook Tim makan kripik asik</title>
+  <style>
+    @page { size: A4; margin: 12mm 14mm 13mm 14mm; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: #111827;
+      background: #ffffff;
+      font-size: 8.8pt;
+      line-height: 1.42;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .page-break { page-break-before: always; break-before: page; }
+    .avoid-break { break-inside: avoid; page-break-inside: avoid; }
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid #111827;
+      padding-bottom: 9px;
+      margin-bottom: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-title { font-size: 15pt; font-weight: 700; letter-spacing: -0.02em; color: #0B1120; line-height: 1.1; }
+    .brand-sub { font-size: 8.2pt; color: #4B5563; margin-top: 2px; }
+    .meta-right { text-align: right; font-size: 7.8pt; color: #4B5563; line-height: 1.4; }
+    .meta-right strong { color: #0F766E; }
+    h1 { font-size: 14pt; font-weight: 700; letter-spacing: -0.02em; color: #0B1120; margin-bottom: 5px; }
+    h2 { font-size: 10.8pt; font-weight: 700; color: #0B1120; margin-top: 12px; margin-bottom: 6px; padding-bottom: 3px; border-bottom: 1px solid #E5E7EB; }
+    h3 { font-size: 9.2pt; font-weight: 700; color: #111827; margin-bottom: 4px; }
+    p { margin-bottom: 7px; color: #374151; }
+    ul, ol { padding-left: 16px; margin-bottom: 7px; color: #374151; }
+    li { margin-bottom: 3.5px; }
+    code { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 7.9pt; background: #F3F4F6; padding: 1px 4px; border-radius: 3px; color: #0B1120; }
+    .hero-box { background: #F7F7F5; border: 1px solid #E5E7EB; border-left: 4px solid #0F766E; border-radius: 6px; padding: 11px 13px; margin-bottom: 12px; }
+    .hero-box p:last-child { margin-bottom: 0; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-bottom: 12px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin-bottom: 10px; }
+    .card { border: 1px solid #E5E7EB; border-radius: 6px; padding: 9px 11px; background: #FFFFFF; }
+    .card-stat { font-size: 12.5pt; font-weight: 700; color: #0F766E; font-variant-numeric: tabular-nums; margin-bottom: 2px; }
+    .card-label { font-size: 8pt; font-weight: 600; color: #111827; margin-bottom: 2px; }
+    .card-desc { font-size: 7.8pt; color: #4B5563; line-height: 1.38; }
+    .warn-box { background: #FEF2F2; border: 1px solid #FECACA; border-left: 4px solid #B91C1C; border-radius: 6px; padding: 9px 11px; margin-top: 8px; margin-bottom: 10px; font-size: 8.2pt; color: #7F1D1D; }
+    .warn-box strong { color: #991B1B; }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 9px; font-size: 8pt; }
+    th { background: #F9FAFB; color: #111827; font-weight: 600; text-align: left; padding: 5px 7px; border: 1px solid #E5E7EB; }
+    td { padding: 5px 7px; border: 1px solid #E5E7EB; color: #374151; vertical-align: top; }
+    .num { font-variant-numeric: tabular-nums; }
+    .diagram-wrap { border: 1px solid #E5E7EB; border-radius: 6px; background: #FAFAF8; padding: 10px; margin-bottom: 11px; }
+    .footer-note { margin-top: 12px; padding-top: 7px; border-top: 1px solid #E5E7EB; font-size: 7.5pt; color: #6B7280; display: flex; justify-content: space-between; }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== HALAMAN 1 ==================== -->
+  <div class="top-bar">
+    <div class="brand">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="36" height="36">
+        <path fill="#0B1120" d="M24 52 H120 L92 84 H44 C32 84 24 74 24 62 Z"/>
+        <path fill="#0B1120" d="M68 100 H108 V208 L68 168 Z"/>
+        <path fill="#059669" d="M120 116 L152 84 V180 L120 212 Z"/>
+        <path fill="#00D492" d="M120 116 L184 52 H232 C232 68 222 84 204 84 H152 V136 L120 168 Z"/>
+      </svg>
+      <div>
+        <div class="brand-title">TILARA v1 — Web Accessibility Agent (Briefing Tim)</div>
+        <div class="brand-sub">Find. Fix. Prove. • Konsep Web Ramah Disabilitas • Tim makan kripik asik</div>
+      </div>
+    </div>
+    <div class="meta-right">
+      <div><strong>Tech League GDGoC IPB 2026/2027</strong></div>
+      <div>Cabang: Software Development</div>
+      <div>Code Freeze: <strong>6 Januari 2027, 23:59 WIB</strong></div>
+    </div>
+  </div>
+
+  <div class="hero-box">
+    <h1>TILARA v1: Autonomous Web Accessibility Audit, Patch &amp; Proof Agent</h1>
+    <p><strong>Membuat toko online &amp; layanan digital ramah bagi penyandang disabilitas (tunanetra, buta warna, &amp; pengguna keyboard) secara otomatis.</strong> Tidak seperti scanner biasa yang hanya memberi daftar error membingungkan, TILARA menguji situs persis seperti manusia (menekan tombol <code>Tab/Esc</code> &amp; melihat gambar produk), menulis perbaikan kode, membuktikannya lewat uji ulang + perbandingan suara pembaca layar (<em>Before vs After</em>), lalu mengirim perbaikan ke GitHub setelah disetujui pemilik situs.</p>
+  </div>
+
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-stat">95,9%</div>
+      <div class="card-label">Situs Gagal WCAG (2026)</div>
+      <div class="card-desc">WebAIM Million 2026 mencatat 95,9% halaman utama gagal WCAG 2 (tombol tanpa label, jebakan pop-up, foto tanpa alt).</div>
+    </div>
+    <div class="card">
+      <div class="card-stat">54% &rarr; 96%</div>
+      <div class="card-label">Bukti Perbaikan Nyata</div>
+      <div class="card-desc">Bukan cuma saran teks: perbaikan diuji ulang di sandbox (0 regresi) dan bisa langsung didengar lewat simulasi suara.</div>
+    </div>
+    <div class="card">
+      <div class="card-stat">2 Jalur</div>
+      <div class="card-label">Output Ramah UMKM &amp; Dev</div>
+      <div class="card-desc">Bisa dipakai pemilik toko non-tech (PDF + paket kirim WA ke pembuat web) maupun tim developer (GitHub PR).</div>
+    </div>
+  </div>
+
+  <h2>1. Masalah Nyata: Kenapa Scanner Biasa &amp; ChatGPT Belum Cukup?</h2>
+  <p>Di ekonomi digital, jutaan penyandang disabilitas (tunanetra, rabun, buta warna, keterbatasan motorik) sering <strong>gagal checkout belanja online</strong> karena tombol keranjang tidak bisa ditekan pakai keyboard, jendela promo mengunci layar, atau foto produk hanya terbaca <em>"DSC001.jpg"</em> oleh pembaca layar:</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 24%;">Masalah di Situs Web</th>
+        <th style="width: 38%;">Kelemahan Scanner Biasa / ChatGPT</th>
+        <th style="width: 38%;">Cara TILARA v1 Menyelesaikannya</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1. Jebakan Keyboard (Keyboard Trap)</strong></td>
+        <td>Scanner statis (Lighthouse/axe) hanya menangkap ~57% masalah dan sering gagal mendeteksi pop-up yang mengunci tombol <code>Tab/Esc</code>.</td>
+        <td>Agen menjalankan browser asli (Playwright) untuk benar-benar menekan <code>Tab</code>, <code>Enter</code>, dan <code>Esc</code> seperti pengguna sungguhan.</td>
+      </tr>
+      <tr>
+        <td><strong>2. Foto Produk Tanpa Deskripsi</strong></td>
+        <td>Scanner tahu atribut <code>alt</code> ada isinya (<code>"DSC001.jpg"</code>), jadi tidak sadar bahwa teks itu tidak berguna bagi tunanetra.</td>
+        <td><strong>Gemini Vision</strong> melihat langsung gambar produk dan menuliskan deskripsi Bahasa Indonesia yang jelas (misal: <em>"Kemeja Batik Mega Mendung biru indigo"</em>).</td>
+      </tr>
+      <tr>
+        <td><strong>3. Hanya Laporan, Tidak Memperbaiki</strong></td>
+        <td>Pemilik toko/tim kecil bingung cara memperbaiki kode error dan takut perbaikan justru merusak tampilan toko.</td>
+        <td>Agen membuat perbaikan kode, <strong>menguji ulang di sandbox (Proof-Gate)</strong>, memutar suara <em>Before vs After</em>, lalu mengirim <strong>GitHub Pull Request</strong> pasca-approval.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="footer-note">
+    <span>Tim makan kripik asik — TILARA v1 (Web Accessibility Agent)</span>
+    <span>Paket #2 TILARA v1 • Detail 1/4</span>
+  </div>
+
+  <!-- ==================== HALAMAN 2 ==================== -->
+  <div class="page-break"></div>
+
+  <div class="top-bar">
+    <div class="brand">
+      <div class="brand-title" style="font-size: 13pt;">2. Poin Wajib Guidebook Tech League 2026/2027</div>
+    </div>
+    <div class="meta-right">
+      <div>Sumber: <code>docs/software-development.pdf</code> (27 halaman)</div>
+    </div>
+  </div>
+
+  <p><strong>Tema Resmi:</strong> <em>"Agentic Era: Human-AI Collaboration in the Digital Economy"</em> (termasuk layanan ekonomi digital yang lebih inklusif — hal. 4). Pemetaan 5 syarat wajib Guidebook pada <strong>TILARA v1</strong>:</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 26%;">Syarat Wajib Guidebook</th>
+        <th style="width: 34%;">Artinya Bagi Tim Kita</th>
+        <th style="width: 40%;">Implementasi Nyata di TILARA v1</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1 Masalah + 1 Pelanggan Utama</strong> (hal. 4)</td>
+        <td>Fokus satu masalah nyata layanan inklusif ekonomi digital.</td>
+        <td><strong>Pelanggan:</strong> Tim web e-commerce / UMKM digital.<br/><strong>Masalah:</strong> Halaman checkout gagal diakses penyandang disabilitas.</td>
+      </tr>
+      <tr>
+        <td><strong>Pilar 1: Beyond Text Generation</strong> (hal. 6)</td>
+        <td>Bukan chatbot; berupa perangkat lunak kerja nyata.</td>
+        <td><strong>Visual Inspector Workspace</strong> dengan pin error, simulasi buta warna, audio pembaca layar, &amp; perbandingan kode langsung.</td>
+      </tr>
+      <tr>
+        <td><strong>Pilar 2: Tool Calling / Action Execution</strong> (hal. 6)</td>
+        <td>Agen memanggil tool backend &amp; API eksternal secara nyata.</td>
+        <td><code>run_axe_audit</code>, <code>run_headless_keyboard_sim</code> (Playwright), <code>analyze_visual_context</code> (Gemini Vision), <code>verify_sandbox_patch</code>, <code>create_github_pr</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>Pilar 3: Reasoning &amp; Task Decomposition</strong> (hal. 6)</td>
+        <td>Memecah audit menjadi sub-tugas paralel &amp; verifikasi bukti.</td>
+        <td>Audit DOM &rarr; Simulasi Keyboard &rarr; Audit Visual &rarr; Susun Patch &rarr; Uji Ulang Sandbox sebelum diserahkan ke manusia.</td>
+      </tr>
+      <tr>
+        <td><strong>Pilar 4: Human-in-the-Loop (HITL)</strong> (hal. 6)</td>
+        <td>Perubahan kode produksi wajib disetujui manusia lebih dulu.</td>
+        <td>Pengguna mendengarkan audio <em>Before vs After</em>, bisa menyunting teks perbaikan, lalu klik <strong>Approve &amp; Create GitHub PR</strong>.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Aturan Main, Timeline Resmi &amp; Jebakan Pengurangan Poin / Diskualifikasi</h2>
+  <div class="grid-2">
+    <div class="card avoid-break">
+      <h3>Timeline Kritis (WIB / UTC+7)</h3>
+      <ul>
+        <li><strong>10 Des 2026 &ndash; 4 Jan 2027:</strong> Pengerjaan produk &amp; 7 berkas Preliminary <em>(target internal selesai 4 Jan)</em>.</li>
+        <li><strong>6 Jan 2027, 23:59 WIB:</strong> <strong>DEADLINE &amp; CODE FREEZE.</strong> Telat 1 menit = ditolak. Kode &amp; fitur inti dikunci.</li>
+        <li><strong>11 Jan 2027:</strong> Pengumuman Top 5 Finalis (konfirmasi sebelum 23:59 WIB).</li>
+        <li><strong>11 &ndash; 19 Jan 2027:</strong> Voting Juara Favorit di IG <code>@gdgoc.ipb</code> (Poster + QR Code).</li>
+        <li><strong>16 &amp; 17 Jan 2027:</strong> Pitch Deck Due (16 Jan) &amp; Live Demo Final Zoom (17 Jan).</li>
+        <li><strong>30 Jan 2027:</strong> Awarding Offline (wajib hadir min. 1 perwakilan tim).</li>
+      </ul>
+    </div>
+    <div class="card avoid-break">
+      <h3>7 Berkas Wajib Preliminary (Sebelum 6 Jan)</h3>
+      <ol>
+        <li><strong>Proposal PDF</strong> (<code>SoftDev_makan kripik asik_Ivano Wisnu Budi Laras_Proposal.pdf</code>, maks 10 MB, A4, L4/T3/R3/B3 cm, spasi 1,5, maks 10 hal isi + 1 hal IEEE + 5 hal lampiran 3&ndash;6 screenshot UI).</li>
+        <li><strong>Poster 4:5</strong> (<code>..._Poster.png/.jpg</code>, min 1080&times;1350 px, maks 5 MB, QR preview tanpa login).</li>
+        <li><strong>Surat Orisinalitas PDF</strong> (template resmi + <strong>deklarasi AI</strong>).</li>
+        <li><strong>Repo Publik GitHub</strong> (<code>README.md</code> 9 bagian wajib).</li>
+        <li><strong>Live App URL</strong> (tanpa login, aktif min. s.d. 19 Jan).</li>
+        <li><strong>Video Demo 90 dtk &ndash; 3 mnt</strong> (720p, <em>single-take</em>, data sintetis).</li>
+        <li><strong>Data Identitas Tim</strong> lengkap (4 dari 4 sudah terdaftar).</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="warn-box avoid-break">
+    <strong>Jebakan Fatal &amp; Catatan Khusus Konsep Ini:</strong> (1) Salah nama file = <strong>-5 poin</strong>; (2) Repo privat / URL mati = <strong>tidak dinilai</strong>; (3) AI tidak dideklarasikan = <strong>DISKUALIFIKASI</strong>; (4) Wajib siapkan <strong>toko demo sintetis (BatikNusa)</strong> dengan 3 jebakan WCAG nyata agar demo &amp; <em>smoke test</em> juri 100% stabil tanpa bergantung situs luar.
+  </div>
+
+  <div class="footer-note">
+    <span>Tim makan kripik asik — TILARA v1 (Web Accessibility Agent)</span>
+    <span>Paket #2 TILARA v1 • Detail 2/4</span>
+  </div>
+
+  <!-- ==================== HALAMAN 3 ==================== -->
+  <div class="page-break"></div>
+
+  <div class="top-bar">
+    <div class="brand">
+      <div class="brand-title" style="font-size: 13pt;">3. Alur Kerja Sistem (End-to-End) &amp; Penjelasan Non-Tech</div>
+    </div>
+    <div class="meta-right">
+      <div>Prinsip: <strong>Find (Temukan) &rarr; Fix (Perbaiki) &rarr; Prove (Buktikan Sebelum Disetujui)</strong></div>
+    </div>
+  </div>
+
+  <div class="diagram-wrap avoid-break">
+    <svg viewBox="0 0 740 220" width="100%" xmlns="http://www.w3.org/2000/svg">
+      <!-- Box 1 -->
+      <rect x="8" y="12" width="152" height="192" rx="6" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.2"/>
+      <rect x="8" y="12" width="152" height="24" rx="6" fill="#111827"/>
+      <text x="84" y="28" text-anchor="middle" font-size="9" font-weight="700" fill="#FFFFFF">1. INPUT USER</text>
+      <text x="20" y="56" font-size="8.2" font-weight="600" fill="#111827">• Alamat Website (URL)</text>
+      <text x="26" y="68" font-size="7.3" fill="#4B5563">Contoh: toko online /</text>
+      <text x="26" y="78" font-size="7.3" fill="#4B5563">1-klik Demo BatikNusa</text>
+      <text x="20" y="102" font-size="8.2" font-weight="600" fill="#111827">• Link Repo GitHub</text>
+      <text x="26" y="114" font-size="7.3" fill="#4B5563">(Opsional untuk kirim</text>
+      <text x="26" y="124" font-size="7.3" fill="#4B5563">perbaikan otomatis)</text>
+      <rect x="22" y="148" width="124" height="24" rx="4" fill="#0F766E"/>
+      <text x="84" y="163" text-anchor="middle" font-size="7.8" font-weight="700" fill="#FFFFFF">Mulai Audit Situs</text>
+
+      <!-- Arrow -->
+      <line x1="160" y1="108" x2="184" y2="108" stroke="#0F766E" stroke-width="1.8"/>
+      <polygon points="184,103 194,108 184,113" fill="#0F766E"/>
+
+      <!-- Box 2 -->
+      <rect x="196" y="12" width="212" height="192" rx="6" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.5"/>
+      <rect x="196" y="12" width="212" height="24" rx="6" fill="#0F766E"/>
+      <text x="302" y="28" text-anchor="middle" font-size="9" font-weight="700" fill="#FFFFFF">2. AI AGENT &amp; PROOF-GATE</text>
+
+      <rect x="208" y="45" width="188" height="28" rx="4" fill="#F0FDFA" stroke="#99F6E4"/>
+      <text x="216" y="57" font-size="7.8" font-weight="700" fill="#115E59">1. Cek Struktur &amp; Kontras (axe-core)</text>
+      <text x="216" y="68" font-size="7" fill="#374151">Temukan tombol tanpa label &amp; warna buram</text>
+
+      <rect x="208" y="79" width="188" height="28" rx="4" fill="#F0FDFA" stroke="#99F6E4"/>
+      <text x="216" y="91" font-size="7.8" font-weight="700" fill="#115E59">2. Simulasi Keyboard (Playwright)</text>
+      <text x="216" y="102" font-size="7" fill="#374151">Tekan Tab/Esc nyata tangkap jebakan pop-up</text>
+
+      <rect x="208" y="113" width="188" height="28" rx="4" fill="#F0FDFA" stroke="#99F6E4"/>
+      <text x="216" y="125" font-size="7.8" font-weight="700" fill="#115E59">3. Baca Foto Produk (Gemini Vision)</text>
+      <text x="216" y="136" font-size="7" fill="#374151">Ubah "DSC001.jpg" jadi deskripsi jelas</text>
+
+      <rect x="208" y="147" width="188" height="44" rx="4" fill="#FFFBEB" stroke="#FDE68A"/>
+      <text x="216" y="159" font-size="7.8" font-weight="700" fill="#92400E">4. Uji Ulang di Sandbox (Proof-Gate)</text>
+      <text x="216" y="170" font-size="7" fill="#374151">Pastikan skor naik 54% &rarr; 96% &amp; 0 rusak</text>
+      <text x="216" y="181" font-size="7" fill="#374151">sebelum tampil ke pengguna</text>
+
+      <!-- Arrow -->
+      <line x1="408" y1="108" x2="432" y2="108" stroke="#B45309" stroke-width="1.8"/>
+      <polygon points="432,103 442,108 432,113" fill="#B45309"/>
+
+      <!-- Box 3 -->
+      <rect x="444" y="12" width="132" height="192" rx="6" fill="#FFFFFF" stroke="#111827" stroke-width="1.8"/>
+      <rect x="444" y="12" width="132" height="24" rx="6" fill="#B45309"/>
+      <text x="510" y="28" text-anchor="middle" font-size="9" font-weight="700" fill="#FFFFFF">3. HITL GATE</text>
+      <text x="510" y="54" text-anchor="middle" font-size="8.2" font-weight="700" fill="#111827">Pemilik Situs / Dev</text>
+      <text x="454" y="74" font-size="7.4" fill="#374151">• Lihat pin error di layar</text>
+      <text x="454" y="88" font-size="7.4" fill="#374151">• Dengar suara pembaca</text>
+      <text x="460" y="99" font-size="7.2" fill="#0F766E" font-weight="600">Before vs After (Audio)</text>
+      <text x="454" y="114" font-size="7.4" fill="#374151">• Edit teks deskripsi jika</text>
+      <text x="460" y="125" font-size="7.2" fill="#374151">perlu sebelum kirim</text>
+      <rect x="454" y="148" width="112" height="24" rx="4" fill="#0F766E"/>
+      <text x="510" y="163" text-anchor="middle" font-size="7.5" font-weight="700" fill="#FFFFFF">Approve &amp; Kirim PR</text>
+
+      <!-- Arrow -->
+      <line x1="576" y1="108" x2="598" y2="108" stroke="#0F766E" stroke-width="1.8"/>
+      <polygon points="598,103 608,108 598,113" fill="#0F766E"/>
+
+      <!-- Box 4 -->
+      <rect x="610" y="12" width="122" height="192" rx="6" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.2"/>
+      <rect x="610" y="12" width="122" height="24" rx="6" fill="#111827"/>
+      <text x="671" y="28" text-anchor="middle" font-size="9" font-weight="700" fill="#FFFFFF">4. HASIL NYATA</text>
+      <text x="620" y="54" font-size="7.8" font-weight="700" fill="#0F766E">• Laporan PDF &amp; Audio</text>
+      <text x="624" y="66" font-size="7.1" fill="#4B5563">Skor 54% &rarr; 96% +</text>
+      <text x="624" y="76" font-size="7.1" fill="#4B5563">bukti suara Before/After</text>
+      <text x="620" y="98" font-size="7.8" font-weight="700" fill="#0F766E">• Paket Kirim via WA</text>
+      <text x="624" y="110" font-size="7.1" fill="#4B5563">Instruksi &amp; file siap kirim</text>
+      <text x="624" y="120" font-size="7.1" fill="#4B5563">ke pembuat web UMKM</text>
+      <text x="620" y="142" font-size="7.8" font-weight="700" fill="#0F766E">• Opsi Developer (PR)</text>
+      <text x="624" y="154" font-size="7.1" fill="#4B5563">1-klik kirim perbaikan</text>
+      <text x="624" y="164" font-size="7.1" fill="#4B5563">langsung ke GitHub</text>
+    </svg>
+  </div>
+
+  <h2>Alur Pengguna dari Awal Sampai Akhir (Bahasa Sehari-hari / Non-Tech)</h2>
+  <div class="hero-box" style="padding: 8px 11px; margin-bottom: 8px;">
+    <p style="font-size: 8.1pt; margin: 0;"><strong>Fokus Utama Aplikasi:</strong> Membantu <strong>pemilik toko online &amp; tim pengembang web</strong> memperbaiki cacat aksesibilitas situsnya secara otomatis — supaya pembeli tunanetra, buta warna, atau pengguna keyboard bisa berbelanja dengan lancar tanpa tersangkut di tengah jalan.</p>
+  </div>
+  <ol style="font-size: 8.1pt; line-height: 1.42; margin-bottom: 9px;">
+    <li><strong>Apa yang Dimasukkan User (Input):</strong> Pengguna cukup menempelkan <strong>alamat website (URL)</strong> yang ingin diperiksa (atau klik 1 tombol <em>"Coba Demo Toko BatikNusa"</em>) beserta link repositori GitHub situsnya jika ingin perbaikannya langsung dikirimkan.</li>
+    <li><strong>Apa yang Dikerjakan Sistem Secara Otomatis:</strong> Sistem membuka situs tersebut di browser virtual, lalu <strong>mengujinya seperti pengguna disabilitas sungguhan</strong>: menekan tombol <code>Tab</code> dan <code>Esc</code> untuk mengecek apakah ada pop-up yang mengunci layar, melihat warna tombol yang kurang jelas, serta melihat foto produk untuk membuatkan deskripsi suara yang benar (bukan sekadar nama file <code>DSC001.jpg</code>). Setelah itu, sistem merancang kode perbaikannya dan <strong>mengujinya ulang secara diam-diam</strong> untuk memastikan tidak ada bagian web yang rusak.</li>
+    <li><strong>Apa yang Harus Dicek &amp; Disetujui User (Kendali Manusia):</strong> Sistem <strong>tidak mengubah website secara diam-diam</strong>. Pengguna melihat letak kesalahan yang ditandai pin di tampilan situs, bisa <strong>mendengarkan langsung perbandingan suara pembaca layar (Sebelum vs Sesudah diperbaiki)</strong>, menyunting kata deskripsi jika kurang cocok, lalu menekan tombol <strong>Approve &amp; Buat GitHub PR</strong>.</li>
+    <li><strong>Apa Hasil Nyata yang Didapat User (Output):</strong> Tersedia <strong>2 jalur hasil</strong> agar cocok untuk UMKM non-tech maupun tim IT: (a) <strong>Untuk Pemilik Toko Non-Tech:</strong> <strong>Laporan PDF Audit + Bukti Skor (54% &rarr; 96%) + Paket Perbaikan Siap Kirim via WhatsApp</strong> ke pembuat web/freelancer mereka (<em>"Mas, tolong pasang 3 perbaikan ini ya"</em>); (b) <strong>Untuk Tim Developer:</strong> tombol opsional <strong>Kirim Langsung ke GitHub</strong> agar perbaikan otomatis siap digabung.</li>
+  </ol>
+
+  <div class="footer-note">
+    <span>Tim makan kripik asik — TILARA v1 (Web Accessibility Agent)</span>
+    <span>Paket #2 TILARA v1 • Detail 3/4</span>
+  </div>
+
+  <!-- ==================== HALAMAN 4 ==================== -->
+  <div class="page-break"></div>
+
+  <div class="top-bar">
+    <div class="brand">
+      <div class="brand-title" style="font-size: 13pt;">4. Peta Web Fullstack, Pembagian Peran &amp; Roadmap 27 Hari</div>
+    </div>
+    <div class="meta-right">
+      <div>Target Selesai Internal: <strong>4 Januari 2027</strong> (Buffer 2 Hari)</div>
+    </div>
+  </div>
+
+  <h2>Struktur Aplikasi Web Fullstack (Next.js + Worker Playwright + Database)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 18%;">Rute Halaman</th>
+        <th style="width: 24%;">Nama Modul</th>
+        <th style="width: 58%;">Fungsi Utama di Aplikasi</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>/</code></td>
+        <td><strong>Landing &amp; Audit Entry</strong></td>
+        <td>Form input Target URL &amp; GitHub Repo + tombol 1-klik <strong>"Load BatikNusa Demo"</strong> (tanpa login untuk juri).</td>
+      </tr>
+      <tr>
+        <td><code>/audit/[id]</code></td>
+        <td><strong>Inspector &amp; HITL Gate</strong></td>
+        <td>Tampilan 3-panel: Visual Viewport (pin error + toggle buta warna), Live Agent Trace, Audio <em>Before vs After</em>, Diff Kode editable, &amp; tombol <strong>Approve &amp; Create GitHub PR</strong>.</td>
+      </tr>
+      <tr>
+        <td><code>/demo-store</code></td>
+        <td><strong>Toko BatikNusa (Sintetis)</strong></td>
+        <td>Toko batik uji coba dengan 3 jebakan aksesibilitas nyata (modal <em>keyboard trap</em>, tombol <code>div onClick</code> tanpa label, foto <code>DSC001.jpg</code>).</td>
+      </tr>
+      <tr>
+        <td><code>/history</code></td>
+        <td><strong>Riwayat Audit &amp; PR</strong></td>
+        <td>Daftar seluruh audit yang pernah dijalankan, skor Before &rarr; After, dan link langsung ke Pull Request GitHub yang tercipta.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="grid-2">
+    <div class="card avoid-break">
+      <h3>Rencana Tech Stack Ringkas &amp; Produksi</h3>
+      <ul>
+        <li><strong>Web App:</strong> Next.js 16 (App Router, TypeScript) + Tailwind CSS (<code>apps/web</code>).</li>
+        <li><strong>Agent Worker:</strong> Node.js + Playwright + <code>@axe-core/playwright</code> + Docker (<code>apps/worker</code>).</li>
+        <li><strong>AI &amp; Integrasi:</strong> Gemini Vision (<code>@google/genai</code>) + GitHub REST API (<code>/api/pr</code> asli).</li>
+        <li><strong>Deploy:</strong> Vercel (Web) + Railway/Render/VPS (Docker Worker).</li>
+      </ul>
+    </div>
+    <div class="card avoid-break">
+      <h3>Pembagian Peran Tim makan kripik asik (4 Orang)</h3>
+      <ul>
+        <li><strong>Worker &amp; Agent Engineer (1 orang):</strong> Sempurnakan Playwright keyboard sim, Gemini Vision alt-text, Sandbox Proof-Gate, &amp; deploy Docker worker.</li>
+        <li><strong>Frontend &amp; UX Engineer (1 orang):</strong> Poles 4 halaman web, visual viewport + simulasi buta warna, Web Speech audio Before/After, deploy Vercel.</li>
+        <li><strong>QA &amp; Integrasi GitHub/DB (1 orang):</strong> Persisten history DB, uji end-to-end GitHub PR asli, &amp; siapkan <em>smoke test</em> tanpa login.</li>
+        <li><strong>Proposal, Poster &amp; Video (1 orang):</strong> Proposal 10 hal, Poster 4:5 + QR, Video Demo <em>single-take</em>, Surat Orisinalitas &amp; Pitch Deck.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Roadmap Eksekusi Menuju Code Freeze (10 Des 2026 &ndash; 6 Jan 2027)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 22%;">Periode</th>
+        <th style="width: 26%;">Fase</th>
+        <th style="width: 52%;">Target Keluaran (Deliverables)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="num"><strong>10 &ndash; 14 Des 2026</strong></td>
+        <td>Kunci Ide &amp; Fondasi Worker</td>
+        <td>Setup monorepo web &amp; worker Playwright, buat toko demo sintetis BatikNusa (3 jebakan WCAG), dan siapkan database riwayat audit.</td>
+      </tr>
+      <tr>
+        <td class="num"><strong>15 &ndash; 22 Des 2026</strong></td>
+        <td>Proof-Gate &amp; GitHub PR</td>
+        <td>Matangkan verifikasi ulang patch di sandbox (0 regresi), sempurnakan tombol <strong>Approve &amp; Create GitHub PR</strong> dan simulasi suara <em>Before vs After</em>.</td>
+      </tr>
+      <tr>
+        <td class="num"><strong>23 &ndash; 30 Des 2026</strong></td>
+        <td>Polish UI &amp; Deploy Live</td>
+        <td>Deploy <code>apps/web</code> ke Vercel dan <code>apps/worker</code> (Docker) ke Railway/Render, uji coba URL publik &amp; BatikNusa Demo tanpa login.</td>
+      </tr>
+      <tr>
+        <td class="num"><strong>31 Des &ndash; 4 Jan 2027</strong></td>
+        <td>7 Berkas Preliminary</td>
+        <td>Susun Proposal 10 hal, Poster 4:5 + QR, rekam Video Demo <em>single-take</em> (90 dtk&ndash;3 mnt), cek README 9 bagian &amp; Surat Orisinalitas + Deklarasi AI.</td>
+      </tr>
+      <tr>
+        <td class="num"><strong>5 &ndash; 6 Jan 2027</strong></td>
+        <td>Buffer &amp; Submit Final</td>
+        <td>Uji seluruh link di mode Incognito, pastikan worker aktif, lalu submit final jauh sebelum <strong>6 Jan 2027, 23:59 WIB</strong>.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p style="font-size: 7.9pt; color: #4B5563; margin-top: 6px;"><strong>Keunggulan Strategis Konsep TILARA v1:</strong> Langsung menyentuh tema inklusi ekonomi digital dengan pembuktian nyata (uji keyboard browser asli, skor terverifikasi 0 regresi, audio <em>Before vs After</em>) serta output 2 jalur yang bisa dipakai pemilik toko UMKM non-tech maupun tim developer.</p>
+
+  <div class="footer-note">
+    <span>Tim makan kripik asik — TILARA v1 • Repo: github.com/Rangga11268/TILARA-Tech-League</span>
+    <span>Paket #2 TILARA v1 • Detail 4/4</span>
+  </div>
+
+</body>
+</html>

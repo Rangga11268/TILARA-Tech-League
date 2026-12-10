@@ -1,21 +1,46 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Instrument_Serif, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-geist-sans" });
-const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-geist-mono" });
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-serif",
+  display: "swap",
+});
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const jetBrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-mono",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
-  title: "TILARA — Autonomous Web Accessibility Engineering Agent",
-  description: "Inspeksi • Perbaikan • Bukti — Tech League GDGoC IPB 2026 by RiksaKarsa",
+  title: "TILARA QRIS — Penjaga 2 Lapis & Audit 3 Arah QRIS UMKM",
+  description:
+    "Agen AI penjaga arus kas QRIS 2 lapis untuk UMKM Indonesia: cek cepat struk di depan kasir, rekonsiliasi 3 arah POS–PJP–Bank, audit MDR BI 1 Okt 2026, dan surat sengketa PDF siap kirim.",
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{ children: React.ReactNode }>) {
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
-    <html lang="id" className={`${inter.variable} ${mono.variable}`}>
-      <body className="min-h-screen antialiased selection:bg-[#00D492]/25 selection:text-[#00D492]">
+    <html
+      lang="id"
+      className={`${instrumentSerif.variable} ${plusJakartaSans.variable} ${jetBrainsMono.variable}`}
+    >
+      <body className="font-sans antialiased bg-[#FCFCFA] text-[#0B1120] selection:bg-[#059669]/20 selection:text-[#064E3B]">
         {children}
       </body>
     </html>

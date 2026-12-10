@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>TILARA QRIS — Briefing Konsep Terbaik & Guidebook Tim makan kripik asik</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 12mm 14mm 13mm 14mm;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: #111827;
+      background: #ffffff;
+      font-size: 8.8pt;
+      line-height: 1.42;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .page-break { page-break-before: always; break-before: page; }
+    .avoid-break { break-inside: avoid; page-break-inside: avoid; }
+
+    /* Header / Banner */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid #111827;
+      padding-bottom: 9px;
+      margin-bottom: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-title {
+      font-size: 16pt;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #0B1120;
+      line-height: 1.1;
+    }
+    .brand-sub {
+      font-size: 8.5pt;
+      color: #4B5563;
+      margin-top: 2px;
+    }
+    .meta-right {
+      text-align: right;
+      font-size: 8pt;
+      color: #4B5563;
+      line-height: 1.4;
+    }
+    .meta-right strong { color: #0F766E; }
+
+    /* Typography */
+    h1 {
+      font-size: 15pt;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #0B1120;
+      margin-bottom: 6px;
+    }
+    h2 {
+      font-size: 10.8pt;
+      font-weight: 700;
+      color: #0B1120;
+      margin-top: 12px;
+      margin-bottom: 6px;
+      padding-bottom: 3px;
+      border-bottom: 1px solid #E5E7EB;
+    }
+    h3 {
+      font-size: 9.5pt;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 4px;
+    }
+    p { margin-bottom: 8px; color: #374151; }
+    ul, ol { padding-left: 16px; margin-bottom: 8px; color: #374151; }
+    li { margin-bottom: 4px; }
+    code {
+      font-family: "JetBrains Mono", "Fira Code", monospace;
+      font-size: 8.2pt;
+      background: #F3F4F6;
+      padding: 1px 4px;
+      border-radius: 3px;
+      color: #0B1120;
+    }
+
+    /* Callouts & Cards */
+    .hero-box {
+      background: #F7F7F5;
+      border: 1px solid #E5E7EB;
+      border-left: 4px solid #0F766E;
+      border-radius: 6px;
+      padding: 9px 12px;
+      margin-bottom: 10px;
+    }
+    .hero-box p:last-child { margin-bottom: 0; }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      margin-bottom: 10px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .card {
+      border: 1px solid #E5E7EB;
+      border-radius: 6px;
+      padding: 8px 10px;
+      background: #FFFFFF;
+    }
+    .card-stat {
+      font-size: 13pt;
+      font-weight: 700;
+      color: #0F766E;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 2px;
+    }
+    .card-label {
+      font-size: 8pt;
+      font-weight: 600;
+      color: #111827;
+      margin-bottom: 3px;
+    }
+    .card-desc {
+      font-size: 8pt;
+      color: #4B5563;
+      line-height: 1.4;
+    }
+    .warn-box {
+      background: #FEF2F2;
+      border: 1px solid #FECACA;
+      border-left: 4px solid #B91C1C;
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin-top: 10px;
+      margin-bottom: 12px;
+      font-size: 8.5pt;
+      color: #7F1D1D;
+    }
+    .warn-box strong { color: #991B1B; }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 7px;
+      font-size: 7.9pt;
+    }
+    th {
+      background: #F9FAFB;
+      color: #111827;
+      font-weight: 600;
+      text-align: left;
+      padding: 4.5px 6.5px;
+      border: 1px solid #E5E7EB;
+    }
+    td {
+      padding: 4.5px 6.5px;
+      border: 1px solid #E5E7EB;
+      color: #374151;
+      vertical-align: top;
+    }
+    .num { font-variant-numeric: tabular-nums; }
+    .tag-teal { color: #0F766E; font-weight: 600; }
+    .tag-red { color: #B91C1C; font-weight: 600; }
+    .tag-amber { color: #B45309; font-weight: 600; }
+
+    /* Flow Diagram container */
+    .diagram-wrap {
+      border: 1px solid #E5E7EB;
+      border-radius: 6px;
+      background: #FAFAF8;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+    .footer-note {
+      margin-top: 14px;
+      padding-top: 8px;
+      border-top: 1px solid #E5E7EB;
+      font-size: 7.8pt;
+      color: #6B7280;
+      display: flex;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== HALAMAN 1: RINGKASAN KONSEP TERBAIK ==================== -->
+  <div class="top-bar">
+    <div class="brand">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="38" height="38">
+        <path fill="#0B1120" d="M24 52 H120 L92 84 H44 C32 84 24 74 24 62 Z"/>
+        <path fill="#0B1120" d="M68 100 H108 V208 L68 168 Z"/>
+        <path fill="#059669" d="M120 116 L152 84 V180 L120 212 Z"/>
+        <path fill="#00D492" d="M120 116 L184 52 H232 C232 68 222 84 204 84 H152 V136 L120 168 Z"/>
+      </svg>
+      <div>
+        <div class="brand-title">TILARA QRIS — Briefing Tim makan kripik asik</div>
+        <div class="brand-sub">Konsep Pilihan #1, Poin Wajib Guidebook, Alur Sistem &amp; Roadmap Eksekusi</div>
+      </div>
+    </div>
+    <div class="meta-right">
+      <div><strong>Tech League GDGoC IPB 2026/2027</strong></div>
+      <div>Cabang: Software Development</div>
+      <div>Code Freeze: <strong>6 Januari 2027, 23:59 WIB</strong></div>
+    </div>
+  </div>
+
+  <div class="hero-box">
+    <h1>Konsep Pilihan #1: TILARA QRIS (Penjaga 2 Lapis)</h1>
+    <p><strong>Autonomous 2-Layer QRIS Guard, Tiered-MDR Oct 2026 Auditor &amp; Dispute Shield Agent.</strong> Toko tetap memakai QRIS &amp; kasir yang sudah ada. TILARA QRIS menjaga di <strong>2 waktu</strong>: (1) <strong>Cek Cepat di Depan Kasir</strong> sebelum barang diserahkan agar penipu struk editan AI tidak kabur, dan (2) <strong>Audit 3 Arah Tutup Shift</strong> (POS &harr; Multi-PJP &harr; Mutasi Bank) untuk menangkap dana nyangkut T+2, salah potong MDR BI Okt 2026, &amp; <em>fake refund</em> kasir — lalu menghasilkan PDF Laporan &amp; Surat Komplain siap kirim.</p>
+  </div>
+
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-stat">51,31 Juta</div>
+      <div class="card-label">Merchant QRIS RI (Okt 2026)</div>
+      <div class="card-desc">71,91 juta pengguna (+70,95% YoY, RDG BI Nov 2026); 96,68% merchant adalah UMKM (data BI Juni 2026).</div>
+    </div>
+    <div class="card">
+      <div class="card-stat">1 Okt 2026</div>
+      <div class="card-label">Aturan MDR Bertingkat BI</div>
+      <div class="card-desc">Semua merchant 0% &le; Rp 100rb (Okt 2026), UMi tetap 0% &le; Rp 500rb (Des 2024); di atas batas kena 0,3%&ndash;0,7%.</div>
+    </div>
+    <div class="card">
+      <div class="card-stat">100%</div>
+      <div class="card-label">Anti-"Mending ChatGPT"</div>
+      <div class="card-desc">Bukan chatbot &amp; bukan sekadar cek gambar struk; mencocokkan 3 tabel keuangan secara deterministik + HITL.</div>
+    </div>
+  </div>
+
+  <h2>1. Masalah Nyata: Kenapa QRIS Soundbox &amp; Kasir Biasa Masih Gagal?</h2>
+  <p>Banyak orang mengira masalah QRIS sudah selesai dengan <strong>QRIS Soundbox</strong> (GoPay Spiker, DANA Soundbox, dll.). Faktanya, Soundbox hanya membacakan suara <em>"uang masuk"</em>, tetapi <strong>buta</strong> terhadap 4 kebocoran uang nyata yang menimpa UMKM Indonesia sepanjang 2026:</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 24%;">Masalah Nyata di Lapangan</th>
+        <th style="width: 38%;">Kenapa Soundbox / Kasir Biasa Gagal</th>
+        <th style="width: 38%;">Cara TILARA QRIS Menyelesaikannya</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1. Salah Potong MDR Bertingkat (Okt 2026)</strong></td>
+        <td>Sejak 1 Okt 2026, transaksi &le; Rp 100.000 wajib MDR 0%, di atas itu 0,3%&ndash;0,7%. Rekonsiliasi manual gagal mengecek per transaksi.</td>
+        <td>Modul deterministik <code>audit_tiered_mdr_oct2026()</code> memvalidasi setiap baris transaksi terhadap tarif resmi BI (0% halusinasi).</td>
+      </tr>
+      <tr>
+        <td><strong>2. Struk Pembayaran Editan AI</strong></td>
+        <td>Di jam sibuk, pembeli menunjukkan screenshot "berhasil" hasil edit AI. Soundbox tidak mengikat ke <em>Order-ID</em> tertentu.</td>
+        <td>Cocokkan <code>POS &harr; PJP &harr; Bank</code> (dan jika kasir unggah foto struk, Gemini Vision baca kode <strong>RRN</strong> lalu cek ke data PJP asli).</td>
+      </tr>
+      <tr>
+        <td><strong>3. Dana Nyangkut T+2 / Pembekuan Dana</strong></td>
+        <td>Transaksi lunas di PJP tapi tak cair ke bank (banyak kasus Rp 9&ndash;19 juta di Media Konsumen Nov&ndash;Des 2026). UMKM bingung susun bukti.</td>
+        <td>Otomatis mendeteksi selisih T+1/T+2 lalu menyusun <strong>Berkas Bukti Sengketa (RRN + Mutasi + Rujukan BI)</strong> siap kirim ke PJP/OJK.</td>
+      </tr>
+      <tr>
+        <td><strong>4. Stiker Ditimpa (Quishing) &amp; Fake Cash Refund</strong></td>
+        <td>Stiker QRIS meja ditimpa penipu tanpa sadar; atau kasir ambil uang tunai laci beralasan <em>refund</em> QRIS padahal uang masuk bank.</td>
+        <td>Deteksi lonjakan order QRIS <em>unpaid</em> beruntun di satu kasir (peringatan dini <em>quishing</em>) &amp; tahan klaim <em>cash refund</em> untuk cek CCTV.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="footer-note">
+    <span>Tim makan kripik asik — TILARA QRIS</span>
+    <span>Paket #1 TILARA QRIS • Detail 1/4</span>
+  </div>
+
+  <!-- ==================== HALAMAN 2: BEDAH GUIDEBOOK TECH LEAGUE ==================== -->
+  <div class="page-break"></div>
+
+  <div class="top-bar">
+    <div class="brand">
+      <div class="brand-title" style="font-size: 13pt;">2. Poin Wajib Guidebook Tech League 2026/2027</div>
+    </div>
+    <div class="meta-right">
+      <div>Sumber: <code>docs/software-development.pdf</code> (27 halaman)</div>
+    </div>
+  </div>
+
+  <p><strong>Tema Resmi:</strong> <em>"Agentic Era: Human-AI Collaboration in the Digital Economy"</em>. Seluruh anggota tim wajib memahami bahwa juri <strong>tidak</strong> mencari aplikasi CRUD biasa atau chatbot LLM, melainkan sistem <strong>web fullstack</strong> yang memenuhi 5 syarat wajib berikut:</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 26%;">Syarat Wajib Guidebook</th>
+        <th style="width: 34%;">Artinya Bagi Tim Kita</th>
+        <th style="width: 40%;">Implementasi Nyata di TILARA QRIS</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1 Masalah + 1 Pelanggan Utama</strong> (hal. 4)</td>
+        <td>Fokus ke satu masalah nyata ekonomi digital; jangan bikin aplikasi palugada.</td>
+        <td><strong>Pelanggan:</strong> Pemilik UMKM multi-kasir/multi-PJP.<br/><strong>Masalah:</strong> Selisih settlement 3 arah, MDR Okt 2026 &amp; fraud QRIS.</td>
+      </tr>
+      <tr>
+        <td><strong>Pilar 1: Beyond Text Generation</strong> (hal. 6)</td>
+        <td>Bukan sekadar kotak chat tanya-jawab yang bisa diganti ChatGPT.</td>
+        <td>Antarmuka berupa <strong>Dashboard Operasional Fullstack</strong> + pemicu tutup shift &amp; peringatan dini <em>quishing</em> otomatis.</td>
+      </tr>
+      <tr>
+        <td><strong>Pilar 2: Tool Calling / Action Execution</strong> (hal. 6)</td>
+        <td>Agen wajib memanggil fungsi backend/DB/API nyata, bukan mengarang teks.</td>
+        <td>Memanggil tool SQL rekonsiliasi 3 tabel, kalkulator MDR deterministik, Gemini Vision RRN extractor, ekspor PDF &amp; webhook.</td>
+      </tr>
+      <tr>
+        <td><strong>Pilar 3: Reasoning &amp; Task Decomposition</strong> (hal. 6)</td>
+        <td>Memecah tujuan besar menjadi sub-tugas terstruktur &amp; menimbang prioritas.</td>
+        <td>Memecah tutup shift jadi 4 tahap: <em>3-Way Match &rarr; Audit MDR BI &rarr; Deteksi Fraud/Quishing &rarr; Rencana Eskalasi Sengketa</em>.</td>
+      </tr>
+      <tr>
+        <td><strong>Pilar 4: Human-in-the-Loop (HITL)</strong> (hal. 6)</td>
+        <td>Wajib ada gerbang persetujuan manusia sebelum aksi finansial/permanen.</td>
+        <td>Pemilik UMKM mencentang tindakan yang disetujui (sengketa PJP, kunci insiden struk palsu, tahan <em>refund</em> kasir) lalu klik <strong>Approve</strong>.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Aturan Main, Timeline Resmi &amp; Jebakan Pengurangan Poin / Diskualifikasi</h2>
+
+  <div class="grid-2">
+    <div class="card avoid-break">
+      <h3>Timeline Kritis (WIB / UTC+7)</h3>
+      <ul>
+        <li><strong>10 Des 2026 &ndash; 4 Jan 2027:</strong> Pengerjaan produk &amp; 7 berkas Preliminary <em>(target internal selesai 4 Jan)</em>.</li>
+        <li><strong>6 Jan 2027, 23:59 WIB:</strong> <strong>DEADLINE &amp; CODE FREEZE.</strong> Telat 1 menit = ditolak sistem. Kode, arsitektur &amp; fitur inti dikunci.</li>
+        <li><strong>11 Jan 2027:</strong> Pengumuman Top 5 Finalis (wajib konfirmasi sebelum 23:59 WIB).</li>
+        <li><strong>11 &ndash; 19 Jan 2027:</strong> Voting Juara Favorit di IG <code>@gdgoc.ipb</code> (pakai Poster + QR Code).</li>
+        <li><strong>16 &amp; 17 Jan 2027:</strong> Pitch Deck Due (16 Jan) &amp; Live Demo Final Zoom 10m + 10m Q&amp;A (17 Jan).</li>
+        <li><strong>30 Jan 2027:</strong> Awarding Offline (wajib hadir min. 1 perwakilan tim atau hadiah hangus).</li>
+      </ul>
+    </div>
+    <div class="card avoid-break">
+      <h3>7 Berkas Wajib Preliminary (Sebelum 6 Jan)</h3>
+      <ol>
+        <li><strong>Proposal PDF</strong> (<code>SoftDev_makan kripik asik_Ivano Wisnu Budi Laras_Proposal.pdf</code>, maks 10 MB, A4, L4/T3/R3/B3 cm, spasi 1,5, maks 10 hal isi + 1 hal IEEE + 5 hal lampiran 3&ndash;6 screenshot UI).</li>
+        <li><strong>Poster 4:5</strong> (<code>..._Poster.png/.jpg</code>, min 1080&times;1350 px, maks 5 MB, wajib ada QR ke preview tanpa login).</li>
+        <li><strong>Surat Orisinalitas PDF</strong> (<code>..._Orisinalitas.pdf</code>, template resmi + <strong>deklarasi AI</strong>).</li>
+        <li><strong>Repo Publik GitHub</strong> dengan <code>README.md</code> 9 bagian wajib.</li>
+        <li><strong>Live App URL</strong> (tanpa hambatan login, aktif min. s.d. 19 Jan).</li>
+        <li><strong>Video Demo 90 dtk &ndash; 3 mnt</strong> (min 720p, <em>single-take</em> tanpa cut menyembunyikan error, data sintetis).</li>
+        <li><strong>Data Identitas Tim</strong> lengkap (2&ndash;4 orang, tidak boleh solo).</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="warn-box avoid-break">
+    <strong>Jebakan Fatal yang Wajib Dihindari Tim:</strong> (1) Salah format penamaan file PDF/Poster = <strong>-5 poin</strong>; (2) Repo privat atau Live URL mati/terkunci login = <strong>tidak dinilai</strong>; (3) Tidak mendeklarasikan penggunaan AI (Gemini/coding assistant) di Surat Orisinalitas &amp; Pitch Deck = <strong>DISKUALIFIKASI</strong>; (4) Gunakan <strong>data sintetis realistis</strong> (jangan data nasabah asli) agar aman secara privasi dan stabil sampai Final 17 Jan.
+  </div>
+
+  <div class="footer-note">
+    <span>Tim makan kripik asik — TILARA QRIS</span>
+    <span>Paket #1 TILARA QRIS • Detail 2/4</span>
+  </div>
+
+  <!-- ==================== HALAMAN 3: ALUR SISTEM & ARSITEKTUR AGEN ==================== -->
+  <div class="page-break"></div>
+
+  <div class="top-bar">
+    <div class="brand">
+      <div class="brand-title" style="font-size: 13pt;">3. Alur Kerja Sistem (End-to-End) &amp; Arsitektur AI Agent</div>
+    </div>
+    <div class="meta-right">
+      <div>Prinsip: <strong>AI untuk Ekstraksi &amp; Reasoning • Kode Deterministik untuk Angka Rupiah</strong></div>
+    </div>
+  </div>
+
+  <div class="diagram-wrap avoid-break">
+    <svg viewBox="0 0 740 245" width="100%" xmlns="http://www.w3.org/2000/svg">
+      <!-- Box 1: Input -->
+      <rect x="8" y="18" width="152" height="205" rx="6" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.2"/>
+      <rect x="8" y="18" width="152" height="26" rx="6" fill="#111827"/>
+      <text x="84" y="35" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">1. INPUT DATA SHIFT</text>
+      <text x="20" y="64" font-size="8.5" font-weight="600" fill="#111827">• Log Kasir / POS</text>
+      <text x="26" y="76" font-size="7.5" fill="#4B5563">Order-ID, kasir, nominal</text>
+      <text x="20" y="98" font-size="8.5" font-weight="600" fill="#111827">• Laporan Multi-PJP</text>
+      <text x="26" y="110" font-size="7.5" fill="#4B5563">GoPay, BCA, DANA, RRN</text>
+      <text x="20" y="132" font-size="8.5" font-weight="600" fill="#111827">• Mutasi Bank T+1/T+2</text>
+      <text x="26" y="144" font-size="7.5" fill="#4B5563">Dana bersih cair ke rekening</text>
+      <line x1="20" y1="158" x2="148" y2="158" stroke="#E5E7EB" stroke-width="1"/>
+      <text x="20" y="174" font-size="8.5" font-weight="600" fill="#0F766E">+ Foto Struk Pelanggan</text>
+      <text x="26" y="186" font-size="7.5" fill="#4B5563">(Opsional saat kasir ragu)</text>
+      <text x="20" y="208" font-size="7.5" fill="#6B7280">CSV / 1-Klik Sampel Demo</text>
+
+      <!-- Arrow 1 -> 2 -->
+      <line x1="160" y1="120" x2="184" y2="120" stroke="#0F766E" stroke-width="1.8"/>
+      <polygon points="184,115 194,120 184,125" fill="#0F766E"/>
+
+      <!-- Box 2: Agent & Tools -->
+      <rect x="196" y="18" width="212" height="205" rx="6" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.5"/>
+      <rect x="196" y="18" width="212" height="26" rx="6" fill="#0F766E"/>
+      <text x="302" y="35" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">2. AI AGENT &amp; TOOL CALLING</text>
+
+      <rect x="208" y="54" width="188" height="32" rx="4" fill="#F0FDFA" stroke="#99F6E4"/>
+      <text x="216" y="67" font-size="8" font-weight="700" fill="#115E59">reconcile_3way_qris()</text>
+      <text x="216" y="79" font-size="7.2" fill="#374151">Cocokkan POS ↔ RRN PJP ↔ Mutasi Bank</text>
+
+      <rect x="208" y="92" width="188" height="32" rx="4" fill="#F0FDFA" stroke="#99F6E4"/>
+      <text x="216" y="105" font-size="8" font-weight="700" fill="#115E59">audit_tiered_mdr_oct2026()</text>
+      <text x="216" y="117" font-size="7.2" fill="#374151">Validasi kode: 0% &le; Rp100rb | 0,7% &gt; Rp100rb</text>
+
+      <rect x="208" y="130" width="188" height="32" rx="4" fill="#F0FDFA" stroke="#99F6E4"/>
+      <text x="216" y="143" font-size="8" font-weight="700" fill="#115E59">detect_qris_anomalies()</text>
+      <text x="216" y="155" font-size="7.2" fill="#374151">Deteksi struk palsu, quishing &amp; fake refund</text>
+
+      <rect x="208" y="168" width="188" height="44" rx="4" fill="#FFFBEB" stroke="#FDE68A"/>
+      <text x="216" y="181" font-size="8" font-weight="700" fill="#92400E">Gemini Reasoning + Vision</text>
+      <text x="216" y="193" font-size="7.2" fill="#374151">Baca RRN foto struk &amp; susun rencana</text>
+      <text x="216" y="204" font-size="7.2" fill="#374151">aksi berstatus PENDING_APPROVAL</text>
+
+      <!-- Arrow 2 -> 3 -->
+      <line x1="408" y1="120" x2="432" y2="120" stroke="#B45309" stroke-width="1.8"/>
+      <polygon points="432,115 442,120 432,125" fill="#B45309"/>
+
+      <!-- Box 3: HITL -->
+      <rect x="444" y="18" width="132" height="205" rx="6" fill="#FFFFFF" stroke="#111827" stroke-width="1.8"/>
+      <rect x="444" y="18" width="132" height="26" rx="6" fill="#B45309"/>
+      <text x="510" y="35" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">3. HITL GATE</text>
+      <text x="510" y="64" text-anchor="middle" font-size="8.5" font-weight="700" fill="#111827">Pemilik UMKM</text>
+      <text x="454" y="84" font-size="7.6" fill="#374151">Tinjau temuan:</text>
+      <text x="454" y="99" font-size="7.5" fill="#374151">[✓] Eskalasi dana T+2</text>
+      <text x="454" y="113" font-size="7.5" fill="#374151">[✓] Koreksi MDR BI</text>
+      <text x="454" y="127" font-size="7.5" fill="#374151">[✓] Kunci struk palsu</text>
+      <text x="454" y="141" font-size="7.5" fill="#374151">[✓] Tahan cash refund</text>
+      <rect x="456" y="162" width="108" height="24" rx="4" fill="#0F766E"/>
+      <text x="510" y="177" text-anchor="middle" font-size="7.8" font-weight="700" fill="#FFFFFF">Approve &amp; Eksekusi</text>
+      <text x="510" y="206" text-anchor="middle" font-size="7.2" fill="#6B7280">Tidak ada aksi tanpa izin</text>
+
+      <!-- Arrow 3 -> 4 -->
+      <line x1="576" y1="120" x2="598" y2="120" stroke="#0F766E" stroke-width="1.8"/>
+      <polygon points="598,115 608,120 598,125" fill="#0F766E"/>
+
+      <!-- Box 4: Output -->
+      <rect x="610" y="18" width="122" height="205" rx="6" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.2"/>
+      <rect x="610" y="18" width="122" height="26" rx="6" fill="#111827"/>
+      <text x="671" y="35" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">4. HASIL NYATA</text>
+      <text x="620" y="64" font-size="8" font-weight="700" fill="#0F766E">• PDF Tutup Shift</text>
+      <text x="624" y="76" font-size="7.2" fill="#4B5563">Rekap omzet &amp; selisih</text>
+      <text x="624" y="86" font-size="7.2" fill="#4B5563">siap simpan di HP/cetak</text>
+      <text x="620" y="108" font-size="8" font-weight="700" fill="#0F766E">• Surat Sengketa PDF</text>
+      <text x="624" y="120" font-size="7.2" fill="#4B5563">Lengkap RRN, mutasi,</text>
+      <text x="624" y="130" font-size="7.2" fill="#4B5563">&amp; rujukan MDR BI 2026</text>
+      <text x="620" y="152" font-size="8" font-weight="700" fill="#0F766E">• Pesan WA / Email</text>
+      <text x="624" y="164" font-size="7.2" fill="#4B5563">1-klik kirim komplain ke</text>
+      <text x="624" y="174" font-size="7.2" fill="#4B5563">CS PJP atau cek kasir</text>
+    </svg>
+  </div>
+
+  <h2>Alur Pengguna dari Awal Sampai Akhir (Bahasa Sehari-hari / Non-Tech)</h2>
+  <div class="hero-box" style="padding: 8px 11px; margin-bottom: 8px;">
+    <p style="font-size: 8.1pt; margin: 0;"><strong>Fokus Utama Aplikasi:</strong> Membantu <strong>pemilik usaha (UMKM)</strong> memastikan uang pembayaran QRIS dari seluruh kasir benar-benar masuk utuh ke rekening bank — tidak hilang karena struk palsu, salah potong biaya admin (MDR), dana nyangkut, atau kecurangan kasir.</p>
+  </div>
+  <ol style="font-size: 8.1pt; line-height: 1.42; margin-bottom: 9px;">
+    <li><strong>Apa yang Dimasukkan User (Input):</strong> Saat toko tutup, pemilik usaha cukup memasukkan <strong>3 laporan</strong> yang memang sudah mereka punya: (a) catatan penjualan kasir, (b) laporan transaksi dari aplikasi QRIS (GoPay/BCA/DANA/ShopeePay), dan (c) mutasi rekening bank. <em>Kalau di siang hari kasir curiga ada pembeli pakai struk palsu, kasir juga bisa langsung unggah foto bukti bayar HP pembeli.</em></li>
+    <li><strong>Apa yang Dikerjakan Sistem Secara Otomatis:</strong> Sistem langsung mencocokkan satu per satu transaksi di kasir dengan uang yang masuk ke aplikasi QRIS dan rekening bank. Sistem juga otomatis mengecek potongan biaya admin QRIS (sesuai aturan baru Bank Indonesia 1 Okt 2026: belanja &le; Rp 100.000 harusnya gratis biaya admin 0%) dan mendeteksi kejanggalan seperti struk tanpa nomor transaksi resmi atau kasir yang mengambil uang tunai dari laci beralasan <em>refund</em>.</li>
+    <li><strong>Apa yang Harus Dicek &amp; Disetujui User (Kendali Manusia):</strong> Sistem <strong>tidak asal menuduh kasir atau mengirim komplain sendiri</strong>. Pemilik usaha ditampilkan daftar masalah yang ditemukan (misalnya: <em>"Uang Rp 340.000 dari BCA belum cair ke bank"</em> atau <em>"GoPay salah potong Rp 644"</em>). Pemilik cukup mencentang mana yang ingin ditindaklanjuti lalu menekan tombol <strong>Approve Tutup Shift</strong>.</li>
+    <li><strong>Apa Hasil Nyata yang Didapat User (Output):</strong> (a) <strong>PDF Laporan Tutup Shift Harian</strong> yang langsung rapi tersimpan untuk pembukuan pemilik usaha; (b) <strong>PDF Surat Komplain &amp; Bukti Sengketa QRIS</strong> siap unggah (lengkap dengan nomor transaksi RRN, bukti selisih mutasi bank, dan dasar aturan Bank Indonesia); serta (c) <strong>Pesan WhatsApp / Email siap kirim</strong> ke CS GoPay/BCA/OJK atau ke supervisor kasir (tanpa pemilik harus mengerti istilah teknis apa pun).</li>
+  </ol>
+  <p style="font-size: 7.7pt; color: #4B5563; margin-bottom: 0;"><strong>Catatan Teknis Singkat:</strong> Perhitungan uang &amp; potongan MDR 100% dihitung kode rumus pasti (bukan tebakan AI), sementara AI Gemini hanya bertugas membaca foto struk dan merangkum rekomendasi. Demo memakai data sintetis realistis + impor CSV agar stabil sampai Final 17 Jan.</p>
+
+  <div class="footer-note">
+    <span>Tim makan kripik asik — TILARA QRIS</span>
+    <span>Paket #1 TILARA QRIS • Detail 3/4</span>
+  </div>
+
+  <!-- ==================== HALAMAN 4: FULLSTACK, PEMBAGIAN PERAN & ROADMAP ==================== -->
+  <div class="page-break"></div>
+
+  <div class="top-bar">
+    <div class="brand">
+      <div class="brand-title" style="font-size: 13pt;">4. Peta Web Fullstack, Pembagian Peran &amp; Roadmap 27 Hari</div>
+    </div>
+    <div class="meta-right">
+      <div>Target Selesai Internal: <strong>4 Januari 2027</strong> (Buffer 2 Hari)</div>
+    </div>
+  </div>
+
+  <h2>Struktur Aplikasi Web Fullstack (Next.js + API Backend + Database)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 18%;">Rute Halaman</th>
+        <th style="width: 24%;">Nama Modul</th>
+        <th style="width: 58%;">Fungsi Utama di Aplikasi</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>/</code></td>
+        <td><strong>Landing Page</strong></td>
+        <td>Penjelasan masalah QRIS &amp; aturan MDR BI Okt 2026, arsitektur 3 arah, dan tombol <strong>"Masuk Workspace Demo (Tanpa Login)"</strong> untuk juri.</td>
+      </tr>
+      <tr>
+        <td><code>/dashboard</code></td>
+        <td><strong>Dashboard Pemilik</strong></td>
+        <td>Ringkasan omzet QRIS per PJP (GoPay, BCA, DANA, ShopeePay), grafik POS vs Mutasi Bank, total dana tertahan, &amp; kartu peringatan <em>quishing</em>.</td>
+      </tr>
+      <tr>
+        <td><code>/audit</code></td>
+        <td><strong>Cek Cepat Kasir &amp; Audit Shift</strong></td>
+        <td><strong>Lapis 1:</strong> Foto bukti bayar HP pembeli di depan kasir untuk cek kode RRN real-time sebelum barang diserahkan. <strong>Lapis 2:</strong> Unggah CSV (POS/PJP/Mutasi) tutup shift &rarr; lihat <em>Agent Trace</em> &rarr; klik <strong>Approve Tutup Shift</strong>.</td>
+      </tr>
+      <tr>
+        <td><code>/disputes</code></td>
+        <td><strong>Pusat Sengketa &amp; PDF</strong></td>
+        <td>Daftar seluruh dana nyangkut T+2 &amp; salah potong MDR yang disetujui, status eskalasi webhook, dan tombol <strong>Unduh PDF Bukti Sengketa</strong>.</td>
+      </tr>
+      <tr>
+        <td><code>/history</code></td>
+        <td><strong>Riwayat &amp; Audit Log</strong></td>
+        <td>Rekam jejak permanen setiap tutup shift &amp; keputusan manusia yang tersimpan di database (PostgreSQL / SQLite).</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="grid-2">
+    <div class="card avoid-break">
+      <h3>Tech Stack Ringkas &amp; Produksi</h3>
+      <ul>
+        <li><strong>Frontend &amp; API:</strong> Next.js 16 (App Router, TypeScript) + Tailwind CSS.</li>
+        <li><strong>AI Agent:</strong> Google Gemini API (<code>@google/genai</code> — Function Calling + Vision RRN).</li>
+        <li><strong>Database:</strong> PostgreSQL (Supabase) / SQLite persisten untuk ledger, shift, &amp; audit log.</li>
+        <li><strong>Deployment:</strong> Vercel (URL publik permanen &amp; gratis, stabil hingga Awarding 30 Jan).</li>
+      </ul>
+    </div>
+    <div class="card avoid-break">
+      <h3>Saran Pembagian Peran Tim (2&ndash;4 Orang)</h3>
+      <ul>
+        <li><strong>Backend &amp; AI Agent (1 orang):</strong> Database schema, engine rekonsiliasi 3 arah &amp; MDR Okt 2026, Gemini Function Calling/Vision, webhook &amp; PDF generator.</li>
+        <li><strong>Frontend &amp; UI/UX (1 orang):</strong> 5 halaman fullstack, tampilan <em>Agent Trace</em>, HITL Approval Gate, desain bersih anti-slop, deploy Vercel.</li>
+        <li><strong>Product, Proposal &amp; Media (1&ndash;2 orang):</strong> Proposal PDF 10 halaman (IEEE + screenshot), Poster 4:5 + QR, Video Demo <em>single-take</em>, Orisinalitas &amp; Pitch Deck.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Roadmap Eksekusi Menuju Code Freeze (10 Des 2026 &ndash; 6 Jan 2027)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 22%;">Periode</th>
+        <th style="width: 26%;">Fase</th>
+        <th style="width: 52%;">Target Keluaran (Deliverables)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="num"><strong>10 &ndash; 13 Des 2026</strong></td>
+        <td>Kunci Ide &amp; Fondasi DB</td>
+        <td>Finalisasi kesepakatan tim, setup database (<code>pos_orders</code>, <code>pjp_settlements</code>, <code>bank_mutations</code>, <code>disputes</code>, <code>audit_logs</code>), dan dataset sampel realistis.</td>
+      </tr>
+      <tr>
+        <td class="num"><strong>14 &ndash; 22 Des 2026</strong></td>
+        <td>Core Agent &amp; Engine</td>
+        <td>Bangun modul deterministik 3-Way Match + MDR BI Okt 2026, deteksi <em>quishing</em>/<em>fake refund</em>, Gemini Function Calling &amp; Vision RRN, serta API ekspor PDF &amp; webhook.</td>
+      </tr>
+      <tr>
+        <td class="num"><strong>23 &ndash; 30 Des 2026</strong></td>
+        <td>Fullstack UI &amp; Deploy</td>
+        <td>Integrasikan semua 5 halaman fullstack ke API asli, uji coba <em>end-to-end</em> tanpa login, dan deploy ke Vercel (URL live publik).</td>
+      </tr>
+      <tr>
+        <td class="num"><strong>31 Des &ndash; 4 Jan 2027</strong></td>
+        <td>7 Berkas Preliminary</td>
+        <td>Susun Proposal 10 hal, Poster 4:5 + QR, rekam Video Demo <em>single-take</em> (90 dtk&ndash;3 mnt), lengkapi README 9 bagian &amp; Surat Orisinalitas + Deklarasi AI.</td>
+      </tr>
+      <tr>
+        <td class="num"><strong>5 &ndash; 6 Jan 2027</strong></td>
+        <td>Buffer &amp; Submit Final</td>
+        <td>Uji ulang seluruh link (Repo, Live URL, Video, QR Poster) di mode Incognito, lalu submit final jauh sebelum <strong>6 Jan 2027, 23:59 WIB</strong>.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p style="font-size: 8pt; color: #4B5563; margin-top: 6px;"><strong>Catatan Diskusi Tim:</strong> Bandingkan langsung dengan 2 kandidat konsep lain di buku panduan ini (<strong>TILARA v1</strong> &amp; <strong>Perishable Spoilage</strong>). Seluruhnya masih berupa konsep yang siap kita bangun bersama dari awal sesuai kesepakatan tim <strong>makan kripik asik</strong>.</p>
+
+  <div class="footer-note">
+    <span>Tim makan kripik asik — TILARA QRIS • Repo: github.com/Rangga11268/TILARA-Tech-League</span>
+    <span>Paket #1 TILARA QRIS • Detail 4/4</span>
+  </div>
+
+</body>
+</html>

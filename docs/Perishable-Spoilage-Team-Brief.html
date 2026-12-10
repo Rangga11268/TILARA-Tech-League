@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Perishable Spoilage Agent — Briefing Konsep & Guidebook Tim makan kripik asik</title>
+  <style>
+    @page { size: A4; margin: 12mm 14mm 13mm 14mm; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: #111827;
+      background: #ffffff;
+      font-size: 8.8pt;
+      line-height: 1.42;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .page-break { page-break-before: always; break-before: page; }
+    .avoid-break { break-inside: avoid; page-break-inside: avoid; }
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid #111827;
+      padding-bottom: 9px;
+      margin-bottom: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-title { font-size: 15pt; font-weight: 700; letter-spacing: -0.02em; color: #0B1120; line-height: 1.1; }
+    .brand-sub { font-size: 8.2pt; color: #4B5563; margin-top: 2px; }
+    .meta-right { text-align: right; font-size: 7.8pt; color: #4B5563; line-height: 1.4; }
+    .meta-right strong { color: #0F766E; }
+    h1 { font-size: 14pt; font-weight: 700; letter-spacing: -0.02em; color: #0B1120; margin-bottom: 5px; }
+    h2 { font-size: 10.8pt; font-weight: 700; color: #0B1120; margin-top: 12px; margin-bottom: 6px; padding-bottom: 3px; border-bottom: 1px solid #E5E7EB; }
+    h3 { font-size: 9.2pt; font-weight: 700; color: #111827; margin-bottom: 4px; }
+    p { margin-bottom: 7px; color: #374151; }
+    ul, ol { padding-left: 16px; margin-bottom: 7px; color: #374151; }
+    li { margin-bottom: 3.5px; }
+    code { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 7.9pt; background: #F3F4F6; padding: 1px 4px; border-radius: 3px; color: #0B1120; }
+    .hero-box { background: #F7F7F5; border: 1px solid #E5E7EB; border-left: 4px solid #0F766E; border-radius: 6px; padding: 11px 13px; margin-bottom: 12px; }
+    .hero-box p:last-child { margin-bottom: 0; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-bottom: 12px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin-bottom: 10px; }
+    .card { border: 1px solid #E5E7EB; border-radius: 6px; padding: 9px 11px; background: #FFFFFF; }
+    .card-stat { font-size: 12.5pt; font-weight: 700; color: #0F766E; font-variant-numeric: tabular-nums; margin-bottom: 2px; }
+    .card-label { font-size: 8pt; font-weight: 600; color: #111827; margin-bottom: 2px; }
+    .card-desc { font-size: 7.8pt; color: #4B5563; line-height: 1.38; }
+    .warn-box { background: #FEF2F2; border: 1px solid #FECACA; border-left: 4px solid #B91C1C; border-radius: 6px; padding: 9px 11px; margin-top: 8px; margin-bottom: 10px; font-size: 8.2pt; color: #7F1D1D; }
+    .warn-box strong { color: #991B1B; }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 9px; font-size: 8pt; }
+    th { background: #F9FAFB; color: #111827; font-weight: 600; text-align: left; padding: 5px 7px; border: 1px solid #E5E7EB; }
+    td { padding: 5px 7px; border: 1px solid #E5E7EB; color: #374151; vertical-align: top; }
+    .num { font-variant-numeric: tabular-nums; }
+    .diagram-wrap { border: 1px solid #E5E7EB; border-radius: 6px; background: #FAFAF8; padding: 10px; margin-bottom: 12px; }
+    .footer-note { margin-top: 12px; padding-top: 7px; border-top: 1px solid #E5E7EB; font-size: 7.5pt; color: #6B7280; display: flex; justify-content: space-between; }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== HALAMAN 1 ==================== -->
+  <div class="top-bar">
+    <div class="brand">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="36" height="36">
+        <path fill="#0B1120" d="M24 52 H120 L92 84 H44 C32 84 24 74 24 62 Z"/>
+        <path fill="#0B1120" d="M68 100 H108 V208 L68 168 Z"/>
+        <path fill="#059669" d="M120 116 L152 84 V180 L120 212 Z"/>
+        <path fill="#00D492" d="M120 116 L184 52 H232 C232 68 222 84 204 84 H152 V136 L120 168 Z"/>
+      </svg>
+      <div>
+        <div class="brand-title">Perishable Spoilage &amp; Cold-Chain Agent — Briefing Tim</div>
+        <div class="brand-sub">Kandidat Potensial #3 (Paling Cocok DNA IPB &amp; Agribisnis) • Tim makan kripik asik</div>
+      </div>
+    </div>
+    <div class="meta-right">
+      <div><strong>Tech League GDGoC IPB 2026/2027</strong></div>
+      <div>Cabang: Software Development</div>
+      <div>Code Freeze: <strong>6 Januari 2027, 23:59 WIB</strong></div>
+    </div>
+  </div>
+
+  <div class="hero-box">
+    <h1>Kandidat #3: Perishable Spoilage-Prevention &amp; Cold-Chain Agent</h1>
+    <p><strong>Autonomous Food-Loss Prevention &amp; B2B Stock Rescue Agent.</strong> Web fullstack + AI Agent untuk manajer gudang dan distributor pangan segar (sayur, buah, susu, daging). Saat suhu <em>chiller</em> naik atau umur simpan <em>batch</em> kritis (&lt;18 jam) sementara cabang sepi, agen otomatis menghitung jam kebusukan &amp; potensi rugi Rupiah, lalu menawarkan opsi penyelamatan (relokasi cabang atau <em>flash-sale</em> B2B ke katering terdekat) pasca-persetujuan manajer.</p>
+  </div>
+
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-stat">30&ndash;50%</div>
+      <div class="card-label">Susut Hortikultura (BRIN)</div>
+      <div class="card-desc">BRIN: &gt;30% buah tropis &amp; ~35&ndash;50% hortikultura susut pascapanen; Bappenas (2000&ndash;2019): 23&ndash;48 jt ton/thn (Rp 213&ndash;551T).</div>
+    </div>
+    <div class="card">
+      <div class="card-stat">100% Fit</div>
+      <div class="card-label">DNA IPB University</div>
+      <div class="card-desc">Menggabungkan ekonomi digital, AI Agent, dan rantai pasok pangan/agribisnis — sangat kuat di hadapan juri IPB.</div>
+    </div>
+    <div class="card">
+      <div class="card-stat">Rp 3,15 Jt</div>
+      <div class="card-label">Margin Terselamatkan / Batch</div>
+      <div class="card-desc">Menyelamatkan 180 kg sayur kritis sebelum busuk total lewat <em>flash-sale</em> B2B terukur dibanding buang 100%.</div>
+    </div>
+  </div>
+
+  <h2>1. Masalah Nyata di Gudang Pangan Segar &amp; Solusi Agentic</h2>
+  <p>Distributor pangan segar dan hub agribisnis (seperti pemasok restoran, katering, dan pasar modern di Bogor&ndash;Jabodetabek) kehilangan jutaan rupiah tiap minggu karena pencatatan stok masih statis dan terlambat bertindak sebelum barang layu/busuk:</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 25%;">Masalah di Lapangan</th>
+        <th style="width: 37%;">Kelemahan Sistem Inventori Biasa</th>
+        <th style="width: 38%;">Solusi Perishable Spoilage Agent</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1. Anomali Suhu Chiller</strong></td>
+        <td>Gudang baru sadar <em>chiller</em> bermasalah saat barang sudah berbau/layu esok pagi.</td>
+        <td>Pemicu otomatis saat <code>temp_c &gt; 8&deg;C</code> langsung mempercepat perhitungan <em>spoilage clock</em> seluruh <em>batch</em> terdampak.</td>
+      </tr>
+      <tr>
+        <td><strong>2. Stok Menumpuk di 1 Cabang</strong></td>
+        <td>Cabang A kelebihan tomat sisa 14 jam, padahal Cabang B kehabisan dan menolak pesanan.</td>
+        <td>Query SQL lintas-gudang otomatis mendeteksi cabang defisit dan menghitung biaya angkut vs margin penyelamatan.</td>
+      </tr>
+      <tr>
+        <td><strong>3. Lambat Mencari Pembeli B2B</strong></td>
+        <td>Admin harus menghubungi puluhan katering satu per satu lewat WA secara manual.</td>
+        <td>Setelah manajer klik <strong>Approve</strong>, sistem otomatis update harga diskon di DB &amp; menembak webhook penawaran ke pembeli B2B terdekat.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="footer-note">
+    <span>Tim makan kripik asik — Perishable Spoilage &amp; Cold-Chain Agent</span>
+    <span>Paket #3 Perishable Spoilage • Detail 1/4</span>
+  </div>
+
+  <!-- ==================== HALAMAN 2 ==================== -->
+  <div class="page-break"></div>
+
+  <div class="top-bar">
+    <div class="brand">
+      <div class="brand-title" style="font-size: 13pt;">2. Poin Wajib Guidebook Tech League 2026/2027</div>
+    </div>
+    <div class="meta-right">
+      <div>Sumber: <code>docs/software-development.pdf</code> (27 halaman)</div>
+    </div>
+  </div>
+
+  <p><strong>Tema Resmi:</strong> <em>"Agentic Era: Human-AI Collaboration in the Digital Economy"</em>. Pemetaan 5 syarat wajib Guidebook pada <strong>Perishable Spoilage-Prevention &amp; Cold-Chain Agent</strong>:</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 26%;">Syarat Wajib Guidebook</th>
+        <th style="width: 34%;">Artinya Bagi Tim Kita</th>
+        <th style="width: 40%;">Implementasi Nyata di Spoilage Agent</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1 Masalah + 1 Pelanggan Utama</strong> (hal. 4)</td>
+        <td>Fokus ke satu masalah nyata ekonomi digital; tidak melebar.</td>
+        <td><strong>Pelanggan:</strong> Manajer Gudang / Distributor Pangan Segar.<br/><strong>Masalah:</strong> Kerugian finansial akibat kebusukan stok sebelum terjual.</td>
+      </tr>
+      <tr>
+        <td><strong>Pilar 1: Beyond Text Generation</strong> (hal. 6)</td>
+        <td>Bukan chatbot; antarmuka berupa ruang kerja operasional nyata.</td>
+        <td>Dashboard <strong>Cold-Chain &amp; Spoilage Clock</strong> lintas-gudang dengan pemicu anomali suhu/umur simpan otomatis.</td>
+      </tr>
+      <tr>
+        <td><strong>Pilar 2: Tool Calling / Action Execution</strong> (hal. 6)</td>
+        <td>Memanggil fungsi backend, SQL DB, kalkulasi, &amp; webhook nyata.</td>
+        <td><code>get_coldchain_telemetry</code>, <code>query_inventory_and_buyers_db</code>, <code>calculate_spoilage_and_roi</code>, <code>execute_inventory_repricing</code>, webhook B2B.</td>
+      </tr>
+      <tr>
+        <td><strong>Pilar 3: Reasoning &amp; Task Decomposition</strong> (hal. 6)</td>
+        <td>Memecah tujuan "Selamatkan Margin" menjadi sub-tugas terukur.</td>
+        <td>Audit Batch &amp; Suhu &rarr; Cek Cabang &amp; Pembeli B2B &rarr; Simulasi 3 Opsi (Relokasi / Flash-Sale / Olahan) &rarr; Susun Rencana.</td>
+      </tr>
+      <tr>
+        <td><strong>Pilar 4: Human-in-the-Loop (HITL)</strong> (hal. 6)</td>
+        <td>Diskon besar (30&ndash;50%) atau relokasi wajib izin manusia dulu.</td>
+        <td>Manajer bandingkan <strong>Rugi 100% jika Busuk vs Margin Bersih Penyelamatan</strong>, atur slider diskon, lalu klik <strong>Approve &amp; Execute</strong>.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Aturan Main, Timeline Resmi &amp; Jebakan Pengurangan Poin / Diskualifikasi</h2>
+  <div class="grid-2">
+    <div class="card avoid-break">
+      <h3>Timeline Kritis (WIB / UTC+7)</h3>
+      <ul>
+        <li><strong>10 Des 2026 &ndash; 4 Jan 2027:</strong> Pengerjaan produk &amp; 7 berkas Preliminary <em>(target internal selesai 4 Jan)</em>.</li>
+        <li><strong>6 Jan 2027, 23:59 WIB:</strong> <strong>DEADLINE &amp; CODE FREEZE.</strong> Telat 1 menit = ditolak. Kode &amp; fitur inti dikunci.</li>
+        <li><strong>11 Jan 2027:</strong> Pengumuman Top 5 Finalis (konfirmasi sebelum 23:59 WIB).</li>
+        <li><strong>11 &ndash; 19 Jan 2027:</strong> Voting Juara Favorit di IG <code>@gdgoc.ipb</code> (Poster + QR Code).</li>
+        <li><strong>16 &amp; 17 Jan 2027:</strong> Pitch Deck Due (16 Jan) &amp; Live Demo Final Zoom (17 Jan).</li>
+        <li><strong>30 Jan 2027:</strong> Awarding Offline (wajib hadir min. 1 perwakilan tim).</li>
+      </ul>
+    </div>
+    <div class="card avoid-break">
+      <h3>7 Berkas Wajib Preliminary (Sebelum 6 Jan)</h3>
+      <ol>
+        <li><strong>Proposal PDF</strong> (<code>SoftDev_makan kripik asik_Ivano Wisnu Budi Laras_Proposal.pdf</code>, maks 10 MB, A4, L4/T3/R3/B3 cm, spasi 1,5, maks 10 hal isi + 1 hal IEEE + 5 hal lampiran 3&ndash;6 screenshot UI).</li>
+        <li><strong>Poster 4:5</strong> (<code>..._Poster.png/.jpg</code>, min 1080&times;1350 px, maks 5 MB, QR preview tanpa login).</li>
+        <li><strong>Surat Orisinalitas PDF</strong> (template resmi + <strong>deklarasi AI</strong>).</li>
+        <li><strong>Repo Publik GitHub</strong> (<code>README.md</code> 9 bagian wajib).</li>
+        <li><strong>Live App URL</strong> (tanpa login, aktif min. s.d. 19 Jan).</li>
+        <li><strong>Video Demo 90 dtk &ndash; 3 mnt</strong> (720p, <em>single-take</em>, data sintetis).</li>
+        <li><strong>Data Identitas Tim</strong> lengkap (2&ndash;4 orang, tidak boleh solo).</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="warn-box avoid-break">
+    <strong>Jebakan Fatal &amp; Catatan Khusus Ide Ini:</strong> (1) Salah nama file = <strong>-5 poin</strong>; (2) Repo privat / URL mati = <strong>tidak dinilai</strong>; (3) AI tidak dideklarasikan = <strong>DISKUALIFIKASI</strong>; (4) Tidak perlu beli hardware sensor IoT — gunakan telemetri simulasi chiller + <strong>Live Open-Meteo API</strong> (suhu lingkungan Bogor/Jakarta) dan rumus peluruhan umur simpan (<em>Q10 spoilage model</em>) deterministik.
+  </div>
+
+  <div class="footer-note">
+    <span>Tim makan kripik asik — Perishable Spoilage &amp; Cold-Chain Agent</span>
+    <span>Paket #3 Perishable Spoilage • Detail 2/4</span>
+  </div>
+
+  <!-- ==================== HALAMAN 3 ==================== -->
+  <div class="page-break"></div>
+
+  <div class="top-bar">
+    <div class="brand">
+      <div class="brand-title" style="font-size: 13pt;">3. Alur Kerja Sistem (End-to-End) &amp; Arsitektur AI Agent</div>
+    </div>
+    <div class="meta-right">
+      <div>Prinsip: <strong>Q10 Spoilage Clock Deterministik + Gemini Trade-Off Reasoning</strong></div>
+    </div>
+  </div>
+
+  <div class="diagram-wrap avoid-break">
+    <svg viewBox="0 0 740 245" width="100%" xmlns="http://www.w3.org/2000/svg">
+      <!-- Box 1 -->
+      <rect x="8" y="18" width="152" height="205" rx="6" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.2"/>
+      <rect x="8" y="18" width="152" height="26" rx="6" fill="#111827"/>
+      <text x="84" y="35" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">1. ANOMALI GUDANG</text>
+      <text x="20" y="64" font-size="8.5" font-weight="600" fill="#B91C1C">• Suhu Chiller Naik</text>
+      <text x="26" y="76" font-size="7.5" fill="#4B5563">Contoh: 4&deg;C &rarr; 11&deg;C</text>
+      <text x="20" y="98" font-size="8.5" font-weight="600" fill="#111827">• Umur Batch Kritis</text>
+      <text x="26" y="110" font-size="7.5" fill="#4B5563">Sisa &le; 18 jam, terjual &lt;40%</text>
+      <line x1="20" y1="132" x2="148" y2="132" stroke="#E5E7EB" stroke-width="1"/>
+      <text x="20" y="150" font-size="8" font-weight="700" fill="#0F766E">+ Live Open-Meteo</text>
+      <text x="20" y="163" font-size="7.4" fill="#4B5563">Suhu ambien Bogor/Jkt</text>
+      <text x="20" y="183" font-size="7.4" fill="#6B7280">Tombol Simulator Chiller</text>
+      <text x="20" y="195" font-size="7.4" fill="#6B7280">tersedia untuk smoke test</text>
+
+      <!-- Arrow -->
+      <line x1="160" y1="120" x2="184" y2="120" stroke="#0F766E" stroke-width="1.8"/>
+      <polygon points="184,115 194,120 184,125" fill="#0F766E"/>
+
+      <!-- Box 2 -->
+      <rect x="196" y="18" width="212" height="205" rx="6" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.5"/>
+      <rect x="196" y="18" width="212" height="26" rx="6" fill="#0F766E"/>
+      <text x="302" y="35" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">2. AI AGENT &amp; TOOL CALLING</text>
+
+      <rect x="208" y="54" width="188" height="32" rx="4" fill="#F0FDFA" stroke="#99F6E4"/>
+      <text x="216" y="67" font-size="8" font-weight="700" fill="#115E59">get_coldchain_telemetry()</text>
+      <text x="216" y="79" font-size="7.2" fill="#374151">Baca suhu chiller &amp; daftar batch kritis</text>
+
+      <rect x="208" y="92" width="188" height="32" rx="4" fill="#F0FDFA" stroke="#99F6E4"/>
+      <text x="216" y="105" font-size="8" font-weight="700" fill="#115E59">query_inventory_and_buyers()</text>
+      <text x="216" y="117" font-size="7.2" fill="#374151">SQL: stok cabang &amp; katering radius 5 km</text>
+
+      <rect x="208" y="130" width="188" height="32" rx="4" fill="#F0FDFA" stroke="#99F6E4"/>
+      <text x="216" y="143" font-size="8" font-weight="700" fill="#115E59">calculate_spoilage_and_roi()</text>
+      <text x="216" y="155" font-size="7.2" fill="#374151">Deterministik: jam busuk vs margin Rp</text>
+
+      <rect x="208" y="168" width="188" height="44" rx="4" fill="#FFFBEB" stroke="#FDE68A"/>
+      <text x="216" y="181" font-size="8" font-weight="700" fill="#92400E">Gemini Rescue Strategist</text>
+      <text x="216" y="193" font-size="7.2" fill="#374151">Bandingkan Relokasi / Flash-Sale / Olahan</text>
+      <text x="216" y="204" font-size="7.2" fill="#374151">&rarr; Simpan status PENDING_APPROVAL</text>
+
+      <!-- Arrow -->
+      <line x1="408" y1="120" x2="432" y2="120" stroke="#B45309" stroke-width="1.8"/>
+      <polygon points="432,115 442,120 432,125" fill="#B45309"/>
+
+      <!-- Box 3 -->
+      <rect x="444" y="18" width="132" height="205" rx="6" fill="#FFFFFF" stroke="#111827" stroke-width="1.8"/>
+      <rect x="444" y="18" width="132" height="26" rx="6" fill="#B45309"/>
+      <text x="510" y="35" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">3. HITL GATE</text>
+      <text x="510" y="62" text-anchor="middle" font-size="8.3" font-weight="700" fill="#111827">Manajer Gudang</text>
+      <text x="454" y="82" font-size="7.4" fill="#B91C1C" font-weight="600">Tanpa Aksi: Busuk 14j</text>
+      <text x="454" y="94" font-size="7.2" fill="#374151">(Rugi 100%: Rp 4,50 jt)</text>
+      <text x="454" y="112" font-size="7.4" fill="#0F766E" font-weight="600">Flash-Sale B2B (-30%)</text>
+      <text x="454" y="124" font-size="7.2" fill="#374151">(Selamat: Rp 3,15 jt)</text>
+      <text x="454" y="144" font-size="7.2" fill="#4B5563">Slider edit % diskon</text>
+      <rect x="456" y="162" width="108" height="24" rx="4" fill="#0F766E"/>
+      <text x="510" y="177" text-anchor="middle" font-size="7.8" font-weight="700" fill="#FFFFFF">Approve Rescue</text>
+      <text x="510" y="206" text-anchor="middle" font-size="7.2" fill="#6B7280">Kontrol penuh margin</text>
+
+      <!-- Arrow -->
+      <line x1="576" y1="120" x2="598" y2="120" stroke="#0F766E" stroke-width="1.8"/>
+      <polygon points="598,115 608,120 598,125" fill="#0F766E"/>
+
+      <!-- Box 4 -->
+      <rect x="610" y="18" width="122" height="205" rx="6" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.2"/>
+      <rect x="610" y="18" width="122" height="26" rx="6" fill="#111827"/>
+      <text x="671" y="35" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">4. HASIL NYATA</text>
+      <text x="620" y="64" font-size="8" font-weight="700" fill="#0F766E">• Harga Promo Aktif</text>
+      <text x="624" y="76" font-size="7.2" fill="#4B5563">Diskon cepat otomatis</text>
+      <text x="624" y="86" font-size="7.2" fill="#4B5563">tayang di katalog B2B</text>
+      <text x="620" y="108" font-size="8" font-weight="700" fill="#0F766E">• Pesan WA Katering</text>
+      <text x="624" y="120" font-size="7.2" fill="#4B5563">Penawaran stok murah</text>
+      <text x="624" y="130" font-size="7.2" fill="#4B5563">siap kirim ke pembeli</text>
+      <text x="620" y="152" font-size="8" font-weight="700" fill="#0F766E">• Surat Jalan &amp; PDF</text>
+      <text x="624" y="164" font-size="7.2" fill="#4B5563">Bukti pindah cabang +</text>
+      <text x="624" y="174" font-size="7.2" fill="#4B5563">laporan Rupiah &amp; Kg</text>
+    </svg>
+  </div>
+
+  <h2>Alur Pengguna dari Awal Sampai Akhir (Bahasa Sehari-hari / Non-Tech)</h2>
+  <div class="hero-box" style="padding: 8px 11px; margin-bottom: 8px;">
+    <p style="font-size: 8.1pt; margin: 0;"><strong>Fokus Utama Aplikasi:</strong> Membantu <strong>Manajer Gudang &amp; Distributor Pangan Segar</strong> (sayur, buah, susu, daging) menyelamatkan stok sebelum membusuk dan terbuang percuma — sehingga uang modal tidak hilang 100%.</p>
+  </div>
+  <ol style="font-size: 8.1pt; line-height: 1.42; margin-bottom: 9px;">
+    <li><strong>Apa yang Dimasukkan User / Pemicu Awal (Input):</strong> Data stok masuk tiap hari sudah tercatat di daftar gudang (jenis bahan, berat kg, tanggal masuk, suhu ruang pendingin). Saat suhu kulkas gudang mendadak naik (misal dari 4&deg;C ke 11&deg;C) atau ada stok sayur yang sisa umur segarnya tinggal &lt;18 jam tapi belum laku, sistem otomatis membunyikan peringatan. <em>(Saat demo, juri cukup klik 1 tombol "Simulasikan Suhu Chiller Naik".)</em></li>
+    <li><strong>Apa yang Dikerjakan Sistem Secara Otomatis:</strong> Menggunakan rumus ilmu pangan (hukum Q10: makin panas suhu, makin cepat sayur busuk), sistem menghitung sisa jam sebelum barang rusak dan total kerugiannya (misal: <em>180 kg tomat &amp; selada akan busuk 14 jam lagi = rugi Rp 4,5 juta</em>). Sistem lalu mengecek gudang cabang lain yang sedang kekurangan stok dan mencari daftar katering/restoran terdekat dalam radius 5 km.</li>
+    <li><strong>Apa yang Harus Dicek &amp; Disetujui User (Kendali Manusia):</strong> Karena memberi diskon besar (30&ndash;40%) atau memindahkan barang ke cabang lain menyangkut uang perusahaan, sistem <strong>menunggu persetujuan Manajer Gudang</strong>. Manajer bisa melihat perbandingan: <em>Rugi Rp 4,5 juta jika diam</em> vs <em>Uang kembali Rp 3,15 juta jika dijual cepat diskon 30% ke 4 katering sekitar</em>, menggeser angka diskon bila perlu, lalu klik <strong>Approve Penyelamatan</strong>.</li>
+    <li><strong>Apa Hasil Nyata yang Didapat User (Output):</strong> (a) <strong>Daftar harga promo cepat langsung aktif</strong> di katalog pembeli B2B; (b) <strong>Pesan WhatsApp/Email penawaran stok murah siap kirim</strong> ke katering &amp; restoran radius 5 km; dan (c) <strong>PDF Surat Jalan Relokasi</strong> (jika dipindah ke cabang lain) beserta <strong>Laporan Rupiah &amp; Kilogram Pangan Terselamatkan</strong> untuk pemilik usaha.</li>
+  </ol>
+  <p style="font-size: 7.7pt; color: #4B5563; margin-bottom: 0;"><strong>Catatan Teknis Singkat:</strong> Perhitungan sisa jam kebusukan (rumus Q10) &amp; uang penyelamatan 100% dihitung kode rumus pasti, sedangkan AI Gemini bertugas menimbang opsi terbaik (pindah cabang vs jual diskon vs mitra olahan).</p>
+
+  <div class="footer-note">
+    <span>Tim makan kripik asik — Perishable Spoilage &amp; Cold-Chain Agent</span>
+    <span>Paket #3 Perishable Spoilage • Detail 3/4</span>
+  </div>
+
+  <!-- ==================== HALAMAN 4 ==================== -->
+  <div class="page-break"></div>
+
+  <div class="top-bar">
+    <div class="brand">
+      <div class="brand-title" style="font-size: 13pt;">4. Peta Web Fullstack, Pembagian Peran &amp; Roadmap 27 Hari</div>
+    </div>
+    <div class="meta-right">
+      <div>Target Selesai Internal: <strong>4 Januari 2027</strong> (Buffer 2 Hari)</div>
+    </div>
+  </div>
+
+  <h2>Struktur Aplikasi Web Fullstack (Next.js + API Backend + Database)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 18%;">Rute Halaman</th>
+        <th style="width: 24%;">Nama Modul</th>
+        <th style="width: 58%;">Fungsi Utama di Aplikasi</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>/</code></td>
+        <td><strong>Landing Page</strong></td>
+        <td>Data food-loss Indonesia (BRIN/Bapanas), arsitektur Q10 + AI Agent, dan tombol <strong>"Buka Gudang Demo (Tanpa Login)"</strong>.</td>
+      </tr>
+      <tr>
+        <td><code>/warehouses</code></td>
+        <td><strong>Cold-Chain Control Room</strong></td>
+        <td>Tampilan 3&ndash;4 gudang cabang (Bogor, Depok, Jaksel), suhu <em>chiller</em>, <em>Spoilage Clock</em> tiap batch, Simulator Anomali Chiller, &amp; HITL Approval.</td>
+      </tr>
+      <tr>
+        <td><code>/batches</code></td>
+        <td><strong>Inventori Batch Segar</strong></td>
+        <td>Tabel <code>stock_batches</code> (sayur, buah, susu, daging) lengkap dengan umur simpan, harga modal, &amp; status diskon/relokasi.</td>
+      </tr>
+      <tr>
+        <td><code>/buyers</code></td>
+        <td><strong>Jaringan Pembeli B2B</strong></td>
+        <td>Daftar katering, restoran, &amp; mitra olahan dalam radius 5 km beserta log webhook penawaran <em>flash-sale</em> yang terkirim.</td>
+      </tr>
+      <tr>
+        <td><code>/impact</code></td>
+        <td><strong>Laporan Audit &amp; ESG</strong></td>
+        <td>Rekam jejak permanen Rupiah terselamatkan, kilogram pangan terselamatkan, dan audit log keputusan manajer.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="grid-2">
+    <div class="card avoid-break">
+      <h3>Tech Stack Ringkas &amp; Produksi</h3>
+      <ul>
+        <li><strong>Frontend &amp; API:</strong> Next.js 16 (App Router, TypeScript) + Tailwind CSS.</li>
+        <li><strong>AI Agent:</strong> Google Gemini API (<code>@google/genai</code> — Function Calling &amp; Rescue Strategist).</li>
+        <li><strong>External API:</strong> Open-Meteo Live Weather API (suhu ambien) + Simulator Chiller.</li>
+        <li><strong>Database &amp; Deploy:</strong> PostgreSQL (Supabase) / SQLite + Deploy Vercel.</li>
+      </ul>
+    </div>
+    <div class="card avoid-break">
+      <h3>Saran Pembagian Peran Tim (2&ndash;4 Orang)</h3>
+      <ul>
+        <li><strong>Backend &amp; AI Agent (1 orang):</strong> Schema SQL, Q10 Spoilage &amp; ROI Engine, Gemini Function Calling, Webhook penawaran B2B.</li>
+        <li><strong>Frontend &amp; UI/UX (1 orang):</strong> 5 halaman fullstack, Spoilage Clock visual, HITL slider diskon/relokasi, Deploy Vercel.</li>
+        <li><strong>Product, Proposal &amp; Media (1&ndash;2 orang):</strong> Proposal 10 hal (dengan sitasi BRIN/Bapanas/Q10), Poster 4:5 + QR, Video Demo <em>single-take</em>, Orisinalitas &amp; Pitch Deck.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Roadmap Eksekusi Menuju Code Freeze (10 Des 2026 &ndash; 6 Jan 2027)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 22%;">Periode</th>
+        <th style="width: 26%;">Fase</th>
+        <th style="width: 52%;">Target Keluaran (Deliverables)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="num"><strong>10 &ndash; 13 Des 2026</strong></td>
+        <td>Kunci Ide &amp; Schema DB</td>
+        <td>Finalisasi kesepakatan tim, setup tabel <code>warehouses</code>, <code>stock_batches</code>, <code>b2b_buyers</code>, <code>rescue_plans</code>, <code>audit_logs</code> &amp; seed data Bogor&ndash;Jaksel.</td>
+      </tr>
+      <tr>
+        <td class="num"><strong>14 &ndash; 22 Des 2026</strong></td>
+        <td>Core Agent &amp; Q10 Engine</td>
+        <td>Bangun modul deterministik Q10 Spoilage &amp; ROI, Simulator Chiller + Open-Meteo, Gemini Function Calling (3 opsi rescue), &amp; webhook B2B.</td>
+      </tr>
+      <tr>
+        <td class="num"><strong>23 &ndash; 30 Des 2026</strong></td>
+        <td>Fullstack UI &amp; Deploy</td>
+        <td>Sambungkan 5 halaman fullstack ke API asli, uji coba alur <em>end-to-end</em> tanpa login, dan deploy ke Vercel.</td>
+      </tr>
+      <tr>
+        <td class="num"><strong>31 Des &ndash; 4 Jan 2027</strong></td>
+        <td>7 Berkas Preliminary</td>
+        <td>Susun Proposal 10 hal, Poster 4:5 + QR, rekam Video Demo <em>single-take</em> (90 dtk&ndash;3 mnt), README 9 bagian &amp; Surat Orisinalitas + Deklarasi AI.</td>
+      </tr>
+      <tr>
+        <td class="num"><strong>5 &ndash; 6 Jan 2027</strong></td>
+        <td>Buffer &amp; Submit Final</td>
+        <td>Uji ulang seluruh link di Incognito, lalu submit final jauh sebelum <strong>6 Jan 2027, 23:59 WIB</strong>.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p style="font-size: 7.9pt; color: #4B5563; margin-top: 6px;"><strong>Catatan Perbandingan:</strong> Ide ini punya <strong>kecocokan paling tinggi dengan DNA IPB University</strong> (agribisnis &amp; ketahanan pangan) dan nilai ESG yang kuat. Bandingkan langsung dengan <strong>#1 TILARA QRIS</strong> dan <strong>#2 TILARA v1 (Web Accessibility)</strong> saat rapat tim untuk mengunci 1 ide final hari ini.</p>
+
+  <div class="footer-note">
+    <span>Tim makan kripik asik — Perishable Spoilage &amp; Cold-Chain Agent</span>
+    <span>Paket #3 Perishable Spoilage • Detail 4/4</span>
+  </div>
+
+</body>
+</html>

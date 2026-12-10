@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Best Scenario Visual — 4 Kandidat Ide Tim makan kripik asik</title>
+  <style>
+    @page { size: A4; margin: 12mm 13mm 12mm 13mm; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: #111827;
+      background: #ffffff;
+      font-size: 8.6pt;
+      line-height: 1.42;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .page-break { page-break-before: always; break-before: page; }
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid #111827;
+      padding-bottom: 8px;
+      margin-bottom: 11px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-title { font-size: 13.5pt; font-weight: 700; letter-spacing: -0.02em; color: #0B1120; line-height: 1.15; }
+    .brand-sub { font-size: 8pt; color: #4B5563; margin-top: 2px; }
+    .meta-right { text-align: right; font-size: 7.6pt; color: #4B5563; line-height: 1.38; }
+    .meta-right strong { color: #0F766E; }
+
+    .focus-banner {
+      background: #F7F7F5;
+      border: 1px solid #E5E7EB;
+      border-left: 4px solid #0F766E;
+      border-radius: 6px;
+      padding: 9px 12px;
+      margin-bottom: 11px;
+      font-size: 8.4pt;
+      color: #1F2937;
+    }
+    .focus-banner strong { color: #0B1120; }
+
+    .storyboard-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 11px;
+    }
+    .panel {
+      border: 1px solid #D1D5DB;
+      border-radius: 7px;
+      overflow: hidden;
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+    }
+    .panel-head {
+      padding: 6px 10px;
+      font-size: 8pt;
+      font-weight: 700;
+      color: #FFFFFF;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .bg-dark { background: #111827; }
+    .bg-teal { background: #0F766E; }
+    .bg-amber { background: #B45309; }
+    .bg-red { background: #B91C1C; }
+
+    .panel-visual {
+      background: #FAFAF8;
+      border-bottom: 1px solid #E5E7EB;
+      padding: 8px;
+      height: 118px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .panel-body {
+      padding: 9px 11px;
+      font-size: 8pt;
+      color: #374151;
+      line-height: 1.42;
+      flex: 1;
+    }
+    .panel-body strong { color: #111827; }
+
+    .summary-strip {
+      border: 1px solid #99F6E4;
+      background: #F0FDFA;
+      border-radius: 6px;
+      padding: 9px 12px;
+      font-size: 8.1pt;
+      color: #115E59;
+      margin-bottom: 8px;
+    }
+    .summary-strip strong { color: #0F766E; }
+
+    table { width: 100%; border-collapse: collapse; margin-bottom: 11px; font-size: 8pt; }
+    th { background: #F9FAFB; color: #111827; font-weight: 700; text-align: left; padding: 6px 7px; border: 1px solid #E5E7EB; }
+    td { padding: 6px 7px; border: 1px solid #E5E7EB; color: #374151; vertical-align: top; }
+    .card { border: 1px solid #E5E7EB; border-radius: 6px; padding: 10px 12px; background: #FFFFFF; margin-bottom: 10px; }
+    h2 { font-size: 11pt; font-weight: 700; color: #0B1120; margin: 10px 0 6px 0; padding-bottom: 3px; border-bottom: 1px solid #E5E7EB; }
+    ul { padding-left: 16px; color: #374151; font-size: 8.2pt; }
+    li { margin-bottom: 4px; }
+
+    .footer-note {
+      margin-top: 8px;
+      padding-top: 6px;
+      border-top: 1px solid #E5E7EB;
+      font-size: 7.4pt;
+      color: #6B7280;
+      display: flex;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== HALAMAN 1: TILARA QRIS (2 LAPIS) ==================== -->
+  <div class="top-bar">
+    <div class="brand">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="32" height="32">
+        <path fill="#0B1120" d="M24 52 H120 L92 84 H44 C32 84 24 74 24 62 Z"/>
+        <path fill="#0B1120" d="M68 100 H108 V208 L68 168 Z"/>
+        <path fill="#059669" d="M120 116 L152 84 V180 L120 212 Z"/>
+        <path fill="#00D492" d="M120 116 L184 52 H232 C232 68 222 84 204 84 H152 V136 L120 168 Z"/>
+      </svg>
+      <div>
+        <div class="brand-title">Skenario Terbaik #1: TILARA QRIS (Penjaga 2 Lapis)</div>
+        <div class="brand-sub">Cegah Struk Palsu di Depan Kasir + Audit Uang Nyangkut &amp; MDR BI Okt 2026 Saat Tutup Toko</div>
+      </div>
+    </div>
+    <div class="meta-right">
+      <div><strong>Tim makan kripik asik</strong></div>
+      <div>Tech League GDGoC IPB 2026/2027</div>
+    </div>
+  </div>
+
+  <div class="focus-banner">
+    <strong>Fokus Utama:</strong> Pemilik kedai/toko UMKM tetap pakai QRIS &amp; kasir yang sudah ada. TILARA QRIS menjaga di <strong>2 waktu</strong>: (1) <strong>Saat pembeli baru bayar</strong> agar barang tidak keburu dibawa kabur penipu, dan (2) <strong>Saat tutup toko</strong> agar uang nyangkut di bank, salah potong biaya admin (MDR BI Okt 2026), &amp; kecurangan kasir langsung ketahuan.
+  </div>
+
+  <div class="storyboard-grid">
+    <!-- Panel 1 -->
+    <div class="panel">
+      <div class="panel-head bg-red"><span>LANGKAH 1 • SAAT BAYAR DI KASIR</span><span>Real-Time (2 Detik)</span></div>
+      <div class="panel-visual">
+        <svg viewBox="0 0 320 100" width="100%" height="100%">
+          <rect x="10" y="12" width="84" height="76" rx="6" fill="#FFFFFF" stroke="#D1D5DB"/>
+          <text x="52" y="30" text-anchor="middle" font-size="7.5" font-weight="700" fill="#111827">HP Pembeli</text>
+          <rect x="20" y="38" width="64" height="16" rx="3" fill="#DCFCE7"/>
+          <text x="52" y="49" text-anchor="middle" font-size="6.8" font-weight="700" fill="#166534">BERHASIL Rp125rb</text>
+          <text x="52" y="68" text-anchor="middle" font-size="6.5" fill="#6B7280">(Editan AI!)</text>
+          <line x1="96" y1="50" x2="122" y2="50" stroke="#B91C1C" stroke-width="2"/>
+          <polygon points="122,45 130,50 122,55" fill="#B91C1C"/>
+          <rect x="132" y="12" width="178" height="76" rx="6" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.4"/>
+          <text x="221" y="30" text-anchor="middle" font-size="8" font-weight="700" fill="#991B1B">PERINGATAN KASIR!</text>
+          <text x="221" y="47" text-anchor="middle" font-size="7.2" fill="#7F1D1D">Kode RRN tidak ada di catatan DANA.</text>
+          <rect x="150" y="58" width="142" height="20" rx="4" fill="#B91C1C"/>
+          <text x="221" y="71" text-anchor="middle" font-size="7.2" font-weight="700" fill="#FFFFFF">TAHAN BARANG • MINTA BAYAR ULANG</text>
+        </svg>
+      </div>
+      <div class="panel-body">
+        <strong>Mencegah penipu kabur sebelum barang diserahkan:</strong> Pembeli tunjukkan layar "Berhasil" tapi kasir ragu. Kasir cukup foto bukti bayar di menu <em>Cek Cepat</em> &rarr; sistem cek nomor transaksi (RRN) ke catatan QRIS &rarr; kalau palsu, layar langsung merah sebelum barang diberikan!
+      </div>
+    </div>
+
+    <!-- Panel 2 -->
+    <div class="panel">
+      <div class="panel-head bg-amber"><span>LANGKAH 2 • JAM SIBUK TOKO</span><span>Peringatan Quishing</span></div>
+      <div class="panel-visual">
+        <svg viewBox="0 0 320 100" width="100%" height="100%">
+          <rect x="12" y="14" width="96" height="72" rx="6" fill="#FFFFFF" stroke="#D1D5DB"/>
+          <text x="60" y="32" text-anchor="middle" font-size="7.5" font-weight="700" fill="#111827">Meja Kasir 2</text>
+          <rect x="35" y="40" width="50" height="36" rx="3" fill="#FEF3C7" stroke="#F59E0B" stroke-dasharray="3 2"/>
+          <text x="60" y="56" text-anchor="middle" font-size="7" font-weight="700" fill="#92400E">STIKER</text>
+          <text x="60" y="67" text-anchor="middle" font-size="6.8" fill="#92400E">DITIMPA!</text>
+          <line x1="110" y1="50" x2="132" y2="50" stroke="#B45309" stroke-width="2"/>
+          <polygon points="132,45 140,50 132,55" fill="#B45309"/>
+          <rect x="142" y="14" width="166" height="72" rx="6" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.3"/>
+          <text x="225" y="34" text-anchor="middle" font-size="7.8" font-weight="700" fill="#92400E">6 Scan Beruntun Gagal Masuk!</text>
+          <text x="225" y="50" text-anchor="middle" font-size="7" fill="#78350F">Dalam 18 menit terakhir di Kasir 2.</text>
+          <text x="225" y="68" text-anchor="middle" font-size="7.2" font-weight="700" fill="#B45309">Segera cek fisik stiker QRIS meja!</text>
+        </svg>
+      </div>
+      <div class="panel-body">
+        <strong>Mendeteksi stiker QRIS ditimpa secara senyap:</strong> Jika beberapa pelanggan berturut-turut di satu meja kasir sudah scan tapi uang tidak masuk ke aplikasi QRIS toko, sistem langsung mengirim peringatan ke kasir/pemilik untuk memeriksa stiker meja saat itu juga.
+      </div>
+    </div>
+
+    <!-- Panel 3 -->
+    <div class="panel">
+      <div class="panel-head bg-teal"><span>LANGKAH 3 • TUTUP TOKO (AUDIT 3 ARAH)</span><span>Cek &amp; Setujui (HITL)</span></div>
+      <div class="panel-visual">
+        <svg viewBox="0 0 320 100" width="100%" height="100%">
+          <rect x="8" y="14" width="66" height="20" rx="4" fill="#111827"/><text x="41" y="27" text-anchor="middle" font-size="7" font-weight="700" fill="#FFF">Kasir (POS)</text>
+          <rect x="8" y="40" width="66" height="20" rx="4" fill="#0F766E"/><text x="41" y="53" text-anchor="middle" font-size="7" font-weight="700" fill="#FFF">GoPay/BCA</text>
+          <rect x="8" y="66" width="66" height="20" rx="4" fill="#374151"/><text x="41" y="79" text-anchor="middle" font-size="7" font-weight="700" fill="#FFF">Mutasi Bank</text>
+          <line x1="76" y1="50" x2="100" y2="50" stroke="#0F766E" stroke-width="2"/>
+          <polygon points="100,45 108,50 100,55" fill="#0F766E"/>
+          <rect x="110" y="10" width="200" height="80" rx="6" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.3"/>
+          <text x="120" y="26" font-size="7.3" font-weight="700" fill="#111827">Temuan untuk Disetujui Pemilik:</text>
+          <text x="120" y="42" font-size="7" fill="#B91C1C">[✓] Dana BCA Rp 340rb belum cair (T+2)</text>
+          <text x="120" y="55" font-size="7" fill="#B45309">[✓] GoPay salah potong MDR BI Okt 2026</text>
+          <text x="120" y="68" font-size="7" fill="#B45309">[✓] Tahan refund tunai Kasir 2 (cek CCTV)</text>
+          <rect x="215" y="73" width="88" height="14" rx="3" fill="#0F766E"/><text x="259" y="83" text-anchor="middle" font-size="6.8" font-weight="700" fill="#FFF">Approve Tutup Shift</text>
+        </svg>
+      </div>
+      <div class="panel-body">
+        <strong>Menangkap uang nyangkut &amp; salah potong MDR:</strong> Saat tutup toko, pemilik memasukkan laporan kasir, QRIS, &amp; mutasi bank. Sistem menemukan dana nyangkut T+2, salah potong MDR 0% (&le; Rp 100rb), dan <em>refund</em> mencurigakan. Pemilik tinggal centang &amp; klik <strong>Approve</strong>.
+      </div>
+    </div>
+
+    <!-- Panel 4 -->
+    <div class="panel">
+      <div class="panel-head bg-dark"><span>LANGKAH 4 • HASIL NYATA RAMAH UMKM</span><span>Langsung Terpakai</span></div>
+      <div class="panel-visual">
+        <svg viewBox="0 0 320 100" width="100%" height="100%">
+          <rect x="10" y="14" width="94" height="72" rx="6" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.2"/>
+          <text x="57" y="34" text-anchor="middle" font-size="7.5" font-weight="700" fill="#0F766E">PDF Laporan</text>
+          <text x="57" y="46" text-anchor="middle" font-size="7.5" font-weight="700" fill="#0F766E">Tutup Shift</text>
+          <text x="57" y="64" text-anchor="middle" font-size="6.6" fill="#4B5563">Simpan rapi di HP</text>
+          <rect x="113" y="14" width="94" height="72" rx="6" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.2"/>
+          <text x="160" y="34" text-anchor="middle" font-size="7.5" font-weight="700" fill="#0F766E">PDF Surat</text>
+          <text x="160" y="46" text-anchor="middle" font-size="7.5" font-weight="700" fill="#0F766E">Komplain RRN</text>
+          <text x="160" y="64" text-anchor="middle" font-size="6.6" fill="#4B5563">Unggah ke CS/OJK</text>
+          <rect x="216" y="14" width="94" height="72" rx="6" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.2"/>
+          <text x="263" y="34" text-anchor="middle" font-size="7.5" font-weight="700" fill="#115E59">Pesan WA /</text>
+          <text x="263" y="46" text-anchor="middle" font-size="7.5" font-weight="700" fill="#115E59">Email Siap Kirim</text>
+          <text x="263" y="64" text-anchor="middle" font-size="6.6" fill="#115E59">1-klik kirim CS PJP</text>
+        </svg>
+      </div>
+      <div class="panel-body">
+        <strong>Nol bahasa teknis rumit:</strong> Pemilik langsung mendapat <strong>PDF Laporan Tutup Shift</strong>, <strong>PDF Surat Komplain Sengketa</strong> (lengkap nomor RRN &amp; dasar aturan BI Okt 2026), dan <strong>teks WA/Email siap kirim</strong> ke CS GoPay/BCA/OJK agar uang yang nyangkut cepat cair.
+      </div>
+    </div>
+  </div>
+
+  <div class="summary-strip">
+    <strong>Kenapa Skenario Ini Paling Kuat Secara Keseluruhan:</strong> Menjaga di 2 momen sekaligus (depan kasir + tutup toko), menyentuh <strong>51,31 juta merchant UMKM RI</strong>, mengangkat aturan resmi <strong>MDR BI 1 Okt 2026</strong>, 100% pas dengan nama &amp; logo <strong>TILARA</strong>, dan hasilnya langsung bisa dipakai orang awam.
+  </div>
+
+  <div class="footer-note">
+    <span>Tim makan kripik asik — Visual Best Scenario (4 Kandidat)</span>
+    <span>Paket #1 TILARA QRIS • Ringkasan Visual</span>
+  </div>
+
+  <!-- ==================== HALAMAN 2: TILARA v1 (WEB ACCESSIBILITY) ==================== -->
+  <div class="page-break"></div>
+
+  <div class="top-bar">
+    <div class="brand">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="32" height="32">
+        <path fill="#0B1120" d="M24 52 H120 L92 84 H44 C32 84 24 74 24 62 Z"/>
+        <path fill="#0B1120" d="M68 100 H108 V208 L68 168 Z"/>
+        <path fill="#059669" d="M120 116 L152 84 V180 L120 212 Z"/>
+        <path fill="#00D492" d="M120 116 L184 52 H232 C232 68 222 84 204 84 H152 V136 L120 168 Z"/>
+      </svg>
+      <div>
+        <div class="brand-title">Skenario Terbaik #2: TILARA v1 (Web Ramah Disabilitas)</div>
+        <div class="brand-sub">Find. Fix. Prove. • Konsep Web Ramah Disabilitas • Output 2 Jalur (UMKM &amp; Dev)</div>
+      </div>
+    </div>
+    <div class="meta-right">
+      <div><strong>Tim makan kripik asik</strong></div>
+      <div>Tech League GDGoC IPB 2026/2027</div>
+    </div>
+  </div>
+
+  <div class="focus-banner">
+    <strong>Fokus Utama:</strong> Membantu pemilik toko online &amp; layanan digital memperbaiki situsnya agar pembeli tunanetra, buta warna, dan pengguna keyboard bisa belanja sampai checkout tanpa tersangkut — dibuktikan langsung lewat <strong>audio Before vs After</strong> sebelum disetujui.
+  </div>
+
+  <div class="storyboard-grid">
+    <!-- Panel 1 -->
+    <div class="panel">
+      <div class="panel-head bg-dark"><span>LANGKAH 1 • MASUKKAN LINK TOKO</span><span>Tanpa Ribet</span></div>
+      <div class="panel-visual">
+        <svg viewBox="0 0 320 100" width="100%" height="100%">
+          <rect x="18" y="16" width="284" height="68" rx="6" fill="#FFFFFF" stroke="#D1D5DB"/>
+          <text x="30" y="34" font-size="7.5" font-weight="700" fill="#111827">Alamat Toko Online:</text>
+          <rect x="30" y="40" width="175" height="22" rx="4" fill="#F9FAFB" stroke="#D1D5DB"/>
+          <text x="38" y="54" font-size="7.2" fill="#374151">https://batiknusa.id/checkout</text>
+          <rect x="212" y="40" width="78" height="22" rx="4" fill="#0F766E"/>
+          <text x="251" y="54" text-anchor="middle" font-size="7.3" font-weight="700" fill="#FFFFFF">Periksa Situs</text>
+          <text x="30" y="74" font-size="6.8" fill="#6B7280">Juri juga bisa klik 1 tombol: "Coba Demo BatikNusa"</text>
+        </svg>
+      </div>
+      <div class="panel-body">
+        <strong>Input sangat sederhana:</strong> Pemilik toko cukup menempelkan alamat situs tokonya (tidak wajib paham kode atau GitHub). Klik <strong>Periksa Situs</strong> dan sistem langsung bekerja.
+      </div>
+    </div>
+
+    <!-- Panel 2 -->
+    <div class="panel">
+      <div class="panel-head bg-teal"><span>LANGKAH 2 • UJI KAYAK TUNANETRA</span><span>Browser Asli + Vision</span></div>
+      <div class="panel-visual">
+        <svg viewBox="0 0 320 100" width="100%" height="100%">
+          <rect x="10" y="14" width="142" height="72" rx="6" fill="#FFFFFF" stroke="#B91C1C"/>
+          <text x="81" y="30" text-anchor="middle" font-size="7.5" font-weight="700" fill="#B91C1C">3 Jebakan Ditemukan</text>
+          <text x="20" y="46" font-size="6.9" fill="#374151">• Pop-up promo mengunci Tab/Esc</text>
+          <text x="20" y="59" font-size="6.9" fill="#374151">• Tombol beli tanpa label suara</text>
+          <text x="20" y="72" font-size="6.9" fill="#374151">• Foto terbaca "DSC001.jpg"</text>
+          <line x1="154" y1="50" x2="174" y2="50" stroke="#0F766E" stroke-width="2"/>
+          <polygon points="174,45 182,50 174,55" fill="#0F766E"/>
+          <rect x="184" y="14" width="126" height="72" rx="6" fill="#F0FDFA" stroke="#0F766E"/>
+          <text x="247" y="34" text-anchor="middle" font-size="7.5" font-weight="700" fill="#0F766E">Uji Ulang Sandbox</text>
+          <text x="247" y="52" text-anchor="middle" font-size="11" font-weight="700" fill="#0F766E">54% &rarr; 96%</text>
+          <text x="247" y="68" text-anchor="middle" font-size="6.8" fill="#115E59">0 tampilan rusak</text>
+        </svg>
+      </div>
+      <div class="panel-body">
+        <strong>Bukan cuma laporan error:</strong> Agen membuka situs di browser virtual, menekan tombol <code>Tab/Esc</code> sungguhan, melihat foto produk untuk membuat deskripsi Bahasa Indonesia, merancang perbaikan, lalu <strong>mengujinya ulang</strong> sampai terbukti aman.
+      </div>
+    </div>
+
+    <!-- Panel 3 -->
+    <div class="panel">
+      <div class="panel-head bg-amber"><span>LANGKAH 3 • DENGAR &amp; SETUJUI</span><span>Kendali Manusia (HITL)</span></div>
+      <div class="panel-visual">
+        <svg viewBox="0 0 320 100" width="100%" height="100%">
+          <rect x="10" y="14" width="142" height="50" rx="5" fill="#FEF2F2" stroke="#FECACA"/>
+          <text x="20" y="30" font-size="7.2" font-weight="700" fill="#991B1B">Suara SEBELUM:</text>
+          <text x="20" y="45" font-size="6.8" fill="#7F1D1D">"Gambar, DSC001.jpg."</text>
+          <rect x="166" y="14" width="144" height="50" rx="5" fill="#F0FDFA" stroke="#99F6E4"/>
+          <text x="176" y="30" font-size="7.2" font-weight="700" fill="#0F766E">Suara SESUDAH:</text>
+          <text x="176" y="45" font-size="6.8" fill="#115E59">"Kemeja Batik Mega Mendung biru"</text>
+          <rect x="85" y="72" width="150" height="20" rx="4" fill="#0F766E"/>
+          <text x="160" y="85" text-anchor="middle" font-size="7.2" font-weight="700" fill="#FFFFFF">Setujui &amp; Buat Paket Perbaikan</text>
+        </svg>
+      </div>
+      <div class="panel-body">
+        <strong>Pemilik bisa "merasakan" bedanya:</strong> Cukup klik tombol putar suara pembaca layar <em>Sebelum vs Sesudah</em>, lihat simulasi mata buta warna, edit kata deskripsi bila perlu, lalu klik <strong>Setujui</strong>.
+      </div>
+    </div>
+
+    <!-- Panel 4 -->
+    <div class="panel">
+      <div class="panel-head bg-dark"><span>LANGKAH 4 • HASIL 2 JALUR</span><span>UMKM Non-Tech &amp; Dev</span></div>
+      <div class="panel-visual">
+        <svg viewBox="0 0 320 100" width="100%" height="100%">
+          <rect x="12" y="14" width="142" height="72" rx="6" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.3"/>
+          <text x="83" y="31" text-anchor="middle" font-size="7.5" font-weight="700" fill="#0F766E">Jalur UMKM Non-Tech</text>
+          <text x="22" y="47" font-size="6.8" fill="#115E59">• PDF Laporan &amp; Skor 96%</text>
+          <text x="22" y="60" font-size="6.8" fill="#115E59">• 1-klik kirim WA + file perbaikan</text>
+          <text x="22" y="72" font-size="6.8" fill="#115E59">  ke pembuat web / freelancer</text>
+          <rect x="166" y="14" width="142" height="72" rx="6" fill="#FFFFFF" stroke="#111827" stroke-width="1.2"/>
+          <text x="237" y="31" text-anchor="middle" font-size="7.5" font-weight="700" fill="#111827">Jalur Tim Developer</text>
+          <text x="176" y="49" font-size="6.8" fill="#374151">• Tombol opsional 1-klik:</text>
+          <text x="176" y="62" font-size="6.8" fill="#374151">  Kirim GitHub Pull Request</text>
+          <text x="176" y="74" font-size="6.8" fill="#374151">  otomatis ke repo situs</text>
+        </svg>
+      </div>
+      <div class="panel-body">
+        <strong>Cocok untuk semua level pengguna:</strong> Pemilik toko non-tech tinggal kirim <strong>PDF &amp; paket perbaikan via WhatsApp</strong> ke pembuat web-nya, sementara tim developer bisa langsung pakai tombol <strong>Kirim GitHub PR</strong>.
+      </div>
+    </div>
+  </div>
+
+  <div class="summary-strip">
+    <strong>Kenapa Skenario Ini Sangat Kuat di Juri:</strong> Langsung menyentuh tema inklusi ekonomi digital, punya bukti visual &amp; audio (<em>Before vs After</em>) yang bikin juri terkesan di demo, serta output 2 jalur (ramah UMKM non-tech sekaligus profesional untuk developer).
+  </div>
+
+  <div class="footer-note">
+    <span>Tim makan kripik asik — Visual Best Scenario (4 Kandidat)</span>
+    <span>Paket #2 TILARA v1 • Ringkasan Visual</span>
+  </div>
+
+  <!-- ==================== HALAMAN 3: PERISHABLE SPOILAGE AGENT ==================== -->
+  <div class="page-break"></div>
+
+  <div class="top-bar">
+    <div class="brand">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="32" height="32">
+        <path fill="#0B1120" d="M24 52 H120 L92 84 H44 C32 84 24 74 24 62 Z"/>
+        <path fill="#0B1120" d="M68 100 H108 V208 L68 168 Z"/>
+        <path fill="#059669" d="M120 116 L152 84 V180 L120 212 Z"/>
+        <path fill="#00D492" d="M120 116 L184 52 H232 C232 68 222 84 204 84 H152 V136 L120 168 Z"/>
+      </svg>
+      <div>
+        <div class="brand-title">Skenario Terbaik #3: Perishable Spoilage Agent (DNA IPB)</div>
+        <div class="brand-sub">Selamatkan Stok Sayur, Buah &amp; Susu Sebelum Membusuk Lewat Rumus Q10 &amp; Promo B2B</div>
+      </div>
+    </div>
+    <div class="meta-right">
+      <div><strong>Tim makan kripik asik</strong></div>
+      <div>Tech League GDGoC IPB 2026/2027</div>
+    </div>
+  </div>
+
+  <div class="focus-banner">
+    <strong>Fokus Utama:</strong> Membantu <strong>Manajer Gudang &amp; Distributor Pangan Segar</strong> menyelamatkan stok sayur/buah/susu sebelum membusuk saat suhu kulkas naik atau cabang sepi — mengubah potensi rugi 100% menjadi uang kembali lewat promo cepat ke katering terdekat.
+  </div>
+
+  <div class="storyboard-grid">
+    <!-- Panel 1 -->
+    <div class="panel">
+      <div class="panel-head bg-red"><span>LANGKAH 1 • SUHU CHILLER NAIK</span><span>Alarm Dini Gudang</span></div>
+      <div class="panel-visual">
+        <svg viewBox="0 0 320 100" width="100%" height="100%">
+          <rect x="14" y="14" width="136" height="72" rx="6" fill="#FEF2F2" stroke="#FCA5A5"/>
+          <text x="82" y="34" text-anchor="middle" font-size="7.5" font-weight="700" fill="#991B1B">Gudang Bogor</text>
+          <text x="82" y="52" text-anchor="middle" font-size="11" font-weight="700" fill="#B91C1C">4&deg;C &rarr; 11&deg;C</text>
+          <text x="82" y="70" text-anchor="middle" font-size="6.8" fill="#7F1D1D">Chiller bermasalah!</text>
+          <rect x="164" y="14" width="142" height="72" rx="6" fill="#FFFFFF" stroke="#D1D5DB"/>
+          <text x="235" y="32" text-anchor="middle" font-size="7.4" font-weight="700" fill="#111827">Batch Terancam:</text>
+          <text x="235" y="49" text-anchor="middle" font-size="7.2" fill="#374151">180 kg Tomat &amp; Selada</text>
+          <text x="235" y="64" text-anchor="middle" font-size="7.2" font-weight="700" fill="#B91C1C">Sisa 14 jam sebelum busuk</text>
+        </svg>
+      </div>
+      <div class="panel-body">
+        <strong>Deteksi sebelum terlambat:</strong> Suhu kulkas gudang naik mendadak atau umur simpan stok tinggal &lt;18 jam. Sistem langsung menandai 180 kg sayur kritis yang terancam rugi Rp 4,5 juta.
+      </div>
+    </div>
+
+    <!-- Panel 2 -->
+    <div class="panel">
+      <div class="panel-head bg-teal"><span>LANGKAH 2 • RUMUS Q10 &amp; CARI PEMBELI</span><span>Sains Pangan + SQL</span></div>
+      <div class="panel-visual">
+        <svg viewBox="0 0 320 100" width="100%" height="100%">
+          <rect x="12" y="14" width="138" height="72" rx="6" fill="#FEF2F2" stroke="#FECACA"/>
+          <text x="81" y="32" text-anchor="middle" font-size="7.4" font-weight="700" fill="#991B1B">Jika Didiamkan</text>
+          <text x="81" y="52" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B91C1C">Rugi Rp 4,50 jt</text>
+          <text x="81" y="68" text-anchor="middle" font-size="6.8" fill="#7F1D1D">180 kg jadi sampah</text>
+          <rect x="170" y="14" width="138" height="72" rx="6" fill="#F0FDFA" stroke="#99F6E4"/>
+          <text x="239" y="32" text-anchor="middle" font-size="7.4" font-weight="700" fill="#115E59">Promo B2B (-30%)</text>
+          <text x="239" y="52" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F766E">Selamat Rp 3,15 jt</text>
+          <text x="239" y="68" text-anchor="middle" font-size="6.8" fill="#115E59">4 katering radius 5 km</text>
+        </svg>
+      </div>
+      <div class="panel-body">
+        <strong>Hitung cepat berbasis ilmu pangan:</strong> Sistem memakai rumus peluruhan suhu (hukum Q10) lalu mencari cabang yang kekurangan stok serta 4 katering terdekat yang butuh bahan segar hari itu juga.
+      </div>
+    </div>
+
+    <!-- Panel 3 -->
+    <div class="panel">
+      <div class="panel-head bg-amber"><span>LANGKAH 3 • IZIN MANAJER GUDANG</span><span>Kendali Margin (HITL)</span></div>
+      <div class="panel-visual">
+        <svg viewBox="0 0 320 100" width="100%" height="100%">
+          <rect x="18" y="12" width="284" height="76" rx="6" fill="#FFFFFF" stroke="#111827" stroke-width="1.3"/>
+          <text x="30" y="30" font-size="7.5" font-weight="700" fill="#111827">Pilih Opsi Penyelamatan:</text>
+          <text x="30" y="46" font-size="7" fill="#0F766E" font-weight="700">(●) Promo Cepat Diskon 30% ke 4 Katering</text>
+          <text x="30" y="60" font-size="7" fill="#4B5563">(○) Pindah ke Gudang Depok (ongkir Rp 180rb)</text>
+          <rect x="90" y="68" width="140" height="16" rx="3" fill="#0F766E"/>
+          <text x="160" y="79" text-anchor="middle" font-size="7" font-weight="700" fill="#FFFFFF">Approve &amp; Kirim Penawaran</text>
+        </svg>
+      </div>
+      <div class="panel-body">
+        <strong>Diskon besar wajib izin manusia:</strong> Manajer gudang melihat perbandingan uang yang kembali, bisa mengubah persentase diskon atau memilih pindah cabang, lalu klik <strong>Approve</strong>.
+      </div>
+    </div>
+
+    <!-- Panel 4 -->
+    <div class="panel">
+      <div class="panel-head bg-dark"><span>LANGKAH 4 • HASIL NYATA DI GUDANG</span><span>Katalog + WA + Laporan</span></div>
+      <div class="panel-visual">
+        <svg viewBox="0 0 320 100" width="100%" height="100%">
+          <rect x="10" y="14" width="94" height="72" rx="6" fill="#F0FDFA" stroke="#0F766E"/>
+          <text x="57" y="36" text-anchor="middle" font-size="7.4" font-weight="700" fill="#0F766E">Harga Promo</text>
+          <text x="57" y="48" text-anchor="middle" font-size="7.4" font-weight="700" fill="#0F766E">Aktif di Katalog</text>
+          <text x="57" y="66" text-anchor="middle" font-size="6.6" fill="#115E59">Diskon 30% tayang</text>
+          <rect x="113" y="14" width="94" height="72" rx="6" fill="#FFFFFF" stroke="#0F766E"/>
+          <text x="160" y="36" text-anchor="middle" font-size="7.4" font-weight="700" fill="#111827">Pesan WA</text>
+          <text x="160" y="48" text-anchor="middle" font-size="7.4" font-weight="700" fill="#111827">ke 4 Katering</text>
+          <text x="160" y="66" text-anchor="middle" font-size="6.6" fill="#4B5563">Penawaran siap klik</text>
+          <rect x="216" y="14" width="94" height="72" rx="6" fill="#FFFFFF" stroke="#D1D5DB"/>
+          <text x="263" y="36" text-anchor="middle" font-size="7.4" font-weight="700" fill="#111827">Surat Jalan &amp;</text>
+          <text x="263" y="48" text-anchor="middle" font-size="7.4" font-weight="700" fill="#111827">Laporan ESG</text>
+          <text x="263" y="66" text-anchor="middle" font-size="6.6" fill="#0F766E">180 kg &amp; Rp 3,15 jt</text>
+        </svg>
+      </div>
+      <div class="panel-body">
+        <strong>Uang selamat, sampah berkurang:</strong> Harga diskon langsung tayang di katalog B2B, pesan WA penawaran terkirim ke katering terdekat, dan keluar <strong>PDF Surat Jalan / Laporan Rupiah &amp; Kg Pangan Terselamatkan</strong>.
+      </div>
+    </div>
+  </div>
+
+  <div class="summary-strip">
+    <strong>Kenapa Skenario Ini Paling Nyambung dengan IPB:</strong> Menggabungkan sains pangan (Q10), pengurangan <em>food loss</em> 30&ndash;50% di Indonesia, dan penyelamatan profit bisnis secara langsung.
+  </div>
+
+  <div class="footer-note">
+    <span>Tim makan kripik asik — Visual Best Scenario (4 Kandidat)</span>
+    <span>Paket #3 Perishable Spoilage • Ringkasan Visual</span>
+  </div>
+
+  <!-- ==================== HALAMAN 4: TILARA SELLER (2 LAPIS) ==================== -->
+  <div class="page-break"></div>
+
+  <div class="top-bar">
+    <div class="brand">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="32" height="32">
+        <path fill="#0B1120" d="M24 52 H120 L92 84 H44 C32 84 24 74 24 62 Z"/>
+        <path fill="#0B1120" d="M68 100 H108 V208 L68 168 Z"/>
+        <path fill="#059669" d="M120 116 L152 84 V180 L120 212 Z"/>
+        <path fill="#00D492" d="M120 116 L184 52 H232 C232 68 222 84 204 84 H152 V136 L120 168 Z"/>
+      </svg>
+      <div>
+        <div class="brand-title">Skenario Terbaik #4: TILARA Seller (Penjaga Margin 2 Lapis)</div>
+        <div class="brand-sub">Cek Harga Aman Sebelum Jual + Audit Potongan Des 2026 &amp; PPh 22 (1 Okt 2026)</div>
+      </div>
+    </div>
+    <div class="meta-right">
+      <div><strong>Tim makan kripik asik</strong></div>
+      <div>Tech League GDGoC IPB 2026/2027</div>
+    </div>
+  </div>
+
+  <div class="focus-banner">
+    <strong>Fokus Utama:</strong> Melindungi <strong>penjual UMKM di Shopee, TikTok Shop, &amp; Tokopedia</strong> dari rugi diam-diam akibat tumpukan potongan 2026 (15&ndash;22%+) di <strong>2 waktu</strong>: (1) <strong>Sebelum pasang harga</strong> agar tidak boncos, dan (2) <strong>Sesudah dana cair</strong> untuk menagih salah potong ongkir/biaya &amp; salah potong pajak PPh 22.
+  </div>
+
+  <div class="storyboard-grid">
+    <!-- Panel 1 -->
+    <div class="panel">
+      <div class="panel-head bg-red"><span>LANGKAH 1 • SEBELUM JUALAN</span><span>Cek Harga Aman</span></div>
+      <div class="panel-visual">
+        <svg viewBox="0 0 320 100" width="100%" height="100%">
+          <rect x="10" y="14" width="122" height="72" rx="6" fill="#FFFFFF" stroke="#D1D5DB"/>
+          <text x="71" y="30" text-anchor="middle" font-size="7.3" font-weight="700" fill="#111827">Rencana Seller</text>
+          <text x="20" y="46" font-size="6.8" fill="#374151">Modal: Rp 44.000</text>
+          <text x="20" y="59" font-size="6.8" fill="#374151">Jual: Rp 55.000</text>
+          <text x="20" y="72" font-size="6.8" fill="#374151">Ikut XTRA + Admin</text>
+          <line x1="134" y1="50" x2="154" y2="50" stroke="#B91C1C" stroke-width="2"/>
+          <polygon points="154,45 162,50 154,55" fill="#B91C1C"/>
+          <rect x="164" y="14" width="146" height="72" rx="6" fill="#FEF2F2" stroke="#FCA5A5"/>
+          <text x="237" y="32" text-anchor="middle" font-size="7.6" font-weight="700" fill="#991B1B">AWAS BONCOS!</text>
+          <text x="237" y="48" text-anchor="middle" font-size="7.2" fill="#7F1D1D">Rugi -Rp 2.400 / paket</text>
+          <rect x="176" y="58" width="122" height="18" rx="3" fill="#0F766E"/>
+          <text x="237" y="70" text-anchor="middle" font-size="7" font-weight="700" fill="#FFFFFF">Harga Aman: Rp 63.500</text>
+        </svg>
+      </div>
+      <div class="panel-body">
+        <strong>Cegah rugi sebelum barang tayang:</strong> Seller masukkan modal, berat/ukuran, &amp; rencana harga. Sistem langsung menghitung seluruh potongan 2026 dan merekomendasikan <strong>harga jual minimal yang aman</strong>.
+      </div>
+    </div>
+
+    <!-- Panel 2 -->
+    <div class="panel">
+      <div class="panel-head bg-teal"><span>LANGKAH 2 • AUDIT PENCAIRAN CSV</span><span>Ratusan Pesanan</span></div>
+      <div class="panel-visual">
+        <svg viewBox="0 0 320 100" width="100%" height="100%">
+          <rect x="10" y="14" width="90" height="72" rx="6" fill="#FFFFFF" stroke="#D1D5DB"/>
+          <text x="55" y="34" text-anchor="middle" font-size="7.3" font-weight="700" fill="#111827">File Pencairan</text>
+          <text x="55" y="48" text-anchor="middle" font-size="6.8" fill="#4B5563">Shopee / TikTok</text>
+          <text x="55" y="62" text-anchor="middle" font-size="6.8" fill="#0F766E">(500 pesanan)</text>
+          <line x1="102" y1="50" x2="122" y2="50" stroke="#0F766E" stroke-width="2"/>
+          <polygon points="122,45 130,50 122,55" fill="#0F766E"/>
+          <rect x="132" y="10" width="178" height="80" rx="6" fill="#FFFFFF" stroke="#0F766E"/>
+          <text x="142" y="26" font-size="7.3" font-weight="700" fill="#111827">3 Kebocoran Tertangkap:</text>
+          <text x="142" y="42" font-size="6.9" fill="#B91C1C">• 2 SKU rugi -Rp 850rb (retur hangus)</text>
+          <text x="142" y="56" font-size="6.9" fill="#B45309">• 7 paket salah potong volumetrik</text>
+          <text x="142" y="70" font-size="6.9" fill="#B45309">• Kepotong PPh 0,5% (&le; Rp 500 jt!)</text>
+        </svg>
+      </div>
+      <div class="panel-body">
+        <strong>Bongkar kebocoran tersembunyi:</strong> Unggah file Excel/CSV pencairan Seller Center &rarr; agen mengaudit baris per baris untuk menemukan produk boncos, salah potong dimensi ongkir, &amp; salah potong PPh 22.
+      </div>
+    </div>
+
+    <!-- Panel 3 -->
+    <div class="panel">
+      <div class="panel-head bg-amber"><span>LANGKAH 3 • PILIH &amp; SETUJUI</span><span>Kendali Pemilik (HITL)</span></div>
+      <div class="panel-visual">
+        <svg viewBox="0 0 320 100" width="100%" height="100%">
+          <rect x="16" y="12" width="288" height="76" rx="6" fill="#FFFFFF" stroke="#111827" stroke-width="1.3"/>
+          <text x="28" y="28" font-size="7.4" font-weight="700" fill="#111827">Pilih Tindakan untuk Dieksekusi:</text>
+          <text x="28" y="43" font-size="7" fill="#374151">[✓] Buat daftar harga baru untuk 2 produk boncos</text>
+          <text x="28" y="56" font-size="7" fill="#374151">[✓] Siapkan komplain 7 paket salah ongkir (Rp 265rb)</text>
+          <text x="28" y="69" font-size="7" fill="#374151">[✓] Buat Surat Bebas PPh 22 (&le; Rp 500 jt/tahun)</text>
+          <rect x="206" y="70" width="88" height="14" rx="3" fill="#0F766E"/>
+          <text x="250" y="80" text-anchor="middle" font-size="6.8" font-weight="700" fill="#FFFFFF">Approve &amp; Ekspor</text>
+        </svg>
+      </div>
+      <div class="panel-body">
+        <strong>Keputusan tetap di tangan seller:</strong> Pemilik toko memilih produk mana yang mau dinaikkan harganya dan pesanan mana yang mau dikomplain ke CS marketplace, lalu klik <strong>Approve</strong>.
+      </div>
+    </div>
+
+    <!-- Panel 4 -->
+    <div class="panel">
+      <div class="panel-head bg-dark"><span>LANGKAH 4 • HASIL NYATA RAMAH UMKM</span><span>Langsung Terpakai</span></div>
+      <div class="panel-visual">
+        <svg viewBox="0 0 320 100" width="100%" height="100%">
+          <rect x="10" y="14" width="94" height="72" rx="6" fill="#F0FDFA" stroke="#0F766E"/>
+          <text x="57" y="34" text-anchor="middle" font-size="7.4" font-weight="700" fill="#0F766E">PDF/Excel</text>
+          <text x="57" y="46" text-anchor="middle" font-size="7.4" font-weight="700" fill="#0F766E">Harga Aman</text>
+          <text x="57" y="64" text-anchor="middle" font-size="6.6" fill="#115E59">Siap ubah harga SKU</text>
+          <rect x="113" y="14" width="94" height="72" rx="6" fill="#FFFFFF" stroke="#0F766E"/>
+          <text x="160" y="34" text-anchor="middle" font-size="7.4" font-weight="700" fill="#111827">PDF Surat</text>
+          <text x="160" y="46" text-anchor="middle" font-size="7.4" font-weight="700" fill="#111827">Komplain Ongkir</text>
+          <text x="160" y="64" text-anchor="middle" font-size="6.6" fill="#4B5563">Unggah Seller Center</text>
+          <rect x="216" y="14" width="94" height="72" rx="6" fill="#FFFFFF" stroke="#D1D5DB"/>
+          <text x="263" y="34" text-anchor="middle" font-size="7.4" font-weight="700" fill="#111827">PDF Surat</text>
+          <text x="263" y="46" text-anchor="middle" font-size="7.4" font-weight="700" fill="#111827">Bebas PPh 22</text>
+          <text x="263" y="64" text-anchor="middle" font-size="6.6" fill="#0F766E">Stop potong 0,5%</text>
+        </svg>
+      </div>
+      <div class="panel-body">
+        <strong>Uang selamat dari dua sisi:</strong> Keluar <strong>PDF/Excel Harga Jual Baru Anti-Boncos</strong>, <strong>PDF Surat Komplain Selisih Ongkir/Biaya</strong> siap kirim ke CS Shopee/TikTok, &amp; <strong>PDF Surat Bebas PPh 22</strong>.
+      </div>
+    </div>
+  </div>
+
+  <div class="summary-strip">
+    <strong>Kenapa Skenario Ini Sangat Kuat &amp; Relatable:</strong> Mengangkat isu terpanas penjual online per Desember 2026 (kenaikan XTRA 1 Des 2026, potongan bertumpuk 15&ndash;23%+, &amp; pajak PMK 37/2025 sejak 1 Okt 2026), langsung menyelamatkan uang tunai seller, dan cocok 100% dengan brand <strong>TILARA</strong>.
+  </div>
+
+  <div class="footer-note">
+    <span>Tim makan kripik asik — Visual Best Scenario (4 Kandidat)</span>
+    <span>Paket #4 TILARA Seller • Ringkasan Visual</span>
+  </div>
+
+  <!-- ==================== HALAMAN 5: KARTU KEPUTUSAN TIM ==================== -->
+  <div class="page-break"></div>
+
+  <div class="top-bar">
+    <div class="brand">
+      <div class="brand-title">Kartu Keputusan Cepat — Tim makan kripik asik</div>
+      <div class="brand-sub">Bandingkan 4 Skenario Terbaik &amp; Kunci 1 Ide Final Hari Ini (Sisa 27 Hari ke Code Freeze 6 Jan 2027)</div>
+    </div>
+    <div class="meta-right">
+      <div><strong>Kapten:</strong> Ivano Wisnu Budi Laras</div>
+      <div><strong>Anggota:</strong> Darell, Alfatih, Ahmad Khoir</div>
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 19%;">Kandidat Ide</th>
+        <th style="width: 13%;">Anti-ChatGPT</th>
+        <th style="width: 18%;">Status Konsep</th>
+        <th style="width: 25%;">Kelebihan Terkuat</th>
+        <th style="width: 25%;">Tantangan Utama</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1. TILARA QRIS</strong><br/><span style="font-size:7.2pt;color:#0F766E;">(2 Lapis: Kasir + Shift)</span></td>
+        <td><strong>10 / 10</strong></td>
+        <td>Konsep siap dibangun tim bersama</td>
+        <td>51,3 juta UMKM RI, isu panas aturan MDR BI 1 Okt 2026, 2 lapis (depan kasir + tutup shift), &amp; kuat di voting IG.</td>
+        <td>Perlu merancang alur 2 lapis (cek cepat foto struk + rekonsiliasi 3 tabel) agar simpel &amp; rapi dalam 27 hari.</td>
+      </tr>
+      <tr>
+        <td><strong>2. TILARA v1</strong><br/><span style="font-size:7.2pt;color:#0F766E;">(Web Accessibility)</span></td>
+        <td><strong>9,5 / 10</strong></td>
+        <td>Konsep siap dibangun tim bersama</td>
+        <td>Inklusi disabilitas sangat menyentuh, punya bukti suara <em>Before vs After</em> &amp; output 2 jalur (WA UMKM + GitHub PR).</td>
+        <td>Perlu menonjolkan manfaat bagi pemilik toko UMKM (bukan cuma developer) &amp; menjaga stabilitas worker browser.</td>
+      </tr>
+      <tr>
+        <td><strong>3. Perishable Spoilage</strong><br/><span style="font-size:7.2pt;color:#0F766E;">(Cold-Chain Pangan)</span></td>
+        <td><strong>9,5 / 10</strong></td>
+        <td>Konsep siap dibangun tim bersama</td>
+        <td>Paling cocok dengan DNA IPB University (sains pangan Q10 + dampak ESG pengurangan <em>food-loss</em>).</td>
+        <td>Data suhu gudang &amp; stok bersifat simulasi sehingga perlu pembuktian rumus Q10 yang solid di proposal.</td>
+      </tr>
+      <tr>
+        <td><strong>4. TILARA Seller</strong><br/><span style="font-size:7.2pt;color:#0F766E;">(2 Lapis: Harga + Audit)</span></td>
+        <td><strong>10 / 10</strong></td>
+        <td>Konsep siap dibangun tim bersama</td>
+        <td>Isu terpanas seller Des 2026 (XTRA naik 1 Des 2026 &amp; PPh 22 sejak 1 Okt 2026), cegah rugi sebelum jual + tagih selisih.</td>
+        <td>Perlu merapikan tabel tarif potongan Shopee/TikTok/Tokped 2026 agar akurat &amp; mudah dipahami di demo.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Rekomendasi Keputusan untuk Rapat Tim Hari Ini</h2>
+  <div class="card">
+    <ul>
+      <li><strong>Pilih #1 TILARA QRIS</strong> atau <strong>#4 TILARA Seller</strong> jika tim sepakat ingin <strong>dampak UMKM paling luas, isu paling viral akhir 2026 (MDR BI Okt 2026 / Kenaikan XTRA Des 2026 &amp; PPh 22 Okt 2026), &amp; peluang Juara 1 + Juara Favorit IG paling tinggi</strong>.</li>
+      <li><strong>Pilih #2 TILARA v1 (Web Accessibility)</strong> jika tim ingin <strong>dampak sosial inklusi disabilitas yang kuat</strong>, dengan efek demo audio <em>Before/After</em> yang unik dan output 2 jalur (UMKM non-tech + Developer).</li>
+      <li><strong>Pilih #3 Perishable Spoilage</strong> jika mayoritas anggota paling bersemangat di tema agribisnis/ketahanan pangan khas IPB University.</li>
+    </ul>
+  </div>
+
+  <div class="summary-strip" style="margin-top: 10px;">
+    <strong>Aturan Emas Menuju 6 Januari 2027 (23:59 WIB):</strong> Apapun 1 ide yang kita pilih hari ini, <strong>kunci dan jangan ganti ide lagi</strong>. Di Tech League, 1 aplikasi fullstack yang berjalan mulus tanpa error + 7 berkas Preliminary rapi (tanpa salah nama file &amp; dengan deklarasi AI lengkap) selalu mengalahkan ide besar yang setengah jadi.
+  </div>
+
+  <div class="footer-note">
+    <span>Tim makan kripik asik • Repo: github.com/Rangga11268/TILARA-Tech-League</span>
+    <span>Penutup • Kartu Keputusan Tim makan kripik asik</span>
+  </div>
+
+</body>
+</html>
