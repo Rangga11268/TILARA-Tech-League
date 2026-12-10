@@ -257,37 +257,38 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <section className="max-w-7xl mx-auto px-6 py-10 sm:py-16">
-        <div className="rounded-2xl bg-[#0B1120] text-white p-7 sm:p-12 flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div className="space-y-2.5 max-w-2xl">
-            <h3 className="font-serif text-3xl sm:text-4xl">
-              Mulai jaga arus kas QRIS toko Anda sekarang.
-            </h3>
-            <p className="text-sm text-white/75 leading-relaxed">
-              Buka Dashboard UMKM untuk melihat ringkasan, uji Cek Cepat Kasir di Lapis 1,
-              atau jalankan Audit 3 Arah Lapis 2 beserta unduhan PDF aslinya.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-3 shrink-0">
-            <Link
-              href="/dashboard"
-              className="min-h-[44px] h-12 px-6 rounded-md bg-[#00D492] hover:bg-[#05C285] text-[#06211B] text-sm font-semibold inline-flex items-center transition"
-            >
-              Buka Dashboard UMKM
-            </Link>
-            <Link
-              href="/audit"
-              className="min-h-[44px] h-12 px-6 rounded-md border border-white/20 bg-white/5 hover:bg-white/10 text-white text-sm font-medium inline-flex items-center transition"
-            >
-              Jalankan Audit Shift
-            </Link>
-          </div>
-        </div>
-      </section>
-
       {/* ==================== ARCHITECTURAL SAAS MEGA-FOOTER ==================== */}
       <footer className="bg-[#070B14] text-white border-t border-white/10 overflow-hidden">
         <div className="max-w-7xl mx-auto px-6 pt-12 sm:pt-16 pb-10 space-y-10">
+          {/* Unified Dark CTA Panel */}
+          <div className="rounded-2xl bg-[#0F172A] border border-white/10 p-7 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div className="space-y-2.5 max-w-2xl">
+              <div className="font-mono text-[11px] uppercase tracking-wider text-[#00D492]">
+                TILARA QRIS · PENJAGA 2 LAPIS
+              </div>
+              <h3 className="font-serif text-3xl sm:text-4xl leading-tight">
+                Jaga arus kas QRIS. Ambil keputusan dengan yakin.
+              </h3>
+              <p className="text-sm text-white/75 leading-relaxed">
+                Pantau transaksi, temukan ketidaksesuaian, dan tutup shift dengan rekonsiliasi 3 arah serta unduhan PDF resmi dalam satu workspace.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3 shrink-0">
+              <Link
+                href="/dashboard"
+                className="min-h-[44px] h-12 px-6 rounded-md bg-[#00D492] hover:bg-[#05C285] text-[#06211B] text-sm font-semibold inline-flex items-center justify-center transition"
+              >
+                Buka Dashboard UMKM
+              </Link>
+              <Link
+                href="/audit"
+                className="min-h-[44px] h-12 px-6 rounded-md border border-white/15 bg-white/5 hover:bg-white/10 text-white text-sm font-medium inline-flex items-center justify-center transition"
+              >
+                Jalankan Audit Shift
+              </Link>
+            </div>
+          </div>
+
           {/* Top Brand & Live Status Row */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-8 border-b border-white/10">
             <div className="flex items-center gap-3">
@@ -301,15 +302,15 @@ export default function LandingPage() {
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
-              <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-[11px] font-mono text-white/80">
+              <span className="inline-flex items-center gap-2 px-3 py-2 rounded-full bg-[#0F172A] border border-white/10 text-[11px] font-mono text-white/80">
                 <span className="w-2 h-2 rounded-full bg-[#00D492]" />
-                Supabase PG17 (ap-southeast-1) • Aktif
+                SUPABASE · PG17 · AKTIF
               </span>
               <Link
                 href="/dashboard"
-                className="h-8 px-3.5 rounded-md bg-[#00D492] hover:bg-[#05C285] text-[#06211B] text-xs font-semibold inline-flex items-center gap-1.5 transition"
+                className="min-h-[44px] h-11 px-5 rounded-md bg-[#00D492] hover:bg-[#05C285] text-[#06211B] text-xs font-semibold inline-flex items-center justify-center transition"
               >
-                Buka Workspace <ArrowRight className="w-3.5 h-3.5" />
+                Buka Workspace
               </Link>
             </div>
           </div>
@@ -377,26 +378,29 @@ export default function LandingPage() {
             </div>
           </div>
 
-          {/* Integrated Regulatory Footnotes */}
-          <div className="pt-8 border-t border-white/10 space-y-1.5 text-[11px] text-white/50 leading-relaxed">
-            <div>
-              <strong className="text-white/75">[1]</strong> Data adopsi QRIS Bank Indonesia per Oktober 2026 (RDG BI 18 Nov 2026): 71,91 juta pengguna, 51,31 juta merchant, pertumbuhan volume +70,95% YoY; proporsi 96,68% merchant UMKM berdasarkan rilis data BI Juni 2026.
+          {/* Regulatory Footnotes Panel */}
+          <div className="rounded-xl bg-[#0F172A] border border-white/10 p-5 space-y-2 text-[11px] text-white/60 leading-relaxed">
+            <div className="font-mono text-[10px] uppercase tracking-wider text-[#00D492]">
+              Catatan Data &amp; Regulasi
             </div>
             <div>
-              <strong className="text-white/75">[2]</strong> Kebijakan tarif MDR QRIS 0% untuk transaksi s.d. Rp 100.000 bagi seluruh kategori merchant berlaku efektif 1 Oktober 2026 (di atas Rp 100.000 berlaku 0,7% reguler, 0,6% pendidikan, 0,4% SPBU).
+              <strong className="text-white/80">[1]</strong> Data adopsi QRIS Bank Indonesia per Oktober 2026 (RDG BI 18 Nov 2026): 71,91 juta pengguna, 51,31 juta merchant, pertumbuhan volume +70,95% YoY; proporsi 96,68% merchant UMKM berdasarkan rilis data BI Juni 2026.
             </div>
             <div>
-              <strong className="text-white/75">[3]</strong> Kategori Usaha Mikro (UMi) tetap memperoleh tarif MDR 0% untuk transaksi s.d. Rp 500.000 (berlaku sejak 1 Desember 2024) dan 0,3% untuk transaksi di atas Rp 500.000.
+              <strong className="text-white/80">[2]</strong> Kebijakan tarif MDR QRIS 0% untuk transaksi s.d. Rp 100.000 bagi seluruh kategori merchant berlaku efektif 1 Oktober 2026 (di atas Rp 100.000 berlaku 0,7% reguler, 0,6% pendidikan, 0,4% SPBU).
+            </div>
+            <div>
+              <strong className="text-white/80">[3]</strong> Kategori Usaha Mikro (UMi) tetap memperoleh tarif MDR 0% untuk transaksi s.d. Rp 500.000 (berlaku sejak 1 Desember 2024) dan 0,3% untuk transaksi di atas Rp 500.000.
             </div>
           </div>
 
-          {/* Subtle Editorial Oversized Wordmark */}
-          <div className="pt-4 border-t border-white/5 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div className="font-serif text-4xl sm:text-6xl tracking-tight text-white/10 select-none leading-none">
-              TILARA QRIS
+          {/* Bottom Bar */}
+          <div className="pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-[11px] text-white/50">
+            <div>
+              &copy; 2026 TILARA QRIS · Tech League GDGoC IPB University 2026/2027 (Software Development)
             </div>
-            <div className="text-[11px] font-mono text-white/45">
-              Tech League GDGoC IPB University 2026/2027 • Software Development
+            <div>
+              Penjaga arus kas QRIS 2 lapis untuk UMKM Indonesia.
             </div>
           </div>
         </div>
