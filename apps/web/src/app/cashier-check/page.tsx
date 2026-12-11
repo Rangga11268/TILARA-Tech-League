@@ -23,7 +23,9 @@ const VERDICT_LABEL: Record<string, string> = {
 
 export default function CashierCheckPage() {
   const [merchantSlug, setMerchantSlug] = useState("kedai-kopi-dramaga");
-  const [cashierName, setCashierName] = useState("Dimas (Kasir 2)");
+  const [cashierOptions, setCashierOptions] = useState<string[]>([]);
+  const [cashierName, setCashierName] = useState("Kasir Utama");
+  const [customCashierMode, setCustomCashierMode] = useState(false);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [checkedPreviewUrl, setCheckedPreviewUrl] = useState<string | null>(null);
@@ -43,7 +45,14 @@ export default function CashierCheckPage() {
         cache: "no-store",
       });
       const json = await res.json();
-      if (res.ok) setHistory(json.checks ?? []);
+      if (res.ok) {
+        setHistory(json.checks ?? []);
+        const dbCashiers = Array.isArray(json.cashiers) ? (json.cashiers as string[]) : [];
+        setCashierOptions(dbCashiers);
+        if (dbCashiers.length > 0 && !customCashierMode) {
+          setCashierName((prev) => (dbCashiers.includes(prev) ? prev : dbCashiers[0]));
+        }
+      }
     } catch {
       // ignore transient
     }
@@ -198,18 +207,40 @@ export default function CashierCheckPage() {
 
           <form onSubmit={handleSubmitForm} className="space-y-4">
             <div>
-              <label className="block text-xs font-medium text-[#334155] mb-1">
-                Meja Kasir Aktif
-              </label>
-              <select
-                value={cashierName}
-                onChange={(e) => setCashierName(e.target.value)}
-                className="w-full h-9 px-3 rounded-md border border-[#0B1120]/15 bg-white text-xs"
-              >
-                <option value="Rina (Kasir 1)">Rina (Kasir 1)</option>
-                <option value="Dimas (Kasir 2)">Dimas (Kasir 2)</option>
-                <option value="Sari (Kasir 3)">Sari (Kasir 3)</option>
-              </select>
+              <div className="flex items-center justify-between mb-1">
+                <label className="block text-xs font-medium text-[#334155]">
+                  Meja / Nama Kasir Aktif (dari PostgreSQL)
+                </label>
+                <button
+                  type="button"
+                  onClick={() => setCustomCashierMode((v) => !v)}
+                  className="text-[11px] font-semibold text-[#059669] hover:underline cursor-pointer"
+                >
+                  {customCashierMode ? "Pilih dari daftar" : "+ Ketik nama kasir"}
+                </button>
+              </div>
+              {customCashierMode || cashierOptions.length === 0 ? (
+                <input
+                  type="text"
+                  required
+                  value={cashierName}
+                  onChange={(e) => setCashierName(e.target.value)}
+                  placeholder="Misal: Budi (Kasir Shift Pagi)"
+                  className="w-full h-9 px-3 rounded-md border border-[#0B1120]/15 bg-white text-xs focus:outline-none focus:border-[#059669]"
+                />
+              ) : (
+                <select
+                  value={cashierName}
+                  onChange={(e) => setCashierName(e.target.value)}
+                  className="w-full h-9 px-3 rounded-md border border-[#0B1120]/15 bg-white text-xs"
+                >
+                  {cashierOptions.map((c) => (
+                    <option key={c} value={c}>
+                      {c}
+                    </option>
+                  ))}
+                </select>
+              )}
             </div>
 
             {/* Real Image Dropzone with Live Preview */}

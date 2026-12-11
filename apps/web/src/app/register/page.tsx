@@ -15,20 +15,39 @@ export default function RegisterPage() {
   const [password, setPassword] = useState("");
   const [tier, setTier] = useState<"UKM_REGULER" | "UMI">("UKM_REGULER");
   const [showPassword, setShowPassword] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [regError, setRegError] = useState<string | null>(null);
 
-  function handleRegister(e: React.FormEvent) {
+  async function handleRegister(e: React.FormEvent) {
     e.preventDefault();
-    const isUmi = tier === "UMI";
-    saveDemoSession({
-      ownerName: ownerName.trim() || "Pemilik UMKM",
-      businessName: businessName.trim() || (isUmi ? "Warung Berkah IPB" : "Kedai Kopi Dramaga"),
-      email: email.trim() || "pemilik@umkm.id",
-      merchantSlug: isUmi ? "warung-berkah-umi" : "kedai-kopi-dramaga",
-      tier,
-      provider: "email",
-      createdAt: new Date().toISOString(),
-    });
-    router.push("/integrations");
+    setSubmitting(true);
+    setRegError(null);
+    try {
+      const bizName = businessName.trim() || "Usaha Baru";
+      const res = await fetch("/api/merchants", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: bizName, tier }),
+      });
+      const json = await res.json();
+      if (!res.ok || !json.merchant) {
+        throw new Error(json.error || "Gagal mendaftarkan toko");
+      }
+      saveDemoSession({
+        ownerName: ownerName.trim() || "Pemilik UMKM",
+        businessName: json.merchant.name,
+        email: email.trim() || "pemilik@umkm.id",
+        merchantSlug: json.merchant.slug,
+        tier,
+        provider: "email",
+        createdAt: new Date().toISOString(),
+      });
+      router.push("/integrations");
+    } catch (err) {
+      setRegError(err instanceof Error ? err.message : "Terjadi kesalahan");
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   function handleGoogleSignup() {
@@ -176,11 +195,19 @@ export default function RegisterPage() {
               </div>
             </div>
 
+            {regError && (
+              <div className="p-3 rounded-lg bg-[#FEF2F2] border border-[#FECACA] text-xs text-[#991B1B]">
+                {regError}
+              </div>
+            )}
+
             <button
               type="submit"
-              className="w-full min-h-[44px] h-11 rounded-lg bg-[#059669] hover:bg-[#047857] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 transition cursor-pointer"
+              disabled={submitting}
+              className="w-full min-h-[44px] h-11 rounded-lg bg-[#059669] hover:bg-[#047857] disabled:opacity-60 text-white text-sm font-semibold inline-flex items-center justify-center gap-2 transition cursor-pointer"
             >
-              Buat Akun &amp; Sambungkan POS / QRIS <ArrowRight className="w-4 h-4" />
+              {submitting ? "Menyimpan ke PostgreSQL..." : "Buat Akun & Sambungkan POS / QRIS"}{" "}
+              <ArrowRight className="w-4 h-4" />
             </button>
           </form>
 

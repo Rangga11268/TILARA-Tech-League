@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowRight, CheckCircle2, Eye, EyeOff, ShieldCheck } from "lucide-react";
 import { TilaraLogo } from "@/components/TilaraLogo";
 import { saveDemoSession } from "@/lib/demo-session";
@@ -14,6 +14,16 @@ export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [showGooglePicker, setShowGooglePicker] = useState(false);
   const [forgotNotice, setForgotNotice] = useState(false);
+  const [merchants, setMerchants] = useState<Array<{ slug: string; name: string; tier: "UMI" | "UKM_REGULER" | "PENDIDIKAN" | "SPBU" }>>([]);
+
+  useEffect(() => {
+    fetch("/api/merchants", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((json) => {
+        if (Array.isArray(json.merchants)) setMerchants(json.merchants);
+      })
+      .catch(() => {});
+  }, []);
 
   function handleEmailLogin(e: React.FormEvent) {
     e.preventDefault();
@@ -29,14 +39,13 @@ export default function LoginPage() {
     router.push("/dashboard");
   }
 
-  function handleGoogleDemoSelect(slug: "kedai-kopi-dramaga" | "warung-berkah-umi") {
-    const isUmi = slug === "warung-berkah-umi";
+  function handleGoogleDemoSelect(m: { slug: string; name: string; tier: "UMI" | "UKM_REGULER" | "PENDIDIKAN" | "SPBU" }) {
     saveDemoSession({
-      ownerName: isUmi ? "Ibu Sari" : "Raka Pratama",
-      businessName: isUmi ? "Warung Makan Berkah IPB" : "Kedai Kopi Dramaga",
-      email: isUmi ? "sari.berkah@gmail.com" : "raka.dramaga@gmail.com",
-      merchantSlug: slug,
-      tier: isUmi ? "UMI" : "UKM_REGULER",
+      ownerName: `Pemilik ${m.name}`,
+      businessName: m.name,
+      email: email.trim() || "owner@umkm.id",
+      merchantSlug: m.slug,
+      tier: m.tier,
       provider: "google_demo",
       createdAt: new Date().toISOString(),
     });
@@ -171,22 +180,19 @@ export default function LoginPage() {
                   Pilih akun Google simulasi (OAuth produksi belum terhubung):
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  <button
-                    type="button"
-                    onClick={() => handleGoogleDemoSelect("kedai-kopi-dramaga")}
-                    className="min-h-[44px] px-3 py-2 rounded-md border border-[#0B1120]/12 hover:border-[#059669] text-left cursor-pointer"
-                  >
-                    <div className="text-xs font-semibold text-[#0B1120]">Kedai Kopi Dramaga</div>
-                    <div className="text-[11px] text-[#64748B]">UKM · 0% &le; Rp100rb</div>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleGoogleDemoSelect("warung-berkah-umi")}
-                    className="min-h-[44px] px-3 py-2 rounded-md border border-[#0B1120]/12 hover:border-[#059669] text-left cursor-pointer"
-                  >
-                    <div className="text-xs font-semibold text-[#0B1120]">Warung Berkah IPB</div>
-                    <div className="text-[11px] text-[#64748B]">UMi · 0% &le; Rp500rb</div>
-                  </button>
+                  {merchants.map((m) => (
+                    <button
+                      key={m.slug}
+                      type="button"
+                      onClick={() => handleGoogleDemoSelect(m)}
+                      className="min-h-[44px] px-3 py-2 rounded-md border border-[#0B1120]/12 hover:border-[#059669] text-left cursor-pointer"
+                    >
+                      <div className="text-xs font-semibold text-[#0B1120] truncate">{m.name}</div>
+                      <div className="text-[11px] text-[#64748B]">
+                        {m.tier === "UMI" ? "UMi · 0% <= Rp500rb" : "UKM · 0% <= Rp100rb"}
+                      </div>
+                    </button>
+                  ))}
                 </div>
               </div>
             )}

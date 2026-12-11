@@ -13,8 +13,29 @@ export async function GET(req: NextRequest) {
     const slug = req.nextUrl.searchParams.get("merchant") ?? "kedai-kopi-dramaga";
     const merchant = await getMerchantBySlug(slug);
     await ensureSamplePjpLedgerForCashierCheck(merchant.id);
-    const checks = await listCashierChecks(merchant.id);
-    return NextResponse.json({ merchant, checks });
+    const supabase = getSupabaseServerClient();
+    const [checks, posCashiersRes] = await Promise.all([
+      listCashierChecks(merchant.id),
+      supabase
+        .from("pos_orders")
+        .select("cashier_name")
+        .eq("merchant_id", merchant.id)
+        .limit(100),
+    ]);
+
+    const cashierSet = new Set<string>();
+    for (const row of posCashiersRes.data ?? []) {
+      if (row.cashier_name) cashierSet.add(String(row.cashier_name));
+    }
+    for (const c of checks) {
+      if (c.cashier_name) cashierSet.add(c.cashier_name);
+    }
+
+    return NextResponse.json({
+      merchant,
+      checks,
+      cashiers: Array.from(cashierSet),
+    });
   } catch (err) {
     const message = err instanceof Error ? err.message : "Failed to load cashier checks";
     return NextResponse.json({ error: message }, { status: 500 });

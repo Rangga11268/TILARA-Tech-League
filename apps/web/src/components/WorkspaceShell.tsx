@@ -9,12 +9,21 @@ import {
   LayoutDashboard,
   LogIn,
   Plug,
+  Plus,
   ScanLine,
   Scale,
   Store,
+  X,
 } from "lucide-react";
 import { TilaraLogo } from "./TilaraLogo";
 import { getDemoSession, type DemoSession } from "@/lib/demo-session";
+
+interface MerchantListItem {
+  id: string;
+  slug: string;
+  name: string;
+  tier: "UMI" | "UKM_REGULER" | "PENDIDIKAN" | "SPBU";
+}
 
 const NAV_ITEMS = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
@@ -23,11 +32,6 @@ const NAV_ITEMS = [
   { href: "/disputes", label: "Pusat Sengketa", icon: FileWarning },
   { href: "/integrations", label: "Integrasi POS & QRIS", icon: Plug },
   { href: "/history", label: "Riwayat & Log", icon: History },
-];
-
-export const DEMO_MERCHANTS = [
-  { slug: "kedai-kopi-dramaga", name: "Kedai Kopi Dramaga", tier: "UKM_REGULER" },
-  { slug: "warung-berkah-umi", name: "Warung Makan Berkah IPB", tier: "UMI" },
 ];
 
 interface WorkspaceShellProps {
@@ -49,13 +53,48 @@ export function WorkspaceShell({
 }: WorkspaceShellProps) {
   const pathname = usePathname();
   const [session, setSession] = useState<DemoSession | null>(null);
+  const [merchants, setMerchants] = useState<MerchantListItem[]>([]);
+  const [addingStore, setAddingStore] = useState(false);
+  const [newStoreName, setNewStoreName] = useState("");
+  const [newStoreTier, setNewStoreTier] = useState<"UKM_REGULER" | "UMI">("UKM_REGULER");
+  const [savingStore, setSavingStore] = useState(false);
 
   useEffect(() => {
     setSession(getDemoSession());
+    fetch("/api/merchants", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((json) => {
+        if (Array.isArray(json.merchants)) setMerchants(json.merchants);
+      })
+      .catch(() => {
+        // Fallback handled gracefully
+      });
   }, []);
 
+  async function handleCreateStore(e: React.FormEvent) {
+    e.preventDefault();
+    if (!newStoreName.trim()) return;
+    setSavingStore(true);
+    try {
+      const res = await fetch("/api/merchants", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: newStoreName.trim(), tier: newStoreTier }),
+      });
+      const json = await res.json();
+      if (res.ok && json.merchant) {
+        setMerchants((prev) => [...prev, json.merchant]);
+        onMerchantChange?.(json.merchant.slug);
+        setNewStoreName("");
+        setAddingStore(false);
+      }
+    } finally {
+      setSavingStore(false);
+    }
+  }
+
   const activeMerchant =
-    DEMO_MERCHANTS.find((m) => m.slug === merchantSlug) ?? DEMO_MERCHANTS[0];
+    merchants.find((m) => m.slug === merchantSlug) ?? merchants[0] ?? null;
 
   return (
     <div className="min-h-screen flex flex-col lg:flex-row bg-[#FCFCFA] text-[#0B1120]">
@@ -73,35 +112,84 @@ export function WorkspaceShell({
           </Link>
         </div>
 
-        {/* Merchant Profile Switcher */}
+        {/* Merchant Profile Switcher (Live from PostgreSQL) */}
         <div className="p-4 border-b border-[#0B1120]/8">
-          <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#64748B] mb-2 px-1">
-            Profil Toko Aktif
-          </label>
-          <div className="relative flex items-center bg-white border border-[#0B1120]/10 rounded-md px-3 py-2">
-            <Store className="w-4 h-4 text-[#059669] mr-2 shrink-0" />
-            <select
-              aria-label="Pilih Profil Toko"
-              value={activeMerchant.slug}
-              onChange={(e) => onMerchantChange?.(e.target.value)}
-              disabled={!onMerchantChange}
-              className="w-full bg-transparent text-sm font-medium text-[#0B1120] focus:outline-none cursor-pointer disabled:cursor-default"
-            >
-              {DEMO_MERCHANTS.map((m) => (
-                <option key={m.slug} value={m.slug}>
-                  {m.name} ({m.tier === "UMI" ? "UMi" : "UKM"})
-                </option>
-              ))}
-            </select>
+          <div className="flex items-center justify-between mb-2 px-1">
+            <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">
+              Profil Toko Aktif
+            </label>
+            {onMerchantChange && (
+              <button
+                type="button"
+                onClick={() => setAddingStore((v) => !v)}
+                className="text-[11px] font-semibold text-[#059669] hover:underline inline-flex items-center gap-0.5 cursor-pointer"
+              >
+                {addingStore ? <X className="w-3 h-3" /> : <Plus className="w-3 h-3" />}
+                {addingStore ? "Batal" : "Tambah"}
+              </button>
+            )}
           </div>
-          <div className="mt-2 px-1 text-xs text-[#64748B]">
-            Tarif BI:{" "}
-            <span className="font-mono text-[#0B1120]">
-              {activeMerchant.tier === "UMI"
-                ? "0% <= Rp500rb"
-                : "0% <= Rp100rb"}
-            </span>
-          </div>
+
+          {addingStore ? (
+            <form onSubmit={handleCreateStore} className="space-y-2 bg-white p-2.5 rounded-md border border-[#0B1120]/10">
+              <input
+                type="text"
+                required
+                value={newStoreName}
+                onChange={(e) => setNewStoreName(e.target.value)}
+                placeholder="Nama toko / cabang..."
+                className="w-full px-2.5 py-1.5 text-xs rounded border border-[#0B1120]/15 focus:outline-none focus:border-[#059669]"
+              />
+              <div className="flex items-center gap-1.5">
+                <select
+                  value={newStoreTier}
+                  onChange={(e) => setNewStoreTier(e.target.value as "UKM_REGULER" | "UMI")}
+                  className="flex-1 px-2 py-1.5 text-xs rounded border border-[#0B1120]/15 bg-white"
+                >
+                  <option value="UKM_REGULER">UKM (0% &le; 100rb)</option>
+                  <option value="UMI">UMi (0% &le; 500rb)</option>
+                </select>
+                <button
+                  type="submit"
+                  disabled={savingStore}
+                  className="px-2.5 py-1.5 rounded bg-[#059669] text-white text-xs font-semibold cursor-pointer disabled:opacity-60"
+                >
+                  {savingStore ? "..." : "Simpan"}
+                </button>
+              </div>
+            </form>
+          ) : (
+            <>
+              <div className="relative flex items-center bg-white border border-[#0B1120]/10 rounded-md px-3 py-2">
+                <Store className="w-4 h-4 text-[#059669] mr-2 shrink-0" />
+                <select
+                  aria-label="Pilih Profil Toko"
+                  value={activeMerchant?.slug ?? merchantSlug}
+                  onChange={(e) => onMerchantChange?.(e.target.value)}
+                  disabled={!onMerchantChange || merchants.length === 0}
+                  className="w-full bg-transparent text-sm font-medium text-[#0B1120] focus:outline-none cursor-pointer disabled:cursor-default"
+                >
+                  {merchants.length === 0 ? (
+                    <option value={merchantSlug}>Memuat toko...</option>
+                  ) : (
+                    merchants.map((m) => (
+                      <option key={m.slug} value={m.slug}>
+                        {m.name} ({m.tier === "UMI" ? "UMi" : "UKM"})
+                      </option>
+                    ))
+                  )}
+                </select>
+              </div>
+              <div className="mt-2 px-1 text-xs text-[#64748B]">
+                Tarif BI:{" "}
+                <span className="font-mono text-[#0B1120]">
+                  {activeMerchant?.tier === "UMI"
+                    ? "0% <= Rp500rb"
+                    : "0% <= Rp100rb"}
+                </span>
+              </div>
+            </>
+          )}
         </div>
 
         {/* Primary Navigation */}

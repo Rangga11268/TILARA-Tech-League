@@ -2,8 +2,8 @@ export interface DemoSession {
   ownerName: string;
   businessName: string;
   email: string;
-  merchantSlug: "kedai-kopi-dramaga" | "warung-berkah-umi";
-  tier: "UKM_REGULER" | "UMI";
+  merchantSlug: string;
+  tier: "UKM_REGULER" | "UMI" | "PENDIDIKAN" | "SPBU";
   provider: "email" | "google_demo" | "instant_demo";
   createdAt: string;
 }
