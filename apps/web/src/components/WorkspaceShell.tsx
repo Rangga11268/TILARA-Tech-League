@@ -100,7 +100,25 @@ export function WorkspaceShell({
     fetch("/api/merchants", { cache: "no-store" })
       .then((r) => r.json())
       .then((json) => {
-        if (Array.isArray(json.merchants)) setMerchants(json.merchants);
+        if (Array.isArray(json.merchants)) {
+          const list = json.merchants as MerchantListItem[];
+          setMerchants(list);
+          if (list.length > 0 && onMerchantChange) {
+            let savedSlug: string | null = null;
+            try {
+              savedSlug = window.sessionStorage.getItem("tilara_active_merchant");
+            } catch {
+              // ignore
+            }
+            const preferred =
+              list.find((m) => m.slug === savedSlug) ??
+              list.find((m) => m.slug === merchantSlug) ??
+              list[0];
+            if (preferred && preferred.slug !== merchantSlug) {
+              onMerchantChange(preferred.slug);
+            }
+          }
+        }
       })
       .catch(() => {});
   }, []);
@@ -213,7 +231,15 @@ export function WorkspaceShell({
                   <select
                     aria-label="Pilih Profil Toko"
                     value={activeMerchant?.slug ?? merchantSlug}
-                    onChange={(e) => onMerchantChange?.(e.target.value)}
+                    onChange={(e) => {
+                      const nextSlug = e.target.value;
+                      try {
+                        window.sessionStorage.setItem("tilara_active_merchant", nextSlug);
+                      } catch {
+                        // ignore
+                      }
+                      onMerchantChange?.(nextSlug);
+                    }}
                     disabled={!onMerchantChange || merchants.length === 0}
                     className="w-full bg-transparent text-xs sm:text-sm font-semibold text-[#0B1120] focus:outline-none cursor-pointer disabled:cursor-default truncate"
                   >

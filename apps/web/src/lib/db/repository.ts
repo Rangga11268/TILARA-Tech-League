@@ -8,6 +8,7 @@ import type {
 } from "../../../../../packages/shared/src";
 import { getSupabaseServerClient } from "./supabaseClient";
 import { getKedaiKopiDramagaSampleShift } from "../engine/sampleDataset";
+import { getAuthContext } from "../auth/serverAuth";
 
 export async function listMerchants(): Promise<MerchantProfile[]> {
   const supabase = getSupabaseServerClient();
@@ -21,20 +22,37 @@ export async function listMerchants(): Promise<MerchantProfile[]> {
 
 export async function getMerchantBySlug(slug = "kedai-kopi-dramaga"): Promise<MerchantProfile> {
   const supabase = getSupabaseServerClient();
-  const { data, error } = await supabase
-    .from("merchants")
-    .select("*")
-    .eq("slug", slug)
-    .maybeSingle();
+  const { user, isDemo } = await getAuthContext();
 
+  let query = supabase.from("merchants").select("*").eq("slug", slug);
+  if (user) {
+    query = query.eq("owner_user_id", user.id);
+  } else if (isDemo) {
+    query = query.eq("is_demo", true);
+  }
+
+  const { data, error } = await query.maybeSingle();
   if (error) throw new Error(`Failed to fetch merchant: ${error.message}`);
   if (data) return data as MerchantProfile;
 
-  const all = await listMerchants();
-  if (all.length === 0) {
-    throw new Error("No merchants found in Supabase. Please run initial seed.");
+  let fallbackQuery = supabase
+    .from("merchants")
+    .select("*")
+    .order("created_at", { ascending: true })
+    .limit(1);
+
+  if (user) {
+    fallbackQuery = fallbackQuery.eq("owner_user_id", user.id);
+  } else if (isDemo) {
+    fallbackQuery = fallbackQuery.eq("is_demo", true);
   }
-  return all[0];
+
+  const { data: fallbackRows, error: fbErr } = await fallbackQuery;
+  if (fbErr) throw new Error(`Failed to list merchants: ${fbErr.message}`);
+  if (!fallbackRows || fallbackRows.length === 0) {
+    throw new Error("Belum ada toko terdaftar untuk akun ini.");
+  }
+  return fallbackRows[0] as MerchantProfile;
 }
 
 export async function ensureSamplePjpLedgerForCashierCheck(merchantId: string): Promise<void> {
