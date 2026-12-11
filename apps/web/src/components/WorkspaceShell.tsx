@@ -4,15 +4,16 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import {
+  FileText,
   FileWarning,
   History,
   LayoutDashboard,
-  LogIn,
   Menu,
   Plug,
   Plus,
   ScanLine,
   Scale,
+  Settings,
   Store,
   X,
 } from "lucide-react";
@@ -37,10 +38,12 @@ const NAV_GROUPS = [
     ],
   },
   {
-    label: "Koneksi & Log",
+    label: "Koneksi & Pengaturan",
     items: [
+      { href: "/reports", label: "Laporan & Ekspor", icon: FileText },
       { href: "/integrations", label: "Integrasi POS & QRIS", icon: Plug },
       { href: "/history", label: "Riwayat & Log", icon: History },
+      { href: "/settings", label: "Pengaturan & Profil", icon: Settings },
     ],
   },
 ];
@@ -272,7 +275,7 @@ export function WorkspaceShell({
         {/* Bottom Profile Card */}
         <div className="hidden lg:block p-3.5 pt-2">
           <Link
-            href="/login"
+            href="/settings"
             className="flex items-center justify-between gap-2.5 p-2.5 rounded-xl bg-white border border-[#0B1120]/10 hover:border-[#0B1120]/20 transition-colors group"
           >
             <div className="flex items-center gap-2.5 min-w-0">
@@ -286,7 +289,7 @@ export function WorkspaceShell({
                 <div className="text-[11px] text-[#64748B] truncate">{ownerSub}</div>
               </div>
             </div>
-            <LogIn className="w-4 h-4 text-[#64748B] group-hover:text-[#059669] shrink-0" />
+            <Settings className="w-4 h-4 text-[#64748B] group-hover:text-[#059669] shrink-0" />
           </Link>
         </div>
       </aside>

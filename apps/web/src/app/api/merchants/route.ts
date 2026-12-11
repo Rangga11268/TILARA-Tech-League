@@ -99,3 +99,63 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: message }, { status: 500 });
   }
 }
+
+export async function PATCH(req: NextRequest) {
+  try {
+    const body = (await req.json()) as {
+      slug?: string;
+      name?: string;
+      city?: string;
+      tier?: "UMI" | "UKM_REGULER" | "PENDIDIKAN" | "SPBU";
+      bankName?: string;
+      bankAccountMasked?: string;
+      nmid?: string;
+    };
+
+    const slug = body.slug?.trim();
+    if (!slug) {
+      return NextResponse.json({ error: "Slug toko wajib disertakan." }, { status: 400 });
+    }
+
+    const updates: Record<string, string> = {};
+    if (body.name?.trim()) updates.name = body.name.trim().slice(0, 80);
+    if (body.city?.trim()) updates.city = body.city.trim().slice(0, 60);
+    if (
+      body.tier === "UMI" ||
+      body.tier === "UKM_REGULER" ||
+      body.tier === "PENDIDIKAN" ||
+      body.tier === "SPBU"
+    ) {
+      updates.tier = body.tier;
+    }
+    if (body.bankName?.trim()) updates.bank_name = body.bankName.trim().slice(0, 24);
+    if (body.bankAccountMasked?.trim()) {
+      updates.bank_account_masked = body.bankAccountMasked.trim().slice(0, 24);
+    }
+    if (body.nmid?.trim()) updates.nmid = body.nmid.trim().slice(0, 32);
+
+    if (Object.keys(updates).length === 0) {
+      return NextResponse.json({ error: "Tidak ada perubahan yang dikirim." }, { status: 400 });
+    }
+
+    const supabase = getSupabaseServerClient();
+    const { data, error } = await supabase
+      .from("merchants")
+      .update(updates)
+      .eq("slug", slug)
+      .select("id, slug, name, city, tier, nmid, bank_name, bank_account_masked, created_at")
+      .single();
+
+    if (error || !data) {
+      return NextResponse.json(
+        { error: error?.message || "Gagal memperbarui profil toko." },
+        { status: 500 }
+      );
+    }
+
+    return NextResponse.json({ ok: true, merchant: data });
+  } catch (err) {
+    const message = err instanceof Error ? err.message : "Gagal memperbarui toko";
+    return NextResponse.json({ error: message }, { status: 500 });
+  }
+}
