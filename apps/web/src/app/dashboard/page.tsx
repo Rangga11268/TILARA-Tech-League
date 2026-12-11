@@ -293,11 +293,15 @@ export default function DashboardPage() {
             </div>
 
             {shiftsChrono.length > 0 ? (
-              <div className="pt-2">
-                <div className="h-44 flex items-end gap-2 sm:gap-3 border-b border-[#0B1120]/8 pb-2">
+              <div className="pt-2 space-y-2">
+                <div className="relative h-44 flex items-end gap-3 border-b border-[#0B1120]/10 pb-2">
+                  {/* Subtle horizontal reference lines */}
+                  <div className="pointer-events-none absolute inset-x-0 top-4 border-t border-dashed border-[#0B1120]/8" />
+                  <div className="pointer-events-none absolute inset-x-0 top-1/2 border-t border-dashed border-[#0B1120]/8" />
+
                   {shiftsChrono.map((s, idx) => {
                     const val = chartValues[idx] ?? 0;
-                    const heightPct = Math.max(8, Math.round((val / maxChartVal) * 100));
+                    const heightPct = Math.max(10, Math.round((val / maxChartVal) * 100));
                     const barColor =
                       activeMetric === "shortfall" || activeMetric === "disputes"
                         ? val > 0
@@ -307,8 +311,13 @@ export default function DashboardPage() {
                         ? "bg-[#059669]"
                         : "bg-[#0B1120]";
                     return (
-                      <div key={s.id} className="flex-1 flex flex-col items-center gap-2 min-w-0">
-                        <div className="text-[11px] font-mono tabular-nums text-[#64748B] truncate max-w-full">
+                      <div
+                        key={s.id}
+                        className={`relative z-10 flex flex-col items-center gap-2 min-w-0 ${
+                          shiftsChrono.length <= 2 ? "w-24" : "flex-1"
+                        }`}
+                      >
+                        <div className="text-xs font-mono tabular-nums text-[#475569] whitespace-nowrap">
                           {activeMetric === "disputes"
                             ? `${val}`
                             : privateMode
@@ -317,7 +326,7 @@ export default function DashboardPage() {
                         </div>
                         <div className="w-full h-32 flex items-end justify-center">
                           <div
-                            className={`w-full max-w-[44px] rounded-t-md transition-all ${barColor}`}
+                            className={`w-11 rounded-t-md transition-all ${barColor}`}
                             style={{ height: `${heightPct}%` }}
                           />
                         </div>
@@ -325,15 +334,24 @@ export default function DashboardPage() {
                     );
                   })}
                 </div>
-                <div className="flex items-center gap-2 sm:gap-3 pt-2">
-                  {shiftsChrono.map((s) => (
-                    <div
-                      key={s.id}
-                      className="flex-1 text-center text-[11px] font-mono text-[#64748B] truncate"
-                    >
-                      {s.shift_date.slice(5)}
-                    </div>
-                  ))}
+                <div className="flex items-center justify-between gap-3 pt-1">
+                  <div className="flex items-center gap-3">
+                    {shiftsChrono.map((s) => (
+                      <div
+                        key={s.id}
+                        className={`text-center text-xs font-mono text-[#64748B] truncate ${
+                          shiftsChrono.length <= 2 ? "w-24" : "flex-1"
+                        }`}
+                      >
+                        {s.shift_date.slice(5)}
+                      </div>
+                    ))}
+                  </div>
+                  {shiftsChrono.length === 1 && (
+                    <span className="text-xs text-[#64748B] hidden sm:inline">
+                      Jalankan audit berikutnya untuk melihat tren antar-hari
+                    </span>
+                  )}
                 </div>
               </div>
             ) : (
@@ -548,13 +566,13 @@ export default function DashboardPage() {
                           <div className="font-medium text-[#0B1120]">{s.shift_label}</div>
                           <div className="text-xs font-mono text-[#64748B]">{s.shift_date}</div>
                         </td>
-                        <td className="px-5 py-3.5 text-right font-mono tabular-nums">
+                        <td className="px-5 py-3.5 text-right font-mono tabular-nums whitespace-nowrap">
                           {maskRp(s.total_pos_idr)}
                         </td>
-                        <td className="px-5 py-3.5 text-right font-mono tabular-nums text-[#B91C1C]">
+                        <td className="px-5 py-3.5 text-right font-mono tabular-nums whitespace-nowrap text-[#B91C1C]">
                           {s.total_shortfall_idr > 0 ? `-${maskRp(s.total_shortfall_idr)}` : maskRp(0)}
                         </td>
-                        <td className="px-5 py-3.5">
+                        <td className="px-5 py-3.5 whitespace-nowrap">
                           <span className="inline-flex items-center gap-2 text-xs font-medium text-[#0B1120]">
                             <span
                               className={`w-2 h-2 rounded-full shrink-0 ${
@@ -564,7 +582,7 @@ export default function DashboardPage() {
                             {s.status === "APPROVED" ? "Disetujui" : "Menunggu Persetujuan"}
                           </span>
                         </td>
-                        <td className="px-5 py-3.5 text-right">
+                        <td className="px-5 py-3.5 text-right whitespace-nowrap">
                           <a
                             href={`/api/shifts/${s.id}/report-pdf`}
                             className="inline-flex items-center gap-1.5 text-[#059669] hover:underline font-medium"

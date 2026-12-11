@@ -218,7 +218,7 @@ export function WorkspaceShell({
           })}
         </nav>
 
-        <div className="hidden lg:block p-4 border-t border-[#0B1120]/8 text-xs text-[#64748B] leading-relaxed space-y-1.5">
+        <div className="hidden lg:block p-4 pb-6 border-t border-[#0B1120]/8 text-xs text-[#64748B] leading-relaxed space-y-1.5">
           <div className="font-semibold text-[#0B1120] truncate">
             {session ? session.ownerName : "Mode Demo Tanpa Login"}
           </div>
@@ -237,14 +237,14 @@ export function WorkspaceShell({
 
       {/* Main Content Area */}
       <div className="flex-1 min-w-0 flex flex-col">
-        <header className="h-16 px-6 sm:px-8 bg-white/90 backdrop-blur border-b border-[#0B1120]/8 flex items-center justify-between gap-4 sticky top-0 z-20">
-          <div className="min-w-0">
-            <h1 className="text-lg font-semibold text-[#0B1120] truncate">{title}</h1>
+        <header className="min-h-16 py-2.5 px-5 sm:px-8 bg-white/90 backdrop-blur border-b border-[#0B1120]/8 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-20">
+          <div className="min-w-0 flex-1">
+            <h1 className="text-base sm:text-lg font-semibold text-[#0B1120] truncate">{title}</h1>
             {subtitle && (
-              <p className="text-xs sm:text-sm text-[#64748B] truncate">{subtitle}</p>
+              <p className="text-xs text-[#64748B] truncate">{subtitle}</p>
             )}
           </div>
-          {topAction && <div className="shrink-0 flex items-center gap-2.5">{topAction}</div>}
+          {topAction && <div className="shrink-0 flex flex-wrap items-center gap-2">{topAction}</div>}
         </header>
 
         <main className="flex-1 p-6 sm:p-8 max-w-[1400px] w-full mx-auto">{children}</main>

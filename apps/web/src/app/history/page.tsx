@@ -132,16 +132,16 @@ export default function HistoryPage() {
                           <div className="font-medium text-[#0B1120]">{s.shift_label}</div>
                           <div className="text-xs font-mono text-[#64748B]">{s.shift_date}</div>
                         </td>
-                        <td className="px-5 py-3.5 text-right font-mono tabular-nums">
+                        <td className="px-5 py-3.5 text-right font-mono tabular-nums whitespace-nowrap">
                           {formatRp(s.total_pos_idr)}
                         </td>
-                        <td className="px-5 py-3.5 text-right font-mono tabular-nums text-[#B91C1C]">
+                        <td className="px-5 py-3.5 text-right font-mono tabular-nums whitespace-nowrap text-[#B91C1C]">
                           {s.total_shortfall_idr > 0 ? `-${formatRp(s.total_shortfall_idr)}` : "Rp 0"}
                         </td>
-                        <td className="px-5 py-3.5 text-[#475569]">
+                        <td className="px-5 py-3.5 text-[#475569] whitespace-nowrap">
                           {s.approved_by ?? (s.status === "APPROVED" ? "Disetujui" : "Menunggu Persetujuan")}
                         </td>
-                        <td className="px-5 py-3.5 text-right">
+                        <td className="px-5 py-3.5 text-right whitespace-nowrap">
                           <a
                             href={`/api/shifts/${s.id}/report-pdf`}
                             className="inline-flex items-center gap-1.5 text-[#059669] hover:underline font-medium"
