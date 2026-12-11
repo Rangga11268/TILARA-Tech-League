@@ -1,23 +1,39 @@
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { TilaraLogo } from "@/components/TilaraLogo";
-import {
-  FaqAccordion,
-  HeroFloatingFrame,
-  LifecycleAccordion,
-  MdrImpactSimulator,
-} from "@/components/LandingInteractive";
+import { HeroFloatingFrame } from "@/components/LandingInteractive";
 import {
   Hero3DBackdropCanvas,
-  Isometric3WayStack,
   Tilt3DContainer,
-  Vault3DSculpture,
 } from "@/components/Landing3DVisuals";
-import {
-  BeforeAfterPipelineVisual,
-  MacroBiDataBento,
-} from "@/components/LandingDataVisuals";
+import { MacroBiDataBento } from "@/components/LandingDataVisuals";
 import { RevealOnScroll } from "@/components/RevealOnScroll";
+
+const BeforeAfterPipelineVisual = dynamic(
+  () => import("@/components/LandingDataVisuals").then((m) => m.BeforeAfterPipelineVisual),
+  { loading: () => <div className="h-72 rounded-xl bg-[#F4F4F2]" /> }
+);
+const Isometric3WayStack = dynamic(
+  () => import("@/components/Landing3DVisuals").then((m) => m.Isometric3WayStack),
+  { loading: () => <div className="h-64 rounded-xl bg-[#F4F4F2]" /> }
+);
+const LifecycleAccordion = dynamic(
+  () => import("@/components/LandingInteractive").then((m) => m.LifecycleAccordion),
+  { loading: () => <div className="h-80 rounded-xl bg-[#F4F4F2]" /> }
+);
+const MdrImpactSimulator = dynamic(
+  () => import("@/components/LandingInteractive").then((m) => m.MdrImpactSimulator),
+  { loading: () => <div className="h-80 rounded-xl bg-[#F4F4F2]" /> }
+);
+const Vault3DSculpture = dynamic(
+  () => import("@/components/Landing3DVisuals").then((m) => m.Vault3DSculpture),
+  { loading: () => <div className="h-72 rounded-xl bg-[#0F172A]" /> }
+);
+const FaqAccordion = dynamic(
+  () => import("@/components/LandingInteractive").then((m) => m.FaqAccordion),
+  { loading: () => <div className="h-64 rounded-xl bg-[#F4F4F2]" /> }
+);
 
 const CAPABILITY_MATRIX = [
   {

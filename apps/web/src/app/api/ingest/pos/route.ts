@@ -17,15 +17,15 @@ export async function POST(req: NextRequest) {
     const orderCode = body.orderCode?.trim();
     const amountIdr = Number(body.amountIdr);
 
-    if (!orderCode || !Number.isFinite(amountIdr) || amountIdr <= 0) {
+    if (!orderCode || orderCode.length > 64 || !Number.isFinite(amountIdr) || amountIdr <= 0 || amountIdr > 1_000_000_000) {
       return NextResponse.json(
-        { error: "Payload wajib memiliki orderCode (string) dan amountIdr (> 0)." },
+        { error: "Payload wajib memiliki orderCode (1-64 karakter) dan amountIdr (1..1.000.000.000)." },
         { status: 400 }
       );
     }
 
-    const cashierName = body.cashierName?.trim() || "Kasir POS Webhook";
-    const pjpProvider = (body.pjpProvider ?? "GOPAY").trim().toUpperCase();
+    const cashierName = (body.cashierName?.trim() || "Kasir POS Webhook").slice(0, 64);
+    const pjpProvider = (body.pjpProvider ?? "GOPAY").trim().toUpperCase().slice(0, 32);
     const occurredAt = body.occurredAt ?? new Date().toISOString();
     const amountRounded = Math.round(amountIdr);
 

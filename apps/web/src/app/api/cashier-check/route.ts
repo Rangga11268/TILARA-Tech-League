@@ -40,6 +40,20 @@ export async function POST(req: NextRequest) {
       const file = form.get("receipt");
 
       if (file instanceof File && file.size > 0) {
+        const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
+        const ALLOWED_MIME = new Set(["image/jpeg", "image/png", "image/webp"]);
+        if (file.size > MAX_IMAGE_BYTES) {
+          return NextResponse.json(
+            { error: "Ukuran foto struk maksimal 5 MB." },
+            { status: 413 }
+          );
+        }
+        if (file.type && !ALLOWED_MIME.has(file.type)) {
+          return NextResponse.json(
+            { error: "Format foto harus JPG, PNG, atau WEBP." },
+            { status: 415 }
+          );
+        }
         const buffer = Buffer.from(await file.arrayBuffer());
         const extracted = await extractReceiptFromImage({
           imageBase64: buffer.toString("base64"),

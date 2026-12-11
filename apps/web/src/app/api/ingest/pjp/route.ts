@@ -18,14 +18,14 @@ export async function POST(req: NextRequest) {
     const rrn = body.rrn?.trim();
     const gross = Number(body.grossAmountIdr);
 
-    if (!rrn || !Number.isFinite(gross) || gross <= 0) {
+    if (!rrn || rrn.length > 64 || !Number.isFinite(gross) || gross <= 0 || gross > 1_000_000_000) {
       return NextResponse.json(
-        { error: "Payload wajib memiliki rrn (string) dan grossAmountIdr (> 0)." },
+        { error: "Payload wajib memiliki rrn (1-64 karakter) dan grossAmountIdr (1..1.000.000.000)." },
         { status: 400 }
       );
     }
 
-    const provider = (body.pjpProvider ?? "GOPAY").trim().toUpperCase();
+    const provider = (body.pjpProvider ?? "GOPAY").trim().toUpperCase().slice(0, 32);
     const mdr = Number.isFinite(Number(body.mdrDeductedIdr))
       ? Math.max(0, Math.round(Number(body.mdrDeductedIdr)))
       : 0;
