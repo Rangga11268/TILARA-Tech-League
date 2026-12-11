@@ -2,21 +2,26 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import {
   FileWarning,
   History,
   LayoutDashboard,
+  LogIn,
+  Plug,
   ScanLine,
   Scale,
   Store,
 } from "lucide-react";
 import { TilaraLogo } from "./TilaraLogo";
+import { getDemoSession, type DemoSession } from "@/lib/demo-session";
 
 const NAV_ITEMS = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { href: "/cashier-check", label: "Cek Cepat Kasir", icon: ScanLine },
   { href: "/audit", label: "Audit Tutup Shift", icon: Scale },
   { href: "/disputes", label: "Pusat Sengketa", icon: FileWarning },
+  { href: "/integrations", label: "Integrasi POS & QRIS", icon: Plug },
   { href: "/history", label: "Riwayat & Log", icon: History },
 ];
 
@@ -43,6 +48,12 @@ export function WorkspaceShell({
   children,
 }: WorkspaceShellProps) {
   const pathname = usePathname();
+  const [session, setSession] = useState<DemoSession | null>(null);
+
+  useEffect(() => {
+    setSession(getDemoSession());
+  }, []);
+
   const activeMerchant =
     DEMO_MERCHANTS.find((m) => m.slug === merchantSlug) ?? DEMO_MERCHANTS[0];
 
@@ -119,12 +130,20 @@ export function WorkspaceShell({
           })}
         </nav>
 
-        <div className="hidden lg:block p-4 border-t border-[#0B1120]/8 text-xs text-[#64748B] leading-relaxed">
-          <div className="font-semibold text-[#0B1120]">Tim makan kripik asik</div>
-          <div>Penjaga QRIS 2 Lapis</div>
-          <div className="mt-1 text-[11px] font-mono text-[#059669]">
-            Akses Demo Tanpa Login
+        <div className="hidden lg:block p-4 border-t border-[#0B1120]/8 text-xs text-[#64748B] leading-relaxed space-y-1.5">
+          <div className="font-semibold text-[#0B1120] truncate">
+            {session ? session.ownerName : "Mode Demo Tanpa Login"}
           </div>
+          <div className="truncate">
+            {session ? session.email : "Tim makan kripik asik"}
+          </div>
+          <Link
+            href="/login"
+            className="inline-flex items-center gap-1.5 text-[11px] font-mono text-[#059669] hover:underline pt-0.5"
+          >
+            <LogIn className="w-3.5 h-3.5" />
+            {session ? "Ganti Akun / Login" : "Masuk / Daftar Akun"}
+          </Link>
         </div>
       </aside>
 

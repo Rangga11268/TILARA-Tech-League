@@ -100,10 +100,10 @@ export default function LandingPage() {
 
           <div className="flex items-center gap-2.5">
             <Link
-              href="/cashier-check"
+              href="/login"
               className="hidden sm:inline-flex min-h-[44px] sm:h-10 px-4 rounded-md border border-white/15 hover:bg-white/10 text-white text-sm font-medium items-center transition"
             >
-              Cek Kasir
+              Masuk
             </Link>
             <Link
               href="/dashboard"
