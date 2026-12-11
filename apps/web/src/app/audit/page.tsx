@@ -250,17 +250,17 @@ export default function AuditShiftPage() {
                     -{formatRp(shift.total_shortfall_idr)}
                   </div>
                 </div>
-                <div className="bg-white border border-[#0B1120]/8 rounded-lg p-3.5">
-                  <div className="text-[11px] text-[#64748B]">Status Shift</div>
-                  <div className="text-xs font-mono font-semibold text-[#0B1120] mt-1.5">
-                    {shift.status}
+                <div className="bg-white border border-[#0B1120]/10 rounded-xl p-4">
+                  <div className="text-xs text-[#64748B]">Status Shift</div>
+                  <div className="text-sm font-semibold text-[#0B1120] mt-1.5">
+                    {shift.status === "APPROVED" ? "Disetujui" : "Menunggu Persetujuan"}
                   </div>
                 </div>
               </div>
 
               {/* AI Executive Brief */}
               {shift.ai_executive_summary && (
-                <div className="bg-[#F0FDFA] border border-[#99F6E4] rounded-lg p-4 text-xs text-[#115E59] leading-relaxed">
+                <div className="bg-[#F0FDFA] border border-[#99F6E4] rounded-xl p-5 text-sm text-[#115E59] leading-relaxed">
                   <div className="font-semibold text-[#0F766E] mb-1">
                     Ringkasan Eksekutif Agen (Gemini 2.5 Flash)
                   </div>
@@ -269,10 +269,10 @@ export default function AuditShiftPage() {
               )}
 
               {/* 3-Way Reconciliation Table */}
-              <section className="bg-white border border-[#0B1120]/8 rounded-lg overflow-hidden">
-                <div className="px-4 py-3 border-b border-[#0B1120]/8 flex flex-wrap items-center justify-between gap-2">
+              <section className="bg-white border border-[#0B1120]/10 rounded-xl overflow-hidden">
+                <div className="px-5 py-4 border-b border-[#0B1120]/8 flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <h3 className="text-sm font-semibold">
+                    <h3 className="text-base font-semibold">
                       Tabel Rekonsiliasi 3 Arah (Klik Baris untuk Audit Drawer)
                     </h3>
                   </div>
@@ -288,10 +288,10 @@ export default function AuditShiftPage() {
                         key={t.id}
                         type="button"
                         onClick={() => setFilter(t.id)}
-                        className={`h-7 px-2.5 rounded text-[11px] font-medium cursor-pointer ${
+                        className={`px-3 py-1 rounded-md text-xs font-medium cursor-pointer ${
                           filter === t.id
                             ? "bg-[#0B1120] text-white"
-                            : "border border-[#0B1120]/12 text-[#475569] hover:bg-[#F4F4F2]"
+                            : "bg-[#F4F4F2] text-[#475569] hover:text-[#0B1120]"
                         }`}
                       >
                         {t.label}
@@ -301,7 +301,7 @@ export default function AuditShiftPage() {
                 </div>
 
                 <div className="overflow-x-auto">
-                  <table className="w-full text-left text-xs">
+                  <table className="w-full text-left text-sm">
                     <thead className="bg-[#FCFCFA] text-[#64748B] border-b border-[#0B1120]/8">
                       <tr>
                         <th className="px-4 py-2.5 font-medium">Order POS</th>
@@ -329,8 +329,8 @@ export default function AuditShiftPage() {
                             </td>
                             <td className="px-4 py-3">
                               <div className="font-medium">{row.pjp_provider}</div>
-                              <div className="text-[11px] font-mono text-[#64748B]">
-                                {row.rrn ?? "NO-RRN"}
+                              <div className="text-xs font-mono text-[#64748B]">
+                                {row.rrn ?? "Tanpa RRN"}
                               </div>
                             </td>
                             <td

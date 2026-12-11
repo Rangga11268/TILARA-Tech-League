@@ -34,6 +34,7 @@ export default function CashierCheckPage() {
   const [checking, setChecking] = useState(false);
   const [latestResult, setLatestResult] = useState<CashierCheckRecord | null>(null);
   const [history, setHistory] = useState<CashierCheckRecord[]>([]);
+  const [historyFilter, setHistoryFilter] = useState<"ALL" | "VALID" | "FLAGGED">("ALL");
   const [error, setError] = useState<string | null>(null);
 
   const loadHistory = useCallback(async (slug: string) => {
@@ -143,6 +144,14 @@ export default function CashierCheckPage() {
     }
   }
 
+  const validCount = history.filter((c) => c.verdict === "VALID_MATCHED").length;
+  const flaggedCount = history.length - validCount;
+  const filteredHistory = history.filter((c) => {
+    if (historyFilter === "VALID") return c.verdict === "VALID_MATCHED";
+    if (historyFilter === "FLAGGED") return c.verdict !== "VALID_MATCHED";
+    return true;
+  });
+
   return (
     <WorkspaceShell
       title="Lapis 1: Cek Cepat Struk di Depan Kasir"
@@ -150,9 +159,35 @@ export default function CashierCheckPage() {
       merchantSlug={merchantSlug}
       onMerchantChange={setMerchantSlug}
     >
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* LEFT 5 cols: Upload Photo / Manual RRN + Quick Scenarios */}
-        <section className="lg:col-span-5 bg-white border border-[#0B1120]/8 rounded-lg p-5 space-y-5">
+      <div className="space-y-6">
+        {/* 3-Card Summary Strip */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div className="bg-white border border-[#0B1120]/10 rounded-xl p-5">
+            <div className="text-sm text-[#64748B]">Total Pengecekan Kasir</div>
+            <div className="text-2xl sm:text-[28px] font-semibold font-mono tabular-nums mt-2 text-[#0B1120]">
+              {history.length} Struk
+            </div>
+            <div className="text-xs text-[#64748B] mt-2">Tercatat di ledger Lapis 1</div>
+          </div>
+          <div className="bg-white border border-[#0B1120]/10 rounded-xl p-5">
+            <div className="text-sm text-[#64748B]">Cocok &amp; Lunas</div>
+            <div className="text-2xl sm:text-[28px] font-semibold font-mono tabular-nums mt-2 text-[#059669]">
+              {validCount} Struk
+            </div>
+            <div className="text-xs text-[#64748B] mt-2">RRN terverifikasi di PJP</div>
+          </div>
+          <div className="bg-white border border-[#0B1120]/10 rounded-xl p-5">
+            <div className="text-sm text-[#64748B]">Dicurigai / Tidak Cocok</div>
+            <div className="text-2xl sm:text-[28px] font-semibold font-mono tabular-nums mt-2 text-[#B91C1C]">
+              {flaggedCount} Kasus
+            </div>
+            <div className="text-xs text-[#64748B] mt-2">Indikasi struk palsu / quishing</div>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          {/* LEFT 5 cols: Upload Photo / Manual RRN + Quick Scenarios */}
+          <section className="lg:col-span-5 bg-white border border-[#0B1120]/10 rounded-xl p-6 space-y-5">
           <div>
             <h2 className="text-sm font-semibold">Unggah Foto Bukti Bayar atau Cek RRN</h2>
             <p className="text-xs text-[#64748B] mt-0.5 leading-relaxed">
@@ -438,35 +473,57 @@ export default function CashierCheckPage() {
           )}
 
           {/* Recent Cashier Checks Table */}
-          <div className="bg-white border border-[#0B1120]/8 rounded-lg overflow-hidden">
-            <div className="px-5 py-3.5 border-b border-[#0B1120]/8">
-              <h3 className="text-sm font-semibold">Riwayat Pengecekan Kasir (Supabase)</h3>
+          <div className="bg-white border border-[#0B1120]/10 rounded-xl overflow-hidden">
+            <div className="px-6 py-4 border-b border-[#0B1120]/8 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <h3 className="text-base font-semibold">Riwayat Pengecekan Kasir</h3>
+              <div className="flex items-center gap-1.5">
+                {(
+                  [
+                    ["ALL", "Semua"],
+                    ["VALID", "Cocok"],
+                    ["FLAGGED", "Bermasalah"],
+                  ] as const
+                ).map(([key, label]) => (
+                  <button
+                    key={key}
+                    type="button"
+                    onClick={() => setHistoryFilter(key)}
+                    className={`px-2.5 py-1 rounded-md text-xs font-medium transition cursor-pointer ${
+                      historyFilter === key
+                        ? "bg-[#0B1120] text-white"
+                        : "bg-[#F4F4F2] text-[#475569] hover:text-[#0B1120]"
+                    }`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
             </div>
-            {history.length > 0 ? (
+            {filteredHistory.length > 0 ? (
               <div className="overflow-x-auto">
-                <table className="w-full text-left text-xs">
-                  <thead className="bg-[#FCFCFA] text-[#64748B] border-b border-[#0B1120]/8">
+                <table className="w-full text-left text-sm">
+                  <thead className="bg-[#FCFCFA] text-[#64748B] border-b border-[#0B1120]/8 text-xs uppercase tracking-wider">
                     <tr>
-                      <th className="px-4 py-2.5 font-medium">Kasir</th>
-                      <th className="px-4 py-2.5 font-medium">RRN &amp; PJP</th>
-                      <th className="px-4 py-2.5 font-medium text-right">Nominal</th>
-                      <th className="px-4 py-2.5 font-medium">Hasil</th>
+                      <th className="px-5 py-3 font-medium">Kasir</th>
+                      <th className="px-5 py-3 font-medium">RRN &amp; PJP</th>
+                      <th className="px-5 py-3 font-medium text-right">Nominal</th>
+                      <th className="px-5 py-3 font-medium">Hasil</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[#0B1120]/8">
-                    {history.slice(0, 10).map((c) => (
-                      <tr key={c.id}>
-                        <td className="px-4 py-2.5 font-medium">{c.cashier_name}</td>
-                        <td className="px-4 py-2.5 font-mono text-[11px]">
+                    {filteredHistory.slice(0, 10).map((c) => (
+                      <tr key={c.id} className="hover:bg-[#FCFCFA]">
+                        <td className="px-5 py-3 font-medium">{c.cashier_name}</td>
+                        <td className="px-5 py-3 font-mono text-xs">
                           {c.extracted_rrn ?? "Tanpa RRN"}{" "}
                           <span className="text-[#64748B]">({c.extracted_pjp ?? "-"})</span>
                         </td>
-                        <td className="px-4 py-2.5 text-right font-mono tabular-nums">
+                        <td className="px-5 py-3 text-right font-mono tabular-nums">
                           {formatRp(c.extracted_amount_idr)}
                         </td>
-                        <td className="px-4 py-2.5">
+                        <td className="px-5 py-3">
                           <span
-                            className={`px-2 py-0.5 rounded text-[11px] font-semibold ${
+                            className={`px-2.5 py-0.5 rounded text-xs font-semibold ${
                               c.verdict === "VALID_MATCHED"
                                 ? "bg-[#ECFDF5] text-[#065F46]"
                                 : "bg-[#FEF2F2] text-[#991B1B]"
@@ -481,12 +538,13 @@ export default function CashierCheckPage() {
                 </table>
               </div>
             ) : (
-              <div className="p-6 text-center text-xs text-[#64748B]">
-                Belum ada riwayat pengecekan kasir.
+              <div className="p-6 text-center text-sm text-[#64748B]">
+                Belum ada riwayat pengecekan kasir pada filter ini.
               </div>
             )}
           </div>
         </section>
+      </div>
       </div>
     </WorkspaceShell>
   );

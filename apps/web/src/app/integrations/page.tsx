@@ -19,8 +19,10 @@ export default function IntegrationsPage() {
   const [rrn, setRrn] = useState("701122334455");
   const [amountIdr, setAmountIdr] = useState("75000");
   const [sending, setSending] = useState(false);
+  const [webhookStatus, setWebhookStatus] = useState<number | null>(null);
   const [webhookLog, setWebhookLog] = useState<string | null>(null);
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const [copiedCurl, setCopiedCurl] = useState(false);
 
   const forwardEmail = `audit+${merchantSlug}@tilara.id`;
 
@@ -52,9 +54,11 @@ export default function IntegrationsPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
+      setWebhookStatus(res.status);
       const json = await res.json();
       setWebhookLog(JSON.stringify(json, null, 2));
     } catch (err) {
+      setWebhookStatus(500);
       setWebhookLog(
         JSON.stringify(
           { ok: false, error: err instanceof Error ? err.message : "Request gagal" },
@@ -290,12 +294,42 @@ export default function IntegrationsPage() {
               <Send className="w-4 h-4 text-[#059669]" />
               Simulasi Webhook POS (/api/ingest/pos)
             </button>
+            <button
+              type="button"
+              onClick={() => {
+                if (typeof navigator !== "undefined" && navigator.clipboard) {
+                  navigator.clipboard.writeText(
+                    `curl -X POST http://localhost:3000/api/ingest/pjp -H "Content-Type: application/json" -d '{"merchantSlug":"${merchantSlug}","rrn":"${rrn}","pjpProvider":"${pjpProvider}","grossAmountIdr":${Number(amountIdr) || 75000}}'`
+                  );
+                  setCopiedCurl(true);
+                  setTimeout(() => setCopiedCurl(false), 1800);
+                }
+              }}
+              className="min-h-[44px] px-4 rounded-lg border border-[#0B1120]/15 bg-[#FCFCFA] hover:bg-[#F4F4F2] text-[#475569] text-sm font-medium inline-flex items-center gap-2 cursor-pointer transition"
+            >
+              <Copy className="w-4 h-4" />
+              {copiedCurl ? "cURL Tersalin" : "Salin cURL"}
+            </button>
           </div>
 
           {webhookLog && (
-            <pre className="p-4 rounded-lg bg-[#070B14] text-[#00D492] text-xs font-mono overflow-x-auto leading-relaxed">
-              {webhookLog}
-            </pre>
+            <div className="space-y-2">
+              <div className="flex items-center gap-2 text-xs font-mono">
+                <span
+                  className={`px-2 py-0.5 rounded font-semibold ${
+                    webhookStatus && webhookStatus < 300
+                      ? "bg-[#ECFDF5] text-[#065F46]"
+                      : "bg-[#FEF2F2] text-[#991B1B]"
+                  }`}
+                >
+                  HTTP {webhookStatus ?? 200}
+                </span>
+                <span className="text-[#64748B]">Respons JSON langsung dari PostgreSQL</span>
+              </div>
+              <pre className="p-4 rounded-lg bg-[#070B14] text-[#00D492] text-xs font-mono overflow-x-auto leading-relaxed">
+                {webhookLog}
+              </pre>
+            </div>
           )}
         </section>
       </div>
