@@ -87,7 +87,7 @@ export function HeroFloatingFrame() {
               key={t.id}
               type="button"
               onClick={() => setTab(t.id)}
-              className={`min-h-[44px] sm:min-h-0 px-3 py-1.5 rounded text-xs font-medium transition cursor-pointer ${
+              className={`min-h-[44px] sm:min-h-0 px-3 py-1.5 rounded text-xs font-medium tilara-press cursor-pointer ${
                 tab === t.id
                   ? "bg-[#0B1120] text-white"
                   : "text-[#475569] hover:text-[#0B1120]"
@@ -99,7 +99,8 @@ export function HeroFloatingFrame() {
         </div>
       </div>
 
-      {tab === "audit" && (
+      <div key={tab} className="tilara-panel-enter">
+        {tab === "audit" && (
         <>
           <div className="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#0B1120]/8 border-b border-[#0B1120]/8">
             <div className="p-4">
@@ -252,6 +253,7 @@ export function HeroFloatingFrame() {
           </div>
         </div>
       )}
+      </div>
     </div>
   );
 }
@@ -327,24 +329,33 @@ export function LifecycleAccordion() {
                   {stage.tag}
                 </span>
               </button>
-              {isOpen && (
-                <div className="mt-3 space-y-2.5 text-sm text-[#475569] leading-relaxed pr-4">
-                  <p>{stage.desc}</p>
-                  <Link
-                    href={stage.href}
-                    className="inline-flex items-center min-h-[44px] sm:min-h-0 font-semibold text-[#059669] hover:underline"
-                  >
-                    Buka Modul Ini
-                  </Link>
+              <div
+                className={`grid transition-[grid-template-rows,opacity] duration-250 ease-[cubic-bezier(0.23,1,0.32,1)] ${
+                  isOpen ? "grid-rows-[1fr] opacity-100 mt-3" : "grid-rows-[0fr] opacity-0"
+                }`}
+              >
+                <div className="overflow-hidden">
+                  <div className="space-y-2.5 text-sm text-[#475569] leading-relaxed pr-4">
+                    <p>{stage.desc}</p>
+                    <Link
+                      href={stage.href}
+                      className="inline-flex items-center min-h-[44px] sm:min-h-0 font-semibold text-[#059669] hover:underline"
+                    >
+                      Buka Modul Ini
+                    </Link>
+                  </div>
                 </div>
-              )}
+              </div>
             </div>
           );
         })}
       </div>
 
       {/* Synchronized Visual Stage Card */}
-      <div className="lg:col-span-6 bg-white border border-[#0B1120]/10 rounded-xl p-6 shadow-sm space-y-5">
+      <div
+        key={current.id}
+        className="lg:col-span-6 bg-white border border-[#0B1120]/10 rounded-xl p-6 shadow-sm space-y-5 tilara-panel-enter"
+      >
         <div className="flex items-center justify-between border-b border-[#0B1120]/8 pb-4">
           <div className="flex items-center gap-2.5">
             {current.id === 1 && <ScanLine className="w-5 h-5 text-[#059669]" />}
@@ -550,16 +561,22 @@ export function FaqAccordion() {
             >
               <span className="text-base font-semibold text-[#0B1120]">{item.q}</span>
               <ChevronDown
-                className={`w-4 h-4 text-[#64748B] shrink-0 transition-transform ${
+                className={`w-4 h-4 text-[#64748B] shrink-0 transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] ${
                   open ? "rotate-180" : ""
                 }`}
               />
             </button>
-            {open && (
-              <p className="mt-3 text-sm text-[#475569] leading-relaxed pr-6">
-                {item.a}
-              </p>
-            )}
+            <div
+              className={`grid transition-[grid-template-rows,opacity] duration-250 ease-[cubic-bezier(0.23,1,0.32,1)] ${
+                open ? "grid-rows-[1fr] opacity-100 mt-3" : "grid-rows-[0fr] opacity-0"
+              }`}
+            >
+              <div className="overflow-hidden">
+                <p className="text-sm text-[#475569] leading-relaxed pr-6">
+                  {item.a}
+                </p>
+              </div>
+            </div>
           </div>
         );
       })}

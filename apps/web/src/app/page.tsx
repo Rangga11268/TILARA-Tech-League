@@ -17,6 +17,7 @@ import {
   BeforeAfterPipelineVisual,
   MacroBiDataBento,
 } from "@/components/LandingDataVisuals";
+import { RevealOnScroll } from "@/components/RevealOnScroll";
 
 const CAPABILITY_MATRIX = [
   {
@@ -115,28 +116,37 @@ export default function LandingPage() {
         </header>
 
         <div className="relative z-10 max-w-5xl mx-auto px-6 pt-10 sm:pt-14 pb-10 sm:pb-12 text-center">
-          <h1 className="font-serif text-4xl sm:text-7xl leading-[1.05] tracking-[-0.02em] text-white">
+          <h1
+            style={{ "--stagger": "0ms" } as React.CSSProperties}
+            className="font-serif text-4xl sm:text-7xl leading-[1.05] tracking-[-0.02em] text-white tilara-enter"
+          >
             Jaga setiap rupiah QRIS,{" "}
             <span className="italic text-white/85">
               dari depan kasir sampai cair di rekening.
             </span>
           </h1>
-          <p className="mt-5 sm:mt-6 text-base sm:text-lg text-white/80 max-w-3xl mx-auto leading-relaxed">
+          <p
+            style={{ "--stagger": "70ms" } as React.CSSProperties}
+            className="mt-5 sm:mt-6 text-base sm:text-lg text-white/80 max-w-3xl mx-auto leading-relaxed tilara-enter"
+          >
             QRIS Soundbox hanya membacakan suara uang masuk. TILARA QRIS memverifikasi
             kode RRN struk pembeli dalam 2 detik sebelum barang diserahkan, lalu mengaudit
             3 arah (POS &harr; Multi-PJP &harr; Mutasi Bank) sesuai tarif MDR Bank Indonesia 2026.
           </p>
 
-          <div className="mt-7 sm:mt-8 flex flex-wrap items-center justify-center gap-3.5">
+          <div
+            style={{ "--stagger": "140ms" } as React.CSSProperties}
+            className="mt-7 sm:mt-8 flex flex-wrap items-center justify-center gap-3.5 tilara-enter"
+          >
             <Link
               href="/audit"
-              className="min-h-[44px] h-12 px-7 rounded-md bg-[#00D492] hover:bg-[#05C285] text-[#06211B] text-sm font-semibold inline-flex items-center gap-2 transition"
+              className="min-h-[44px] h-12 px-7 rounded-md bg-[#00D492] hover:bg-[#05C285] text-[#06211B] text-sm font-semibold inline-flex items-center gap-2 tilara-press tilara-hover-lift"
             >
               Coba Audit 3 Arah Sekarang <ArrowRight className="w-4 h-4" />
             </Link>
             <Link
               href="/cashier-check"
-              className="min-h-[44px] h-12 px-7 rounded-md border border-white/20 bg-white/5 hover:bg-white/10 text-white text-sm font-medium inline-flex items-center transition"
+              className="min-h-[44px] h-12 px-7 rounded-md border border-white/20 bg-white/5 hover:bg-white/10 text-white text-sm font-medium inline-flex items-center tilara-press"
             >
               Uji Lapis 1: Cek Struk Kasir
             </Link>
@@ -144,7 +154,10 @@ export default function LandingPage() {
         </div>
 
         {/* Interactive Tabbed Floating Window with 3D Mouse Tilt */}
-        <div className="relative z-10 max-w-6xl mx-auto px-6 pb-20">
+        <div
+          style={{ "--stagger": "210ms" } as React.CSSProperties}
+          className="relative z-10 max-w-6xl mx-auto px-6 pb-20 tilara-enter"
+        >
           <Tilt3DContainer>
             <HeroFloatingFrame />
           </Tilt3DContainer>
@@ -156,12 +169,14 @@ export default function LandingPage() {
 
       {/* ==================== 4. INTERACTIVE BEFORE VS AFTER PIPELINE ==================== */}
       <section id="perbandingan" className="max-w-7xl mx-auto px-6 py-12 sm:py-20">
-        <BeforeAfterPipelineVisual />
+        <RevealOnScroll>
+          <BeforeAfterPipelineVisual />
+        </RevealOnScroll>
       </section>
 
       {/* ==================== 5. INTERACTIVE 3D ISOMETRIC STACK & 4-STAGE LIFECYCLE ==================== */}
       <section id="alur-4-tahap" className="border-y border-[#0B1120]/8 bg-white">
-        <div className="max-w-7xl mx-auto px-6 py-12 sm:py-20 space-y-10 sm:space-y-14">
+        <RevealOnScroll className="max-w-7xl mx-auto px-6 py-12 sm:py-20 space-y-10 sm:space-y-14">
           <Isometric3WayStack />
 
           <div className="max-w-3xl pt-2">
@@ -171,12 +186,14 @@ export default function LandingPage() {
           </div>
 
           <LifecycleAccordion />
-        </div>
+        </RevealOnScroll>
       </section>
 
       {/* ==================== 6. INTERACTIVE MID-PAGE BI MDR SIMULATOR ==================== */}
       <section id="simulasi-mdr" className="max-w-7xl mx-auto px-6 py-12 sm:py-20">
-        <MdrImpactSimulator />
+        <RevealOnScroll>
+          <MdrImpactSimulator />
+        </RevealOnScroll>
       </section>
 
       {/* ==================== 7. DARK ARCHITECTURE & 3D VAULT SHOWCASE ==================== */}
@@ -246,7 +263,7 @@ export default function LandingPage() {
 
       {/* ==================== 9. FAQ ACCORDION + DUAL CONVERSION BAND ==================== */}
       <section id="faq" className="border-t border-[#0B1120]/8 bg-white">
-        <div className="max-w-4xl mx-auto px-6 py-12 sm:py-20 space-y-8">
+        <RevealOnScroll className="max-w-4xl mx-auto px-6 py-12 sm:py-20 space-y-8">
           <div className="text-center space-y-2">
             <h2 className="font-serif text-3xl sm:text-5xl text-[#0B1120]">
               Pertanyaan yang paling sering diajukan pemilik usaha.
@@ -254,7 +271,7 @@ export default function LandingPage() {
           </div>
 
           <FaqAccordion />
-        </div>
+        </RevealOnScroll>
       </section>
 
       {/* ==================== ARCHITECTURAL SAAS MEGA-FOOTER ==================== */}
