@@ -466,22 +466,22 @@ export default function CashierCheckPage() {
                 </div>
               )}
 
-              <div className="grid grid-cols-3 gap-3 bg-white/80 rounded-lg p-3 border border-black/5 text-xs">
-                <div>
-                  <div className="text-[10px] text-[#64748B]">RRN Terbaca</div>
-                  <div className="font-mono font-semibold mt-0.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-white/90 rounded-lg p-3.5 border border-black/5 text-xs">
+                <div className="sm:col-span-2 min-w-0 pb-2 border-b border-black/5">
+                  <div className="text-[11px] text-[#64748B]">RRN / ID Transaksi Terbaca</div>
+                  <div className="font-mono font-semibold mt-0.5 break-all text-[#0B1120]">
                     {latestResult.extracted_rrn ?? "TIDAK ADA"}
                   </div>
                 </div>
-                <div>
-                  <div className="text-[10px] text-[#64748B]">Nominal di Struk</div>
-                  <div className="font-mono font-semibold tabular-nums mt-0.5">
+                <div className="min-w-0">
+                  <div className="text-[11px] text-[#64748B]">Nominal di Struk</div>
+                  <div className="font-mono font-semibold tabular-nums mt-0.5 text-sm text-[#0B1120]">
                     {formatRp(latestResult.extracted_amount_idr)}
                   </div>
                 </div>
-                <div>
-                  <div className="text-[10px] text-[#64748B]">Masuk di Ledger PJP</div>
-                  <div className="font-mono font-semibold tabular-nums mt-0.5">
+                <div className="min-w-0">
+                  <div className="text-[11px] text-[#64748B]">Masuk di Ledger PJP</div>
+                  <div className="font-mono font-semibold tabular-nums mt-0.5 text-sm text-[#0B1120]">
                     {formatRp(latestResult.matched_pjp_amount_idr)}
                   </div>
                 </div>
@@ -544,15 +544,15 @@ export default function CashierCheckPage() {
                   <tbody className="divide-y divide-[#0B1120]/8">
                     {filteredHistory.slice(0, 10).map((c) => (
                       <tr key={c.id} className="hover:bg-[#FCFCFA]">
-                        <td className="px-5 py-3 font-medium">{c.cashier_name}</td>
-                        <td className="px-5 py-3 font-mono text-xs">
+                        <td className="px-5 py-3 font-medium whitespace-nowrap">{c.cashier_name}</td>
+                        <td className="px-5 py-3 font-mono text-xs max-w-[230px] break-all">
                           {c.extracted_rrn ?? "Tanpa RRN"}{" "}
-                          <span className="text-[#64748B]">({c.extracted_pjp ?? "-"})</span>
+                          <span className="text-[#64748B] whitespace-nowrap">({c.extracted_pjp ?? "-"})</span>
                         </td>
-                        <td className="px-5 py-3 text-right font-mono tabular-nums">
+                        <td className="px-5 py-3 text-right font-mono tabular-nums whitespace-nowrap">
                           {formatRp(c.extracted_amount_idr)}
                         </td>
-                        <td className="px-5 py-3">
+                        <td className="px-5 py-3 whitespace-nowrap">
                           <span className="inline-flex items-center gap-2 text-xs font-medium text-[#0B1120]">
                             <span
                               className={`w-2 h-2 rounded-full shrink-0 ${
