@@ -262,7 +262,7 @@ export default function AuditShiftPage() {
               {shift.ai_executive_summary && (
                 <div className="bg-[#F0FDFA] border border-[#99F6E4] rounded-xl p-5 text-sm text-[#115E59] leading-relaxed">
                   <div className="font-semibold text-[#0F766E] mb-1">
-                    Ringkasan Eksekutif Agen (Gemini 2.5 Flash)
+                    Ringkasan Eksekutif Agen (Gemini AI)
                   </div>
                   {shift.ai_executive_summary}
                 </div>

@@ -41,7 +41,7 @@ export async function extractReceiptFromImage(params: {
   try {
     const ai = new GoogleGenAI({ apiKey });
     const response = await ai.models.generateContent({
-      model: "gemini-2.5-flash",
+      model: "gemini-3.5-flash-lite",
       config: {
         responseMimeType: "application/json",
         temperature: 0.1,
@@ -113,7 +113,7 @@ Kembalikan HANYA objek JSON valid dengan kunci persis berikut:
       time: null,
       confidence: 0.2,
       visual_warnings: [
-        "Gambar tidak dapat diekstrak secara penuh oleh Gemini Vision. Pastikan foto tajam dan nomor referensi terlihat jelas.",
+        `Gagal memproses gambar lewat Gemini Vision (${errMsg.slice(0, 80)}). Pastikan foto tajam dan nomor referensi terlihat.`,
       ],
     };
   }

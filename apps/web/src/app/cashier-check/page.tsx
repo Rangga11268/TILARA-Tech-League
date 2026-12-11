@@ -200,7 +200,7 @@ export default function CashierCheckPage() {
           <div>
             <h2 className="text-sm font-semibold">Unggah Foto Bukti Bayar atau Cek RRN</h2>
             <p className="text-xs text-[#64748B] mt-0.5 leading-relaxed">
-              Gemini 2.5 Flash Vision membaca kode RRN &amp; nominal dari foto HP pembeli, lalu
+              Gemini Vision membaca kode RRN &amp; nominal dari foto HP pembeli, lalu
               mencocokkannya langsung ke tabel <code>pjp_settlements</code> di Supabase.
             </p>
           </div>

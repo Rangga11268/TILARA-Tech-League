@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import {
   FileText,
   FileWarning,
+  HelpCircle,
   History,
   LayoutDashboard,
   Menu,
@@ -80,6 +81,7 @@ export function WorkspaceShell({
   const [newStoreTier, setNewStoreTier] = useState<"UKM_REGULER" | "UMI">("UKM_REGULER");
   const [savingStore, setSavingStore] = useState(false);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [guideModalOpen, setGuideModalOpen] = useState(false);
 
   useEffect(() => {
     setSession(getDemoSession());
@@ -303,8 +305,78 @@ export function WorkspaceShell({
               <p className="text-xs text-[#64748B] truncate">{subtitle}</p>
             )}
           </div>
-          {topAction && <div className="shrink-0 flex flex-wrap items-center gap-2">{topAction}</div>}
+          <div className="shrink-0 flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setGuideModalOpen(true)}
+              className="min-h-[40px] h-10 px-3 rounded-md border border-[#0B1120]/12 bg-white hover:bg-[#F4F4F2] text-sm font-medium text-[#475569] hover:text-[#0B1120] inline-flex items-center gap-1.5 cursor-pointer"
+            >
+              <HelpCircle className="w-4 h-4 text-[#059669]" />
+              <span className="hidden sm:inline">Panduan</span>
+            </button>
+            {topAction}
+          </div>
         </header>
+
+        {guideModalOpen && (
+          <div className="fixed inset-0 z-50 bg-[#0B1120]/40 flex items-center justify-center p-4">
+            <div className="bg-white border border-[#0B1120]/10 rounded-2xl max-w-lg w-full p-6 space-y-5 shadow-xl">
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <h2 className="text-lg font-semibold text-[#0B1120]">
+                    Panduan Penggunaan TILARA QRIS
+                  </h2>
+                  <p className="text-xs text-[#64748B] mt-0.5">
+                    Alur 4 langkah untuk menjaga transaksi QRIS toko Anda
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setGuideModalOpen(false)}
+                  aria-label="Tutup panduan"
+                  className="p-1.5 rounded-md text-[#64748B] hover:text-[#0B1120] cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              <div className="space-y-3 text-sm">
+                {[
+                  {
+                    title: "1. Siapkan atau Sambungkan Data",
+                    desc: "Kirim transaksi via Webhook POS/PJP di menu Integrasi, atau gunakan CSV saat tutup shift.",
+                    href: "/integrations",
+                  },
+                  {
+                    title: "2. Cek Struk di Depan Kasir (Lapis 1)",
+                    desc: "Unggah foto bukti bayar HP pembeli untuk cek RRN ke ledger PJP sebelum barang diserahkan.",
+                    href: "/cashier-check",
+                  },
+                  {
+                    title: "3. Jalankan Audit 3 Arah (Lapis 2)",
+                    desc: "Cocokkan CSV POS, Multi-PJP, dan Mutasi Bank sesuai tarif MDR BI 2026 lalu klik Setujui.",
+                    href: "/audit",
+                  },
+                  {
+                    title: "4. Unduh Laporan & Surat Komplain",
+                    desc: "Ambil PDF Laporan Shift atau Surat Sengketa RRN siap kirim ke CS PJP lewat WhatsApp/Email.",
+                    href: "/reports",
+                  },
+                ].map((step) => (
+                  <Link
+                    key={step.title}
+                    href={step.href}
+                    onClick={() => setGuideModalOpen(false)}
+                    className="block p-3.5 rounded-lg border border-[#0B1120]/10 bg-[#FCFCFA] hover:bg-[#F4F4F2] transition"
+                  >
+                    <div className="font-semibold text-[#0B1120]">{step.title}</div>
+                    <p className="text-xs text-[#64748B] mt-1 leading-relaxed">{step.desc}</p>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
 
         <main className="flex-1 p-5 sm:p-8 max-w-[1400px] w-full mx-auto">{children}</main>
       </div>

@@ -14,6 +14,7 @@ import {
   RefreshCw,
   ScanLine,
   Scale,
+  X,
 } from "lucide-react";
 import type {
   AuditLogRecord,
@@ -61,6 +62,24 @@ export default function DashboardPage() {
   const [activeMetric, setActiveMetric] = useState<MetricTab>("pos");
   const [shiftFilter, setShiftFilter] = useState<ShiftFilter>("ALL");
   const [privateMode, setPrivateMode] = useState(false);
+  const [showGuide, setShowGuide] = useState(false);
+
+  useEffect(() => {
+    try {
+      setShowGuide(window.localStorage.getItem("tilara_hide_guide") !== "1");
+    } catch {
+      setShowGuide(true);
+    }
+  }, []);
+
+  function dismissGuide() {
+    setShowGuide(false);
+    try {
+      window.localStorage.setItem("tilara_hide_guide", "1");
+    } catch {
+      // ignore
+    }
+  }
 
   const maskRp = (n: number) => (privateMode ? "Rp ••••••" : formatRp(n));
 
@@ -138,6 +157,71 @@ export default function DashboardPage() {
       }
     >
       <div className="space-y-6">
+        {/* Dismissible 4-Step Quickstart Guide */}
+        {showGuide && (
+          <section className="bg-white border border-[#0B1120]/10 rounded-xl p-5 space-y-4">
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <h2 className="text-sm sm:text-base font-semibold text-[#0B1120]">
+                  Panduan Penggunaan 4 Langkah
+                </h2>
+                <p className="text-xs sm:text-sm text-[#64748B]">
+                  Ikuti urutan berikut untuk menjaga arus kas QRIS toko dari kasir sampai tutup shift
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={dismissGuide}
+                aria-label="Tutup panduan"
+                className="text-xs font-medium text-[#64748B] hover:text-[#0B1120] inline-flex items-center gap-1 cursor-pointer shrink-0"
+              >
+                <X className="w-4 h-4" /> Tutup
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              {[
+                {
+                  step: "1. Siapkan Data",
+                  desc: "Kirim webhook POS/PJP atau siapkan CSV transaksi toko.",
+                  href: "/integrations",
+                  cta: "Buka Integrasi",
+                },
+                {
+                  step: "2. Cek Depan Kasir",
+                  desc: "Unggah foto bukti bayar pembeli sebelum barang diserahkan.",
+                  href: "/cashier-check",
+                  cta: "Cek Struk",
+                },
+                {
+                  step: "3. Audit Tutup Shift",
+                  desc: "Cocokkan POS, PJP, & Mutasi Bank lalu klik Setujui.",
+                  href: "/audit",
+                  cta: "Mulai Audit",
+                },
+                {
+                  step: "4. Laporan & Klaim",
+                  desc: "Unduh PDF Laporan Shift atau Surat Komplain RRN.",
+                  href: "/disputes",
+                  cta: "Lihat Sengketa",
+                },
+              ].map((item) => (
+                <Link
+                  key={item.step}
+                  href={item.href}
+                  className="p-3.5 rounded-lg border border-[#0B1120]/10 bg-[#FCFCFA] hover:bg-[#F4F4F2] transition flex flex-col justify-between gap-2"
+                >
+                  <div>
+                    <div className="text-xs font-semibold text-[#0B1120]">{item.step}</div>
+                    <p className="text-xs text-[#64748B] mt-1 leading-relaxed">{item.desc}</p>
+                  </div>
+                  <span className="text-xs font-semibold text-[#059669]">{item.cta} &rarr;</span>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
+
         {/* Merchant Context Strip */}
         <div className="bg-white border border-[#0B1120]/10 rounded-xl px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
           <div className="text-sm text-[#475569]">
