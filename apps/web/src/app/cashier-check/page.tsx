@@ -180,14 +180,14 @@ export default function CashierCheckPage() {
           </div>
           <div className="bg-white border border-[#0B1120]/10 rounded-xl p-5">
             <div className="text-sm text-[#64748B]">Cocok &amp; Lunas</div>
-            <div className="text-2xl sm:text-[28px] font-semibold font-mono tabular-nums mt-2 text-[#059669]">
+            <div className="text-2xl sm:text-[28px] font-semibold font-mono tabular-nums mt-2 text-[#0B1120]">
               {validCount} Struk
             </div>
             <div className="text-xs text-[#64748B] mt-2">RRN terverifikasi di PJP</div>
           </div>
           <div className="bg-white border border-[#0B1120]/10 rounded-xl p-5">
             <div className="text-sm text-[#64748B]">Dicurigai / Tidak Cocok</div>
-            <div className="text-2xl sm:text-[28px] font-semibold font-mono tabular-nums mt-2 text-[#B91C1C]">
+            <div className="text-2xl sm:text-[28px] font-semibold font-mono tabular-nums mt-2 text-[#0B1120]">
               {flaggedCount} Kasus
             </div>
             <div className="text-xs text-[#64748B] mt-2">Indikasi struk palsu / quishing</div>
@@ -367,7 +367,7 @@ export default function CashierCheckPage() {
                     pjp: "GoPay",
                   })
                 }
-                className="h-9 px-3 rounded-md border border-[#059669]/30 bg-[#ECFDF5] hover:bg-[#D1FAE5] text-[#065F46] text-xs font-medium text-left cursor-pointer"
+                className="h-9 px-3 rounded-md border border-[#0B1120]/12 bg-[#FCFCFA] hover:bg-[#F4F4F2] text-[#0B1120] text-xs font-medium text-left cursor-pointer"
               >
                 1. Tes Struk Valid (GoPay Rp 65.000 • RRN261210882512)
               </button>
@@ -382,7 +382,7 @@ export default function CashierCheckPage() {
                     warnings: ["Font nominal tidak seragam dengan jam transaksi"],
                   })
                 }
-                className="h-9 px-3 rounded-md border border-[#FCA5A5] bg-[#FEF2F2] hover:bg-[#FEE2E2] text-[#991B1B] text-xs font-medium text-left cursor-pointer"
+                className="h-9 px-3 rounded-md border border-[#0B1120]/12 bg-[#FCFCFA] hover:bg-[#F4F4F2] text-[#0B1120] text-xs font-medium text-left cursor-pointer"
               >
                 2. Tes Struk Editan AI (DANA Rp 125.000 • RRN Palsu)
               </button>
@@ -397,7 +397,7 @@ export default function CashierCheckPage() {
                     warnings: ["Nominal Rp 165.000 tidak cocok dengan settlement asli Rp 65.000"],
                   })
                 }
-                className="h-9 px-3 rounded-md border border-[#FDE68A] bg-[#FFFBEB] hover:bg-[#FEF3C7] text-[#92400E] text-xs font-medium text-left cursor-pointer"
+                className="h-9 px-3 rounded-md border border-[#0B1120]/12 bg-[#FCFCFA] hover:bg-[#F4F4F2] text-[#0B1120] text-xs font-medium text-left cursor-pointer"
               >
                 3. Tes Nominal Diubah (RRN Asli Rp 65rb diedit jadi Rp 165rb)
               </button>

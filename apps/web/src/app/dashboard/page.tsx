@@ -223,7 +223,7 @@ export default function DashboardPage() {
             }`}
           >
             <div className="text-sm text-[#64748B]">Dana Cair di Bank</div>
-            <div className="text-2xl sm:text-[28px] font-semibold font-mono tabular-nums text-[#059669] mt-2">
+            <div className="text-2xl sm:text-[28px] font-semibold font-mono tabular-nums text-[#0B1120] mt-2">
               {loading && !data ? "..." : latest ? maskRp(latest.total_bank_settled_idr) : maskRp(0)}
             </div>
             <div className="text-xs text-[#64748B] mt-2">
@@ -263,7 +263,7 @@ export default function DashboardPage() {
             }`}
           >
             <div className="text-sm text-[#64748B]">Berkas Sengketa Siap Kirim</div>
-            <div className="text-2xl sm:text-[28px] font-semibold font-mono tabular-nums text-[#B45309] mt-2">
+            <div className="text-2xl sm:text-[28px] font-semibold font-mono tabular-nums text-[#0B1120] mt-2">
               {data?.disputes.length ?? 0} Berkas
             </div>
             <div className="text-xs text-[#64748B] mt-2">

@@ -125,14 +125,14 @@ export default function DisputesPage() {
           </div>
           <div className="bg-white border border-[#0B1120]/10 rounded-xl p-5">
             <div className="text-sm text-[#64748B]">Total Nilai Klaim</div>
-            <div className="text-2xl sm:text-[28px] font-semibold font-mono tabular-nums mt-2 text-[#B91C1C]">
+            <div className="text-2xl sm:text-[28px] font-semibold font-mono tabular-nums mt-2 text-[#0B1120]">
               {loading ? "..." : formatRp(totalClaim)}
             </div>
             <div className="text-xs text-[#64748B] mt-2">Akumulasi selisih terdeteksi</div>
           </div>
           <div className="bg-white border border-[#0B1120]/10 rounded-xl p-5">
             <div className="text-sm text-[#64748B]">Kelebihan MDR / T+2</div>
-            <div className="text-2xl sm:text-[28px] font-semibold font-mono tabular-nums mt-2 text-[#B45309]">
+            <div className="text-2xl sm:text-[28px] font-semibold font-mono tabular-nums mt-2 text-[#0B1120]">
               {loading ? "..." : `${settlementCount} Kasus`}
             </div>
             <div className="text-xs text-[#64748B] mt-2">Rujukan aturan BI 2026</div>

@@ -9,6 +9,19 @@ export interface ExtractedReceiptData {
   visual_warnings: string[];
 }
 
+function parseAmountIdr(raw: unknown): number | null {
+  if (typeof raw === "number" && Number.isFinite(raw) && raw > 0) {
+    return Math.round(raw);
+  }
+  if (typeof raw === "string") {
+    const cleaned = raw.replace(/[^\d]/g, "");
+    if (!cleaned) return null;
+    const num = Number(cleaned);
+    return Number.isFinite(num) && num > 0 ? Math.round(num) : null;
+  }
+  return null;
+}
+
 export async function extractReceiptFromImage(params: {
   imageBase64: string;
   mimeType: string;
@@ -29,6 +42,10 @@ export async function extractReceiptFromImage(params: {
     const ai = new GoogleGenAI({ apiKey });
     const response = await ai.models.generateContent({
       model: "gemini-2.5-flash",
+      config: {
+        responseMimeType: "application/json",
+        temperature: 0.1,
+      },
       contents: [
         {
           role: "user",
@@ -40,15 +57,18 @@ export async function extractReceiptFromImage(params: {
               },
             },
             {
-              text: `Ekstrak informasi dari bukti pembayaran QRIS Indonesia pada gambar ini.
-Kembalikan HANYA JSON valid tanpa markdown dengan struktur persis berikut:
+              text: `Ekstrak data dari gambar bukti pembayaran QRIS / transfer Indonesia ini (misalnya GoPay, BCA, DANA, ShopeePay, OVO, BRI, Mandiri, Xendit, Midtrans).
+Cari kode referensi transaksi dari label apa pun seperti: RRN, Reference Number, No. Referensi, Ref No, Transaction ID, ID Transaksi, Order ID, atau Approval Code.
+Cari nominal pembayaran utama (Total Payment / Total Pembayaran / Total Bayar / Nominal) dalam rupiah bilangan bulat.
+
+Kembalikan HANYA objek JSON valid dengan kunci persis berikut:
 {
-  "rrn": "kode RRN / No Referensi / ID Transaksi jika terlihat, atau null",
-  "amount_idr": angka nominal rupiah integer tanpa titik/koma atau null,
-  "pjp": "nama aplikasi pembayaran (GoPay/BCA/DANA/ShopeePay/BRI/OVO) atau null",
+  "rrn": "string kode referensi/Transaction ID/RRN atau null jika benar-benar tidak ada",
+  "amount_idr": 100000,
+  "pjp": "nama PJP/bank/gateway (mis. Xendit, GoPay, BCA, DANA, ShopeePay, OVO, BRI) atau null",
   "time": "waktu transaksi jika terlihat atau null",
-  "confidence": angka 0.0 sampai 1.0,
-  "visual_warnings": ["daftar peringatan singkat Bahasa Indonesia jika ada font tidak konsisten, crop mencurigakan, atau tidak tampak nomor referensi resmi"]
+  "confidence": 0.95,
+  "visual_warnings": ["peringatan singkat Bahasa Indonesia hanya jika ada tanda editan palsu/anomali visual"]
 }`,
             },
           ],
@@ -62,24 +82,30 @@ Kembalikan HANYA JSON valid tanpa markdown dengan struktur persis berikut:
       .replace(/```$/i, "")
       .trim();
 
-    const parsed = JSON.parse(raw) as Partial<ExtractedReceiptData>;
+    const parsed = JSON.parse(raw) as Record<string, unknown>;
+    const rrnVal = typeof parsed.rrn === "string" && parsed.rrn.trim() ? parsed.rrn.trim() : null;
+    const amountVal = parseAmountIdr(parsed.amount_idr);
+    const pjpVal = typeof parsed.pjp === "string" && parsed.pjp.trim() ? parsed.pjp.trim() : null;
+    const timeVal = typeof parsed.time === "string" && parsed.time.trim() ? parsed.time.trim() : null;
+
     return {
-      rrn: typeof parsed.rrn === "string" && parsed.rrn.trim() ? parsed.rrn.trim() : null,
-      amount_idr:
-        typeof parsed.amount_idr === "number" && Number.isFinite(parsed.amount_idr)
-          ? Math.round(parsed.amount_idr)
-          : null,
-      pjp: typeof parsed.pjp === "string" && parsed.pjp.trim() ? parsed.pjp.trim() : null,
-      time: typeof parsed.time === "string" && parsed.time.trim() ? parsed.time.trim() : null,
+      rrn: rrnVal,
+      amount_idr: amountVal,
+      pjp: pjpVal,
+      time: timeVal,
       confidence:
         typeof parsed.confidence === "number"
           ? Math.min(1, Math.max(0, parsed.confidence))
-          : 0.75,
+          : rrnVal || amountVal
+          ? 0.85
+          : 0.3,
       visual_warnings: Array.isArray(parsed.visual_warnings)
         ? parsed.visual_warnings.map((w) => String(w)).slice(0, 4)
         : [],
     };
-  } catch {
+  } catch (err) {
+    const errMsg = err instanceof Error ? err.message : "Error tidak diketahui";
+    console.error("[visionReceipt] Gemini extraction failed:", errMsg);
     return {
       rrn: null,
       amount_idr: null,
@@ -87,7 +113,7 @@ Kembalikan HANYA JSON valid tanpa markdown dengan struktur persis berikut:
       time: null,
       confidence: 0.2,
       visual_warnings: [
-        "Gambar tidak dapat diekstrak secara penuh; pastikan kode RRN dan nominal terlihat jelas.",
+        "Gambar tidak dapat diekstrak secara penuh oleh Gemini Vision. Pastikan foto tajam dan nomor referensi terlihat jelas.",
       ],
     };
   }
