@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
-import { CheckCircle2, Copy, KeyRound, LogOut, Save, Users } from "lucide-react";
+import { CheckCircle2, Copy, KeyRound, LogOut, Plus, Save, Trash2, Users } from "lucide-react";
 import { WorkspaceShell } from "@/components/WorkspaceShell";
 import {
   clearDemoSession,
@@ -22,6 +22,13 @@ interface MerchantRecord {
   bank_account_masked: string;
 }
 
+interface CashierItem {
+  id: string;
+  name: string;
+  desk_label: string;
+  is_active: boolean;
+}
+
 export default function SettingsPage() {
   const [merchantSlug, setMerchantSlug] = useState("kedai-kopi-dramaga");
   const [merchantId, setMerchantId] = useState("");
@@ -35,7 +42,11 @@ export default function SettingsPage() {
   const [whatsappOwner, setWhatsappOwner] = useState("");
   const [webhookSecret, setWebhookSecret] = useState("");
   const [rotatingSecret, setRotatingSecret] = useState(false);
-  const [cashiers, setCashiers] = useState<string[]>([]);
+  const [cashiers, setCashiers] = useState<CashierItem[]>([]);
+  const [newCashierName, setNewCashierName] = useState("");
+  const [newDeskLabel, setNewDeskLabel] = useState("Meja Kasir");
+  const [addingCashier, setAddingCashier] = useState(false);
+  const [cashierError, setCashierError] = useState<string | null>(null);
   const [savingStore, setSavingStore] = useState(false);
   const [storeNotice, setStoreNotice] = useState<string | null>(null);
   const [copiedSlug, setCopiedSlug] = useState(false);
@@ -48,7 +59,7 @@ export default function SettingsPage() {
     try {
       const [mRes, cRes, meRes] = await Promise.all([
         fetch("/api/merchants", { cache: "no-store" }),
-        fetch(`/api/cashier-check?merchant=${encodeURIComponent(slug)}`, { cache: "no-store" }),
+        fetch(`/api/cashiers?merchant=${encodeURIComponent(slug)}`, { cache: "no-store" }),
         fetch("/api/auth/me", { cache: "no-store" }),
       ]);
       const mJson = await mRes.json();
@@ -144,6 +155,60 @@ export default function SettingsPage() {
       }
     } finally {
       setRotatingSecret(false);
+    }
+  }
+
+  async function handleAddCashier(e: React.FormEvent) {
+    e.preventDefault();
+    if (!newCashierName.trim()) return;
+    setAddingCashier(true);
+    setCashierError(null);
+    try {
+      const res = await fetch("/api/cashiers", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          merchantSlug,
+          name: newCashierName.trim(),
+          deskLabel: newDeskLabel.trim() || "Meja Kasir",
+        }),
+      });
+      const json = await res.json();
+      if (!res.ok || !json.cashier) {
+        throw new Error(json.error || "Gagal menambahkan kasir");
+      }
+      setCashiers((prev) => [...prev, json.cashier]);
+      setNewCashierName("");
+    } catch (err) {
+      setCashierError(err instanceof Error ? err.message : "Gagal menambah kasir");
+    } finally {
+      setAddingCashier(false);
+    }
+  }
+
+  async function handleToggleCashier(c: CashierItem) {
+    const res = await fetch("/api/cashiers", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        merchantSlug,
+        id: c.id,
+        isActive: !c.is_active,
+      }),
+    });
+    const json = await res.json();
+    if (res.ok && json.cashier) {
+      setCashiers((prev) => prev.map((x) => (x.id === c.id ? json.cashier : x)));
+    }
+  }
+
+  async function handleDeleteCashier(id: string) {
+    const res = await fetch(
+      `/api/cashiers?id=${encodeURIComponent(id)}&merchant=${encodeURIComponent(merchantSlug)}`,
+      { method: "DELETE" }
+    );
+    if (res.ok) {
+      setCashiers((prev) => prev.filter((x) => x.id !== id));
     }
   }
 
@@ -434,28 +499,83 @@ export default function SettingsPage() {
               <div>
                 <h2 className="text-base font-semibold inline-flex items-center gap-2">
                   <Users className="w-4 h-4 text-[#059669]" />
-                  Meja Kasir Terdaftar
+                  Kelola Kasir &amp; Meja Toko
                 </h2>
-                <p className="text-sm text-[#64748B]">Terdeteksi dari transaksi POS &amp; Cek Kasir</p>
+                <p className="text-sm text-[#64748B]">
+                  Daftar kasir otomatis muncul di Cek Cepat Kasir
+                </p>
               </div>
               <Link href="/cashier-check" className="text-xs font-semibold text-[#059669] hover:underline">
-                Kelola
+                Buka Cek Kasir
               </Link>
             </div>
 
+            <form onSubmit={handleAddCashier} className="flex flex-col sm:flex-row gap-2">
+              <input
+                type="text"
+                required
+                value={newCashierName}
+                onChange={(e) => setNewCashierName(e.target.value)}
+                placeholder="Nama kasir (mis. Budi)"
+                className="flex-1 min-h-[38px] px-3 rounded-lg border border-[#0B1120]/15 text-xs focus:outline-none focus:border-[#059669]"
+              />
+              <input
+                type="text"
+                value={newDeskLabel}
+                onChange={(e) => setNewDeskLabel(e.target.value)}
+                placeholder="Meja / Laci"
+                className="sm:w-28 min-h-[38px] px-3 rounded-lg border border-[#0B1120]/15 text-xs focus:outline-none focus:border-[#059669]"
+              />
+              <button
+                type="submit"
+                disabled={addingCashier}
+                className="min-h-[38px] px-3.5 rounded-lg bg-[#059669] hover:bg-[#047857] disabled:opacity-60 text-white text-xs font-semibold inline-flex items-center justify-center gap-1 cursor-pointer shrink-0"
+              >
+                <Plus className="w-3.5 h-3.5" />
+                {addingCashier ? "..." : "Tambah"}
+              </button>
+            </form>
+
+            {cashierError && (
+              <div className="p-2.5 rounded-lg bg-[#FEF2F2] border border-[#FECACA] text-xs text-[#991B1B]">
+                {cashierError}
+              </div>
+            )}
+
             {cashiers.length === 0 ? (
               <p className="text-sm text-[#64748B]">
-                Belum ada kasir tercatat untuk toko ini.
+                Belum ada kasir terdaftar untuk toko ini. Tambahkan kasir pertama di atas.
               </p>
             ) : (
               <ul className="divide-y divide-[#0B1120]/8 border-y border-[#0B1120]/8 text-sm">
                 {cashiers.map((c) => (
-                  <li key={c} className="py-2.5 flex items-center justify-between">
-                    <span className="font-medium text-[#0B1120]">{c}</span>
-                    <span className="inline-flex items-center gap-1.5 text-xs text-[#64748B]">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#059669]" />
-                      Aktif
-                    </span>
+                  <li key={c.id} className="py-2.5 flex items-center justify-between gap-2">
+                    <div className="min-w-0">
+                      <div className="font-medium text-[#0B1120] truncate">{c.name}</div>
+                      <div className="text-[11px] text-[#64748B]">{c.desk_label}</div>
+                    </div>
+                    <div className="flex items-center gap-2 shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => handleToggleCashier(c)}
+                        className="inline-flex items-center gap-1.5 text-xs text-[#475569] hover:text-[#0B1120] cursor-pointer"
+                      >
+                        <span
+                          className={`w-2 h-2 rounded-full ${
+                            c.is_active ? "bg-[#059669]" : "bg-[#94A3B8]"
+                          }`}
+                        />
+                        {c.is_active ? "Aktif" : "Nonaktif"}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleDeleteCashier(c.id)}
+                        aria-label={`Hapus ${c.name}`}
+                        className="p-1 text-[#64748B] hover:text-[#B91C1C] cursor-pointer"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
                   </li>
                 ))}
               </ul>

@@ -15,8 +15,14 @@ export async function GET(req: NextRequest) {
     const merchant = await getMerchantBySlug(slug);
     await ensureSamplePjpLedgerForCashierCheck(merchant.id);
     const supabase = getSupabaseServerClient();
-    const [checks, posCashiersRes] = await Promise.all([
+    const [checks, registeredRes, posCashiersRes] = await Promise.all([
       listCashierChecks(merchant.id),
+      supabase
+        .from("merchant_cashiers")
+        .select("name")
+        .eq("merchant_id", merchant.id)
+        .eq("is_active", true)
+        .order("created_at", { ascending: true }),
       supabase
         .from("pos_orders")
         .select("cashier_name")
@@ -25,6 +31,9 @@ export async function GET(req: NextRequest) {
     ]);
 
     const cashierSet = new Set<string>();
+    for (const row of registeredRes.data ?? []) {
+      if (row.name) cashierSet.add(String(row.name));
+    }
     for (const row of posCashiersRes.data ?? []) {
       if (row.cashier_name) cashierSet.add(String(row.cashier_name));
     }
