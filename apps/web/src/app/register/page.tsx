@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { ArrowRight, CheckCircle2, Eye, EyeOff } from "lucide-react";
 import { TilaraLogo } from "@/components/TilaraLogo";
-import { saveDemoSession } from "@/lib/demo-session";
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -17,50 +16,44 @@ export default function RegisterPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [regError, setRegError] = useState<string | null>(null);
+  const [confirmNotice, setConfirmNotice] = useState<string | null>(null);
 
   async function handleRegister(e: React.FormEvent) {
     e.preventDefault();
     setSubmitting(true);
     setRegError(null);
+    setConfirmNotice(null);
     try {
-      const bizName = businessName.trim() || "Usaha Baru";
-      const res = await fetch("/api/merchants", {
+      const res = await fetch("/api/auth/register", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: bizName, tier }),
+        body: JSON.stringify({
+          ownerName,
+          businessName,
+          email,
+          password,
+          tier,
+        }),
       });
       const json = await res.json();
-      if (!res.ok || !json.merchant) {
-        throw new Error(json.error || "Gagal mendaftarkan toko");
+      if (!res.ok) {
+        throw new Error(json.error || "Gagal mendaftarkan akun & toko");
       }
-      saveDemoSession({
-        ownerName: ownerName.trim() || "Pemilik UMKM",
-        businessName: json.merchant.name,
-        email: email.trim() || "pemilik@umkm.id",
-        merchantSlug: json.merchant.slug,
-        tier,
-        provider: "email",
-        createdAt: new Date().toISOString(),
-      });
+
+      if (json.requiresEmailConfirmation) {
+        setConfirmNotice(
+          "Akun & toko berhasil dibuat. Silakan cek kotak masuk email Anda untuk konfirmasi sebelum masuk di halaman Login."
+        );
+        return;
+      }
+
       router.push("/integrations");
+      router.refresh();
     } catch (err) {
       setRegError(err instanceof Error ? err.message : "Terjadi kesalahan");
     } finally {
       setSubmitting(false);
     }
-  }
-
-  function handleGoogleSignup() {
-    saveDemoSession({
-      ownerName: "Akun Google Demo",
-      businessName: "Kedai Kopi Dramaga",
-      email: "owner.demo@gmail.com",
-      merchantSlug: "kedai-kopi-dramaga",
-      tier: "UKM_REGULER",
-      provider: "google_demo",
-      createdAt: new Date().toISOString(),
-    });
-    router.push("/integrations");
   }
 
   return (
@@ -80,7 +73,7 @@ export default function RegisterPage() {
         </Link>
       </div>
 
-      {/* Stripe-inspired 2-column Registration Card */}
+      {/* 2-column Registration Card */}
       <div className="max-w-5xl w-full mx-auto my-8 bg-white border border-[#0B1120]/10 rounded-2xl shadow-sm overflow-hidden grid grid-cols-1 lg:grid-cols-12">
         <div className="lg:col-span-7 p-7 sm:p-10 space-y-6">
           <div className="space-y-1.5">
@@ -88,7 +81,7 @@ export default function RegisterPage() {
               Buat akun toko TILARA QRIS
             </h1>
             <p className="text-sm text-[#475569]">
-              Pendaftaran merchant Mode Sandbox dalam 30 detik, tanpa dokumen KYB terlebih dahulu.
+              Akun &amp; toko Anda tersimpan terisolasi di Supabase Auth &amp; PostgreSQL 17.
             </p>
           </div>
 
@@ -201,32 +194,21 @@ export default function RegisterPage() {
               </div>
             )}
 
+            {confirmNotice && (
+              <div className="p-3 rounded-lg bg-[#ECFDF5] border border-[#059669]/25 text-xs text-[#065F46]">
+                {confirmNotice}
+              </div>
+            )}
+
             <button
               type="submit"
               disabled={submitting}
               className="w-full min-h-[44px] h-11 rounded-lg bg-[#059669] hover:bg-[#047857] disabled:opacity-60 text-white text-sm font-semibold inline-flex items-center justify-center gap-2 transition cursor-pointer"
             >
-              {submitting ? "Menyimpan ke PostgreSQL..." : "Buat Akun & Sambungkan POS / QRIS"}{" "}
+              {submitting ? "Mendaftarkan Akun..." : "Buat Akun & Sambungkan POS / QRIS"}{" "}
               <ArrowRight className="w-4 h-4" />
             </button>
           </form>
-
-          <div className="relative flex items-center py-1">
-            <div className="flex-grow border-t border-[#0B1120]/10" />
-            <span className="px-3 text-xs text-[#64748B]">atau</span>
-            <div className="flex-grow border-t border-[#0B1120]/10" />
-          </div>
-
-          <button
-            type="button"
-            onClick={handleGoogleSignup}
-            className="w-full min-h-[44px] h-11 rounded-lg bg-white border border-[#0B1120]/15 hover:bg-[#F4F4F2] text-sm font-medium text-[#0B1120] inline-flex items-center justify-center gap-2.5 transition cursor-pointer"
-          >
-            <span className="w-5 h-5 rounded-full bg-[#F4F4F2] border border-[#0B1120]/10 text-[11px] font-bold inline-flex items-center justify-center">
-              G
-            </span>
-            Daftar dengan Google (Demo)
-          </button>
         </div>
 
         {/* Right Column: Trust & Value Proof */}
@@ -249,9 +231,9 @@ export default function RegisterPage() {
               <div className="flex items-start gap-3">
                 <CheckCircle2 className="w-4 h-4 text-[#00D492] shrink-0 mt-0.5" />
                 <div>
-                  <div className="font-semibold text-white">Uji Coba Aman di Mode Sandbox</div>
+                  <div className="font-semibold text-white">Kunci API Webhook Unik</div>
                   <p className="text-xs text-white/65 mt-0.5">
-                    Simulasikan webhook POS/QRIS atau unggah CSV sampel sebelum menyambungkan rekening asli.
+                    Setiap toko otomatis mendapat webhook secret untuk menghubungkan POS web secara aman.
                   </p>
                 </div>
               </div>
@@ -269,10 +251,10 @@ export default function RegisterPage() {
 
           <div className="pt-5 border-t border-white/10">
             <Link
-              href="/dashboard"
+              href="/login"
               className="text-xs font-medium text-[#00D492] hover:underline inline-flex items-center gap-1.5"
             >
-              Lewati setup, langsung masuk ke Dashboard Demo <ArrowRight className="w-3.5 h-3.5" />
+              Atau coba Mode Demo Sandbox di halaman Masuk <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
         </div>

@@ -7,6 +7,7 @@ import {
   listCashierChecks,
 } from "@/lib/db/repository";
 import { getSupabaseServerClient } from "@/lib/db/supabaseClient";
+import { checkRateLimit } from "@/lib/security/rateLimit";
 
 export async function GET(req: NextRequest) {
   try {
@@ -44,6 +45,15 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   try {
+    const clientIp = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
+    const rl = checkRateLimit(`cashier-check:${clientIp}`, 20, 60_000);
+    if (!rl.allowed) {
+      return NextResponse.json(
+        { error: `Terlalu banyak permintaan. Coba lagi dalam ${rl.retryAfterSec} detik.` },
+        { status: 429, headers: { "Retry-After": String(rl.retryAfterSec) } }
+      );
+    }
+
     const contentType = req.headers.get("content-type") ?? "";
     let merchantSlug = "kedai-kopi-dramaga";
     let cashierName = "Dimas (Kasir 2)";

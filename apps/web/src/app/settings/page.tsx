@@ -32,24 +32,33 @@ export default function SettingsPage() {
   const [bankName, setBankName] = useState("");
   const [bankAccount, setBankAccount] = useState("");
   const [shiftCutoff, setShiftCutoff] = useState("22:00");
-  const [whatsappOwner, setWhatsappOwner] = useState("0812-8890-2026");
+  const [whatsappOwner, setWhatsappOwner] = useState("");
+  const [webhookSecret, setWebhookSecret] = useState("");
+  const [rotatingSecret, setRotatingSecret] = useState(false);
   const [cashiers, setCashiers] = useState<string[]>([]);
   const [savingStore, setSavingStore] = useState(false);
   const [storeNotice, setStoreNotice] = useState<string | null>(null);
   const [copiedSlug, setCopiedSlug] = useState(false);
 
-  const [ownerName, setOwnerName] = useState("Penguji Demo");
-  const [email, setEmail] = useState("demo@tilara.id");
+  const [ownerName, setOwnerName] = useState("Mode Demo");
+  const [email, setEmail] = useState("sandbox@tilara.id");
   const [profileNotice, setProfileNotice] = useState<string | null>(null);
 
   const loadMerchant = useCallback(async (slug: string) => {
     try {
-      const [mRes, cRes] = await Promise.all([
+      const [mRes, cRes, meRes] = await Promise.all([
         fetch("/api/merchants", { cache: "no-store" }),
         fetch(`/api/cashier-check?merchant=${encodeURIComponent(slug)}`, { cache: "no-store" }),
+        fetch("/api/auth/me", { cache: "no-store" }),
       ]);
       const mJson = await mRes.json();
-      const list = (mJson.merchants ?? []) as MerchantRecord[];
+      const list = (mJson.merchants ?? []) as Array<
+        MerchantRecord & {
+          shift_cutoff?: string;
+          owner_whatsapp?: string;
+          webhook_secret?: string;
+        }
+      >;
       const current = list.find((m) => m.slug === slug) ?? list[0];
       if (current) {
         setMerchantId(current.id);
@@ -59,10 +68,20 @@ export default function SettingsPage() {
         setNmid(current.nmid);
         setBankName(current.bank_name);
         setBankAccount(current.bank_account_masked);
+        setShiftCutoff(current.shift_cutoff ?? "22:00");
+        setWhatsappOwner(current.owner_whatsapp ?? "");
+        setWebhookSecret(current.webhook_secret ?? "");
       }
       if (cRes.ok) {
         const cJson = await cRes.json();
         setCashiers(Array.isArray(cJson.cashiers) ? cJson.cashiers : []);
+      }
+      if (meRes.ok) {
+        const meJson = await meRes.json();
+        if (meJson.authenticated && meJson.user) {
+          setOwnerName(meJson.user.ownerName);
+          setEmail(meJson.user.email);
+        }
       }
     } catch {
       // ignore
@@ -97,15 +116,34 @@ export default function SettingsPage() {
           nmid,
           bankName,
           bankAccountMasked: bankAccount,
+          shiftCutoff,
+          ownerWhatsapp: whatsappOwner,
         }),
       });
       const json = await res.json();
       if (!res.ok) throw new Error(json.error || "Gagal menyimpan profil toko");
-      setStoreNotice("Profil toko & rekening pencairan berhasil diperbarui di PostgreSQL.");
+      setStoreNotice("Profil toko, jam shift, & rekening berhasil diperbarui di PostgreSQL.");
     } catch (err) {
       setStoreNotice(err instanceof Error ? err.message : "Gagal menyimpan");
     } finally {
       setSavingStore(false);
+    }
+  }
+
+  async function handleRotateSecret() {
+    setRotatingSecret(true);
+    try {
+      const res = await fetch("/api/merchants", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ slug: merchantSlug, rotateSecret: true }),
+      });
+      const json = await res.json();
+      if (res.ok && json.merchant?.webhook_secret) {
+        setWebhookSecret(json.merchant.webhook_secret);
+      }
+    } finally {
+      setRotatingSecret(false);
     }
   }
 
@@ -130,6 +168,8 @@ export default function SettingsPage() {
     const snippet = JSON.stringify(
       {
         merchantSlug,
+        apiKeyHeader: "x-tilara-api-key",
+        webhookSecret,
         posWebhookUrl: "/api/ingest/pos",
         pjpWebhookUrl: "/api/ingest/pjp",
       },
@@ -321,10 +361,13 @@ export default function SettingsPage() {
                 </button>
                 <Link
                   href="/login"
-                  onClick={() => clearDemoSession()}
+                  onClick={async () => {
+                    clearDemoSession();
+                    await fetch("/api/auth/logout", { method: "POST" });
+                  }}
                   className="min-h-[42px] px-4 rounded-lg border border-[#0B1120]/15 bg-white hover:bg-[#F4F4F2] text-sm font-medium text-[#0B1120] inline-flex items-center gap-2"
                 >
-                  <LogOut className="w-4 h-4 text-[#64748B]" /> Ganti Akun
+                  <LogOut className="w-4 h-4 text-[#64748B]" /> Keluar / Ganti Akun
                 </Link>
               </div>
             </form>
@@ -360,8 +403,20 @@ export default function SettingsPage() {
                 <div className="font-mono font-semibold text-[#0B1120] mt-1">{merchantSlug}</div>
               </div>
               <div className="p-3 rounded-lg bg-[#FCFCFA] border border-[#0B1120]/8">
-                <div className="text-[#64748B]">ID Toko (PostgreSQL)</div>
-                <div className="font-mono text-[#0B1120] mt-1 truncate">{merchantId || "-"}</div>
+                <div className="flex items-center justify-between">
+                  <span className="text-[#64748B]">API Key (`x-tilara-api-key`)</span>
+                  <button
+                    type="button"
+                    disabled={rotatingSecret}
+                    onClick={handleRotateSecret}
+                    className="text-[11px] font-semibold text-[#059669] hover:underline cursor-pointer"
+                  >
+                    {rotatingSecret ? "..." : "Buat Ulang"}
+                  </button>
+                </div>
+                <div className="font-mono text-[#0B1120] mt-1 truncate">
+                  {webhookSecret || merchantId || "-"}
+                </div>
               </div>
               <div className="p-3 rounded-lg bg-[#FCFCFA] border border-[#0B1120]/8">
                 <div className="text-[#64748B]">Endpoint Webhook POS</div>

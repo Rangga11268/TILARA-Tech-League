@@ -2,67 +2,56 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { ArrowRight, CheckCircle2, Eye, EyeOff, ShieldCheck } from "lucide-react";
 import { TilaraLogo } from "@/components/TilaraLogo";
-import { saveDemoSession } from "@/lib/demo-session";
 
 export default function LoginPage() {
   const router = useRouter();
-  const [email, setEmail] = useState("pemilik@kedaikopidramaga.id");
-  const [password, setPassword] = useState("demo-tilara-2026");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
-  const [showGooglePicker, setShowGooglePicker] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [demoLoading, setDemoLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const [forgotNotice, setForgotNotice] = useState(false);
-  const [merchants, setMerchants] = useState<Array<{ slug: string; name: string; tier: "UMI" | "UKM_REGULER" | "PENDIDIKAN" | "SPBU" }>>([]);
 
-  useEffect(() => {
-    fetch("/api/merchants", { cache: "no-store" })
-      .then((r) => r.json())
-      .then((json) => {
-        if (Array.isArray(json.merchants)) setMerchants(json.merchants);
-      })
-      .catch(() => {});
-  }, []);
-
-  function handleEmailLogin(e: React.FormEvent) {
+  async function handleEmailLogin(e: React.FormEvent) {
     e.preventDefault();
-    saveDemoSession({
-      ownerName: "Raka Pratama",
-      businessName: "Kedai Kopi Dramaga",
-      email: email.trim() || "pemilik@kedaikopidramaga.id",
-      merchantSlug: "kedai-kopi-dramaga",
-      tier: "UKM_REGULER",
-      provider: "email",
-      createdAt: new Date().toISOString(),
-    });
-    router.push("/dashboard");
+    setLoading(true);
+    setError(null);
+    try {
+      const res = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password }),
+      });
+      const json = await res.json();
+      if (!res.ok) {
+        throw new Error(json.error || "Email atau kata sandi salah.");
+      }
+      router.push("/dashboard");
+      router.refresh();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Gagal masuk");
+    } finally {
+      setLoading(false);
+    }
   }
 
-  function handleGoogleDemoSelect(m: { slug: string; name: string; tier: "UMI" | "UKM_REGULER" | "PENDIDIKAN" | "SPBU" }) {
-    saveDemoSession({
-      ownerName: `Pemilik ${m.name}`,
-      businessName: m.name,
-      email: email.trim() || "owner@umkm.id",
-      merchantSlug: m.slug,
-      tier: m.tier,
-      provider: "google_demo",
-      createdAt: new Date().toISOString(),
-    });
-    router.push("/dashboard");
-  }
-
-  function handleInstantDemo() {
-    saveDemoSession({
-      ownerName: "Penguji Demo",
-      businessName: "Kedai Kopi Dramaga",
-      email: "demo@tilara.id",
-      merchantSlug: "kedai-kopi-dramaga",
-      tier: "UKM_REGULER",
-      provider: "instant_demo",
-      createdAt: new Date().toISOString(),
-    });
-    router.push("/dashboard");
+  async function handleInstantDemo() {
+    setDemoLoading(true);
+    setError(null);
+    try {
+      const res = await fetch("/api/auth/demo", { method: "POST" });
+      if (!res.ok) throw new Error("Gagal mengaktifkan Mode Demo.");
+      router.push("/dashboard");
+      router.refresh();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Gagal masuk demo");
+    } finally {
+      setDemoLoading(false);
+    }
   }
 
   return (
@@ -90,9 +79,15 @@ export default function LoginPage() {
               Masuk ke workspace toko Anda
             </h1>
             <p className="text-sm text-[#475569]">
-              Pantau cek struk kasir, audit 3 arah POS-PJP-Bank, dan berkas sengketa QRIS dalam Mode Demo tanpa kredensial bank asli.
+              Autentikasi aman dengan Supabase Auth untuk mengakses data toko pribadi Anda.
             </p>
           </div>
+
+          {error && (
+            <div className="p-3.5 rounded-lg bg-[#FEF2F2] border border-[#FECACA] text-xs text-[#991B1B]">
+              {error}
+            </div>
+          )}
 
           <form onSubmit={handleEmailLogin} className="space-y-4">
             <div className="space-y-1.5">
@@ -130,6 +125,7 @@ export default function LoginPage() {
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Masukkan kata sandi"
                   className="w-full min-h-[44px] pl-3.5 pr-11 rounded-lg bg-white border border-[#0B1120]/15 text-sm text-[#0B1120] focus:outline-none focus:border-[#059669]"
                 />
                 <button
@@ -142,17 +138,18 @@ export default function LoginPage() {
                 </button>
               </div>
               {forgotNotice && (
-                <p className="text-xs text-[#059669]">
-                  Pada Mode Demo, Anda bisa langsung masuk dengan kata sandi apa saja atau klik Masuk Instan Mode Demo.
+                <p className="text-xs text-[#475569]">
+                  Hubungi admin workspace atau gunakan akun baru melalui halaman Daftar.
                 </p>
               )}
             </div>
 
             <button
               type="submit"
-              className="w-full min-h-[44px] h-11 rounded-lg bg-[#0B1120] hover:bg-[#1E293B] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 transition cursor-pointer"
+              disabled={loading}
+              className="w-full min-h-[44px] h-11 rounded-lg bg-[#0B1120] hover:bg-[#1E293B] disabled:opacity-60 text-white text-sm font-semibold inline-flex items-center justify-center gap-2 transition cursor-pointer"
             >
-              Masuk ke Workspace <ArrowRight className="w-4 h-4" />
+              {loading ? "Memverifikasi..." : "Masuk ke Workspace"} <ArrowRight className="w-4 h-4" />
             </button>
           </form>
 
@@ -162,49 +159,14 @@ export default function LoginPage() {
             <div className="flex-grow border-t border-[#0B1120]/10" />
           </div>
 
-          <div className="space-y-2.5">
-            <button
-              type="button"
-              onClick={() => setShowGooglePicker((v) => !v)}
-              className="w-full min-h-[44px] h-11 rounded-lg bg-white border border-[#0B1120]/15 hover:bg-[#F4F4F2] text-sm font-medium text-[#0B1120] inline-flex items-center justify-center gap-2.5 transition cursor-pointer"
-            >
-              <span className="w-5 h-5 rounded-full bg-[#F4F4F2] border border-[#0B1120]/10 text-[11px] font-bold inline-flex items-center justify-center">
-                G
-              </span>
-              Lanjutkan dengan Google (Demo)
-            </button>
-
-            {showGooglePicker && (
-              <div className="p-3.5 rounded-lg bg-white border border-[#059669]/30 space-y-2">
-                <div className="text-xs font-medium text-[#475569]">
-                  Pilih akun Google simulasi (OAuth produksi belum terhubung):
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  {merchants.map((m) => (
-                    <button
-                      key={m.slug}
-                      type="button"
-                      onClick={() => handleGoogleDemoSelect(m)}
-                      className="min-h-[44px] px-3 py-2 rounded-md border border-[#0B1120]/12 hover:border-[#059669] text-left cursor-pointer"
-                    >
-                      <div className="text-xs font-semibold text-[#0B1120] truncate">{m.name}</div>
-                      <div className="text-[11px] text-[#64748B]">
-                        {m.tier === "UMI" ? "UMi · 0% <= Rp500rb" : "UKM · 0% <= Rp100rb"}
-                      </div>
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            <button
-              type="button"
-              onClick={handleInstantDemo}
-              className="w-full min-h-[44px] h-11 rounded-lg bg-[#ECFDF5] hover:bg-[#D1FAE5] text-[#065F46] text-sm font-semibold inline-flex items-center justify-center gap-2 transition cursor-pointer"
-            >
-              Masuk Instan Mode Demo (Tanpa Daftar)
-            </button>
-          </div>
+          <button
+            type="button"
+            disabled={demoLoading}
+            onClick={handleInstantDemo}
+            className="w-full min-h-[44px] h-11 rounded-lg bg-[#ECFDF5] hover:bg-[#D1FAE5] disabled:opacity-60 text-[#065F46] text-sm font-semibold inline-flex items-center justify-center gap-2 transition cursor-pointer"
+          >
+            {demoLoading ? "Membuka Sandbox..." : "Masuk Mode Demo Sandbox (Tanpa Daftar)"}
+          </button>
         </div>
 
         <div className="text-xs text-[#64748B]">
@@ -233,17 +195,17 @@ export default function LoginPage() {
             </li>
             <li className="flex items-start gap-3">
               <CheckCircle2 className="w-4 h-4 text-[#00D492] shrink-0 mt-0.5" />
-              <span>Hubungkan POS dan PJP lewat Webhook JSON, Email Settlement, atau Upload CSV.</span>
+              <span>Isolasi data multi-toko dengan kunci API Webhook unik per merchant.</span>
             </li>
           </ul>
         </div>
 
         <div className="p-5 rounded-xl bg-[#0F172A] border border-white/10 space-y-1.5">
           <div className="text-xs font-semibold text-[#00D492]">
-            Akses evaluasi terbuka
+            Keamanan Sesi Server
           </div>
           <p className="text-xs text-white/70 leading-relaxed">
-            Seluruh fitur inti (Dashboard, Cek Struk Kasir, Audit CSV, Webhook, dan PDF Sengketa) bisa diuji langsung tanpa registrasi berbayar.
+            Sesi autentikasi disimpan di cookie httpOnly yang terverifikasi oleh server, dan data toko terisolasi per akun pemilik.
           </p>
         </div>
       </div>

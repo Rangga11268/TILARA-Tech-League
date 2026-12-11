@@ -19,7 +19,6 @@ import {
   X,
 } from "lucide-react";
 import { TilaraLogo } from "./TilaraLogo";
-import { getDemoSession, type DemoSession } from "@/lib/demo-session";
 
 interface MerchantListItem {
   id: string;
@@ -74,7 +73,8 @@ export function WorkspaceShell({
   children,
 }: WorkspaceShellProps) {
   const pathname = usePathname();
-  const [session, setSession] = useState<DemoSession | null>(null);
+  const [authUser, setAuthUser] = useState<{ ownerName: string; email: string } | null>(null);
+  const [isDemoMode, setIsDemoMode] = useState(false);
   const [merchants, setMerchants] = useState<MerchantListItem[]>([]);
   const [addingStore, setAddingStore] = useState(false);
   const [newStoreName, setNewStoreName] = useState("");
@@ -84,7 +84,19 @@ export function WorkspaceShell({
   const [guideModalOpen, setGuideModalOpen] = useState(false);
 
   useEffect(() => {
-    setSession(getDemoSession());
+    fetch("/api/auth/me", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((json) => {
+        if (json.authenticated && json.user) {
+          setAuthUser({ ownerName: json.user.ownerName, email: json.user.email });
+          setIsDemoMode(false);
+        } else {
+          setAuthUser(null);
+          setIsDemoMode(Boolean(json.isDemo));
+        }
+      })
+      .catch(() => {});
+
     fetch("/api/merchants", { cache: "no-store" })
       .then((r) => r.json())
       .then((json) => {
@@ -118,8 +130,8 @@ export function WorkspaceShell({
   const activeMerchant =
     merchants.find((m) => m.slug === merchantSlug) ?? merchants[0] ?? null;
 
-  const ownerName = session ? session.ownerName : "Mode Demo";
-  const ownerSub = session ? session.email : "Tim makan kripik asik";
+  const ownerName = authUser ? authUser.ownerName : isDemoMode ? "Mode Demo" : "Akun Toko";
+  const ownerSub = authUser ? authUser.email : "Sandbox Evaluasi";
 
   return (
     <div className="min-h-screen flex flex-col lg:flex-row bg-[#FCFCFA] text-[#0B1120]">

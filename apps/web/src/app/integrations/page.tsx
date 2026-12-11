@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ArrowRight,
   CheckCircle2,
@@ -15,6 +15,7 @@ import { WorkspaceShell } from "@/components/WorkspaceShell";
 
 export default function IntegrationsPage() {
   const [merchantSlug, setMerchantSlug] = useState("kedai-kopi-dramaga");
+  const [webhookSecret, setWebhookSecret] = useState("");
   const [pjpProvider, setPjpProvider] = useState("GOPAY");
   const [rrn, setRrn] = useState("701122334455");
   const [amountIdr, setAmountIdr] = useState("75000");
@@ -23,6 +24,17 @@ export default function IntegrationsPage() {
   const [webhookLog, setWebhookLog] = useState<string | null>(null);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [copiedCurl, setCopiedCurl] = useState(false);
+
+  useEffect(() => {
+    fetch("/api/merchants", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((json) => {
+        const list = (json.merchants ?? []) as Array<{ slug: string; webhook_secret?: string }>;
+        const active = list.find((m) => m.slug === merchantSlug) ?? list[0];
+        if (active?.webhook_secret) setWebhookSecret(active.webhook_secret);
+      })
+      .catch(() => {});
+  }, [merchantSlug]);
 
   const forwardEmail = `audit+${merchantSlug}@tilara.id`;
 
@@ -51,7 +63,10 @@ export default function IntegrationsPage() {
 
       const res = await fetch(endpoint, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          "x-tilara-api-key": webhookSecret,
+        },
         body: JSON.stringify(payload),
       });
       setWebhookStatus(res.status);
@@ -299,7 +314,7 @@ export default function IntegrationsPage() {
               onClick={() => {
                 if (typeof navigator !== "undefined" && navigator.clipboard) {
                   navigator.clipboard.writeText(
-                    `curl -X POST http://localhost:3000/api/ingest/pjp -H "Content-Type: application/json" -d '{"merchantSlug":"${merchantSlug}","rrn":"${rrn}","pjpProvider":"${pjpProvider}","grossAmountIdr":${Number(amountIdr) || 75000}}'`
+                    `curl -X POST http://localhost:3000/api/ingest/pjp -H "Content-Type: application/json" -H "x-tilara-api-key: ${webhookSecret || "<API_KEY>"}" -d '{"merchantSlug":"${merchantSlug}","rrn":"${rrn}","pjpProvider":"${pjpProvider}","grossAmountIdr":${Number(amountIdr) || 75000}}'`
                   );
                   setCopiedCurl(true);
                   setTimeout(() => setCopiedCurl(false), 1800);

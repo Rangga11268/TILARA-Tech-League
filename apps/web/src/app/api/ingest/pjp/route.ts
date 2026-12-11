@@ -1,5 +1,5 @@
+import crypto from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
-import { getMerchantBySlug } from "@/lib/db/repository";
 import { getSupabaseServerClient } from "@/lib/db/supabaseClient";
 
 interface PjpWebhookPayload {
@@ -12,8 +12,23 @@ interface PjpWebhookPayload {
   settledAt?: string;
 }
 
+function verifySecret(provided: string, expected: string): boolean {
+  const a = Buffer.from(provided, "utf8");
+  const b = Buffer.from(expected, "utf8");
+  if (a.length !== b.length || a.length === 0) return false;
+  return crypto.timingSafeEqual(a, b);
+}
+
 export async function POST(req: NextRequest) {
   try {
+    const apiKey = req.headers.get("x-tilara-api-key")?.trim() ?? "";
+    if (!apiKey) {
+      return NextResponse.json(
+        { error: "Header x-tilara-api-key wajib disertakan." },
+        { status: 401 }
+      );
+    }
+
     const body = (await req.json()) as PjpWebhookPayload;
     const rrn = body.rrn?.trim();
     const gross = Number(body.grossAmountIdr);
@@ -25,6 +40,21 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    const slug = body.merchantSlug?.trim() || "kedai-kopi-dramaga";
+    const supabase = getSupabaseServerClient();
+    const { data: merchant } = await supabase
+      .from("merchants")
+      .select("id, name, webhook_secret")
+      .eq("slug", slug)
+      .maybeSingle();
+
+    if (!merchant || !verifySecret(apiKey, String(merchant.webhook_secret ?? ""))) {
+      return NextResponse.json(
+        { error: "API key webhook tidak valid untuk toko ini." },
+        { status: 401 }
+      );
+    }
+
     const provider = (body.pjpProvider ?? "GOPAY").trim().toUpperCase().slice(0, 32);
     const mdr = Number.isFinite(Number(body.mdrDeductedIdr))
       ? Math.max(0, Math.round(Number(body.mdrDeductedIdr)))
@@ -32,9 +62,6 @@ export async function POST(req: NextRequest) {
     const grossRounded = Math.round(gross);
     const netAmount = Math.max(0, grossRounded - mdr);
     const settledAt = body.settledAt ?? new Date().toISOString();
-
-    const merchant = await getMerchantBySlug(body.merchantSlug ?? "kedai-kopi-dramaga");
-    const supabase = getSupabaseServerClient();
 
     const { data, error } = await supabase
       .from("pjp_settlements")

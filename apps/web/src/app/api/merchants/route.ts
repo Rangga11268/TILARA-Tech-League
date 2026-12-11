@@ -1,4 +1,6 @@
+import crypto from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
+import { getAuthContext } from "@/lib/auth/serverAuth";
 import { getSupabaseServerClient } from "@/lib/db/supabaseClient";
 
 function toSlug(name: string): string {
@@ -10,14 +12,29 @@ function toSlug(name: string): string {
   return base || `toko-${Date.now().toString().slice(-5)}`;
 }
 
+const MERCHANT_SELECT =
+  "id, slug, name, city, tier, nmid, bank_name, bank_account_masked, shift_cutoff, owner_whatsapp, webhook_secret, is_demo, owner_user_id, created_at";
+
 export async function GET() {
   try {
+    const { user, isDemo } = await getAuthContext();
+    if (!user && !isDemo) {
+      return NextResponse.json({ error: "Autentikasi diperlukan." }, { status: 401 });
+    }
+
     const supabase = getSupabaseServerClient();
-    const { data, error } = await supabase
+    let query = supabase
       .from("merchants")
-      .select("id, slug, name, city, tier, nmid, bank_name, bank_account_masked, created_at")
+      .select(MERCHANT_SELECT)
       .order("created_at", { ascending: true });
 
+    if (user) {
+      query = query.eq("owner_user_id", user.id);
+    } else {
+      query = query.eq("is_demo", true);
+    }
+
+    const { data, error } = await query;
     if (error) {
       return NextResponse.json({ error: error.message }, { status: 500 });
     }
@@ -30,6 +47,14 @@ export async function GET() {
 
 export async function POST(req: NextRequest) {
   try {
+    const { user } = await getAuthContext();
+    if (!user) {
+      return NextResponse.json(
+        { error: "Silakan masuk dengan akun Anda untuk mendaftarkan toko baru." },
+        { status: 401 }
+      );
+    }
+
     const body = (await req.json()) as {
       name?: string;
       city?: string;
@@ -77,13 +102,15 @@ export async function POST(req: NextRequest) {
       .insert({
         slug,
         name,
-        city: (body.city?.trim() || "Bogor").slice(0, 60),
+        city: (body.city?.trim() || "Indonesia").slice(0, 60),
         tier,
         nmid: nmid.slice(0, 32),
         bank_name: (body.bankName?.trim() || "BCA").slice(0, 24),
         bank_account_masked: (body.bankAccountMasked?.trim() || "**** 0000").slice(0, 24),
+        owner_user_id: user.id,
+        is_demo: false,
       })
-      .select("id, slug, name, city, tier, nmid, bank_name, bank_account_masked, created_at")
+      .select(MERCHANT_SELECT)
       .single();
 
     if (error || !data) {
@@ -102,6 +129,11 @@ export async function POST(req: NextRequest) {
 
 export async function PATCH(req: NextRequest) {
   try {
+    const { user, isDemo } = await getAuthContext();
+    if (!user && !isDemo) {
+      return NextResponse.json({ error: "Autentikasi diperlukan." }, { status: 401 });
+    }
+
     const body = (await req.json()) as {
       slug?: string;
       name?: string;
@@ -110,11 +142,30 @@ export async function PATCH(req: NextRequest) {
       bankName?: string;
       bankAccountMasked?: string;
       nmid?: string;
+      shiftCutoff?: string;
+      ownerWhatsapp?: string;
+      rotateSecret?: boolean;
     };
 
     const slug = body.slug?.trim();
     if (!slug) {
       return NextResponse.json({ error: "Slug toko wajib disertakan." }, { status: 400 });
+    }
+
+    const supabase = getSupabaseServerClient();
+    const { data: target, error: findErr } = await supabase
+      .from("merchants")
+      .select("id, owner_user_id, is_demo")
+      .eq("slug", slug)
+      .maybeSingle();
+
+    if (findErr || !target) {
+      return NextResponse.json({ error: "Toko tidak ditemukan." }, { status: 404 });
+    }
+
+    const authorized = user ? target.owner_user_id === user.id : target.is_demo === true;
+    if (!authorized) {
+      return NextResponse.json({ error: "Tidak memiliki akses ke toko ini." }, { status: 403 });
     }
 
     const updates: Record<string, string> = {};
@@ -133,17 +184,23 @@ export async function PATCH(req: NextRequest) {
       updates.bank_account_masked = body.bankAccountMasked.trim().slice(0, 24);
     }
     if (body.nmid?.trim()) updates.nmid = body.nmid.trim().slice(0, 32);
+    if (body.shiftCutoff?.trim()) updates.shift_cutoff = body.shiftCutoff.trim().slice(0, 10);
+    if (typeof body.ownerWhatsapp === "string") {
+      updates.owner_whatsapp = body.ownerWhatsapp.trim().slice(0, 32);
+    }
+    if (body.rotateSecret) {
+      updates.webhook_secret = crypto.randomBytes(24).toString("hex");
+    }
 
     if (Object.keys(updates).length === 0) {
       return NextResponse.json({ error: "Tidak ada perubahan yang dikirim." }, { status: 400 });
     }
 
-    const supabase = getSupabaseServerClient();
     const { data, error } = await supabase
       .from("merchants")
       .update(updates)
-      .eq("slug", slug)
-      .select("id, slug, name, city, tier, nmid, bank_name, bank_account_masked, created_at")
+      .eq("id", target.id)
+      .select(MERCHANT_SELECT)
       .single();
 
     if (error || !data) {
