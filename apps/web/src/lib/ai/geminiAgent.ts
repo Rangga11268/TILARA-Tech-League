@@ -52,6 +52,14 @@ export async function runShiftAuditAgent(params: {
   const t2Start = Date.now();
   const mdrOvercharges = summary.items.filter((i) => i.status === "MDR_OVERCHARGE");
   const totalMdrOvercharge = mdrOvercharges.reduce((s, i) => s + i.mdr_variance_idr, 0);
+  const tierLabel =
+    merchant.tier === "UMI"
+      ? "Usaha Mikro (UMi)"
+      : merchant.tier === "UKM_REGULER"
+      ? "UKM Reguler"
+      : merchant.tier === "PENDIDIKAN"
+      ? "Pendidikan"
+      : "SPBU";
   trace.push({
     step: 2,
     tool: "audit_tiered_mdr_oct2026",
@@ -59,8 +67,8 @@ export async function runShiftAuditAgent(params: {
     duration_ms: Math.max(4, Date.now() - t2Start),
     summary:
       mdrOvercharges.length > 0
-        ? `Audit kategori ${merchant.tier}: ditemukan ${mdrOvercharges.length} transaksi salah potong MDR (kelebihan potong Rp ${totalMdrOvercharge.toLocaleString("id-ID")}).`
-        : `Audit kategori ${merchant.tier}: seluruh potongan MDR sesuai aturan resmi Bank Indonesia.`,
+        ? `Audit kategori ${tierLabel}: ditemukan ${mdrOvercharges.length} transaksi salah potong MDR (kelebihan potong Rp ${totalMdrOvercharge.toLocaleString("id-ID")}).`
+        : `Audit kategori ${tierLabel}: seluruh potongan MDR sesuai aturan resmi Bank Indonesia.`,
     metrics: {
       merchant_tier: merchant.tier,
       overcharge_cases: mdrOvercharges.length,
@@ -98,7 +106,7 @@ export async function runShiftAuditAgent(params: {
     status: "awaiting_hitl",
     duration_ms: Math.max(12, Date.now() - t4Start),
     summary:
-      "Rencana tutup shift dan draf paket sengketa disimpan berstatus PENDING_APPROVAL. Menunggu persetujuan pemilik usaha sebelum mengunci buku besar.",
+      "Rencana tutup shift dan draf paket sengketa disimpan berstatus Menunggu Persetujuan. Menunggu konfirmasi pemilik usaha sebelum mengunci buku besar.",
     metrics: {
       total_shortfall_idr: summary.totalShortfallIdr,
       requires_approval: true,

@@ -20,6 +20,19 @@ import { WorkspaceShell } from "@/components/WorkspaceShell";
 
 const formatRp = (n: number) => "Rp " + Math.round(n).toLocaleString("id-ID");
 
+const AGENT_STEP_LABEL: Record<string, string> = {
+  reconcile_3way_qris: "Pencocokan 3 Arah (POS, PJP & Bank)",
+  audit_tiered_mdr_oct2026: "Pemeriksaan Tarif MDR BI 2026",
+  detect_qris_anomalies: "Deteksi Anomali & Struk Palsu",
+  stage_closing_and_dispute_plan: "Penyusunan Rencana Tutup Shift",
+};
+
+function cleanAgentSummary(text: string): string {
+  return text
+    .replace(/UKM_REGULER/g, "UKM Reguler")
+    .replace(/PENDING_APPROVAL/g, "Menunggu Persetujuan");
+}
+
 const STATUS_BADGE: Record<ReconciliationStatus, { label: string; cls: string }> = {
   MATCHED: { label: "Cocok 3 Arah", cls: "bg-[#ECFDF5] text-[#065F46]" },
   MDR_OVERCHARGE: { label: "Salah Potong MDR", cls: "bg-[#FFFBEB] text-[#92400E]" },
@@ -172,7 +185,7 @@ export default function AuditShiftPage() {
 
   return (
     <WorkspaceShell
-      title="Lapis 2: Audit 3 Arah Tutup Shift & HITL Gate"
+      title="Lapis 2: Audit 3 Arah Tutup Shift"
       subtitle="Unggah 3 CSV nyata (POS, Multi-PJP, Mutasi Bank) atau jalankan sampel Kedai Kopi Dramaga"
       merchantSlug={merchantSlug}
       onMerchantChange={setMerchantSlug}
@@ -503,14 +516,14 @@ export default function AuditShiftPage() {
             {/* RIGHT 4 cols: Live Agent Trace + HITL Approval Gate */}
             <aside className="lg:col-span-4 space-y-4">
               {/* Agent Trace */}
-              <section className="bg-white border border-[#0B1120]/8 rounded-lg p-4 space-y-3">
+              <section className="bg-white border border-[#0B1120]/10 rounded-xl p-5 space-y-3">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-xs font-semibold uppercase tracking-wider text-[#0B1120]">
-                    Jejak Tool Calling Agen
+                  <h3 className="text-sm font-semibold text-[#0B1120]">
+                    Langkah Pemeriksaan Sistem
                   </h3>
-                  <span className="text-[10px] font-mono text-[#059669]">Real Backend</span>
+                  <span className="text-xs text-[#059669] font-medium">Tersambung</span>
                 </div>
-                <ol className="space-y-2.5 text-xs">
+                <ol className="space-y-3 text-xs">
                   {(shift.agent_trace ?? []).map((t) => (
                     <li
                       key={t.step}
@@ -522,13 +535,13 @@ export default function AuditShiftPage() {
                           : "border-[#DC2626]"
                       }`}
                     >
-                      <div className="flex items-center justify-between font-mono text-[11px]">
+                      <div className="flex items-center justify-between text-xs">
                         <span className="font-semibold text-[#0B1120]">
-                          {t.step}. {t.tool}
+                          {t.step}. {AGENT_STEP_LABEL[t.tool] ?? t.tool}
                         </span>
-                        <span className="text-[#64748B]">{t.duration_ms}ms</span>
+                        <span className="font-mono text-[11px] text-[#64748B]">{t.duration_ms}ms</span>
                       </div>
-                      <p className="text-[#475569] leading-relaxed">{t.summary}</p>
+                      <p className="text-[#475569] leading-relaxed">{cleanAgentSummary(t.summary)}</p>
                     </li>
                   ))}
                 </ol>
@@ -536,10 +549,10 @@ export default function AuditShiftPage() {
 
               {/* HITL Approval Gate */}
               {shift.status !== "APPROVED" ? (
-                <section className="bg-white border-2 border-[#0B1120] rounded-lg p-4 space-y-4">
+                <section className="bg-white border-2 border-[#0B1120] rounded-xl p-5 space-y-4">
                   <div className="flex items-center gap-2">
                     <ShieldCheck className="w-4 h-4 text-[#059669]" />
-                    <h3 className="text-sm font-semibold">Persetujuan Pemilik (HITL Gate)</h3>
+                    <h3 className="text-sm font-semibold">Persetujuan Pemilik Usaha</h3>
                   </div>
 
                   <p className="text-xs text-[#475569] leading-relaxed">
