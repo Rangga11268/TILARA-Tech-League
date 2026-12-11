@@ -98,7 +98,7 @@ export default function IntegrationsPage() {
               <CheckCircle2 className="w-4 h-4" /> 1. Akun Toko Siap
             </span>
             <span className="text-[#CBD5E1]">/</span>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#ECFDF5] text-[#065F46] font-semibold">
+            <span className="inline-flex items-center gap-1.5 font-semibold text-[#065F46]">
               2. Sambungkan POS &amp; QRIS (Opsional)
             </span>
             <span className="text-[#CBD5E1]">/</span>
@@ -123,7 +123,7 @@ export default function IntegrationsPage() {
                 <span className="text-xs font-medium text-[#64748B]">
                   Jalur 1 · POS Kasir
                 </span>
-                <span className="px-2.5 py-0.5 rounded-full bg-[#ECFDF5] text-[#065F46] text-xs font-semibold">
+                <span className="text-xs font-medium text-[#059669]">
                   Webhook + CSV Aktif
                 </span>
               </div>
@@ -153,7 +153,7 @@ export default function IntegrationsPage() {
                 <span className="text-xs font-medium text-[#64748B]">
                   Jalur 2 · QRIS / PJP
                 </span>
-                <span className="px-2.5 py-0.5 rounded-full bg-[#ECFDF5] text-[#065F46] text-xs font-semibold">
+                <span className="text-xs font-medium text-[#059669]">
                   Webhook + Email
                 </span>
               </div>
@@ -191,7 +191,7 @@ export default function IntegrationsPage() {
                 <span className="text-xs font-medium text-[#64748B]">
                   Jalur 3 · Mutasi Bank
                 </span>
-                <span className="px-2.5 py-0.5 rounded-full bg-[#FFFBEB] text-[#92400E] text-xs font-semibold">
+                <span className="text-xs font-medium text-[#B45309]">
                   Simulasi Sandbox
                 </span>
               </div>

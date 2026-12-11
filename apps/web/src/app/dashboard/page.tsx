@@ -138,33 +138,28 @@ export default function DashboardPage() {
       }
     >
       <div className="space-y-6">
-        {/* Ops Quick-Action Strip (Mercury Pattern) */}
-        <div className="flex flex-wrap items-center justify-between gap-3">
+        {/* Merchant Context Strip */}
+        <div className="bg-white border border-[#0B1120]/10 rounded-xl px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
+          <div className="text-sm text-[#475569]">
+            <span className="font-semibold text-[#0B1120]">{data?.merchant.name ?? "Memuat..."}</span>
+            <span className="mx-2 text-[#CBD5E1]">·</span>
+            <span className="font-mono text-xs text-[#059669] font-medium">
+              {data?.merchant.tier === "UMI" ? "UMi 0% <= Rp500rb" : "UKM 0% <= Rp100rb"}
+            </span>
+          </div>
           <div className="flex flex-wrap items-center gap-2">
             <Link
-              href="/audit"
-              className="min-h-[38px] px-3.5 py-1.5 rounded-full bg-[#059669] hover:bg-[#047857] text-white text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 transition"
-            >
-              <Scale className="w-3.5 h-3.5" /> Audit Tutup Shift
-            </Link>
-            <Link
               href="/cashier-check"
-              className="min-h-[38px] px-3.5 py-1.5 rounded-full bg-white border border-[#0B1120]/12 hover:bg-[#F4F4F2] text-[#0B1120] text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 transition"
+              className="min-h-[38px] px-3.5 py-1.5 rounded-md border border-[#0B1120]/12 bg-white hover:bg-[#F4F4F2] text-xs sm:text-sm font-medium text-[#0B1120] inline-flex items-center gap-1.5 transition"
             >
               <ScanLine className="w-3.5 h-3.5 text-[#059669]" /> Cek Struk Kasir
             </Link>
             <Link
               href="/disputes"
-              className="min-h-[38px] px-3.5 py-1.5 rounded-full bg-white border border-[#0B1120]/12 hover:bg-[#F4F4F2] text-[#0B1120] text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 transition"
+              className="min-h-[38px] px-3.5 py-1.5 rounded-md border border-[#0B1120]/12 bg-white hover:bg-[#F4F4F2] text-xs sm:text-sm font-medium text-[#0B1120] inline-flex items-center gap-1.5 transition"
             >
               <FileWarning className="w-3.5 h-3.5 text-[#B45309]" /> Pusat Sengketa ({data?.disputes.length ?? 0})
             </Link>
-          </div>
-          <div className="text-xs font-mono text-[#64748B]">
-            {data?.merchant.name ?? "Memuat..."} ·{" "}
-            <span className="text-[#059669] font-semibold">
-              {data?.merchant.tier === "UMI" ? "UMi 0% <= Rp500rb" : "UKM 0% <= Rp100rb"}
-            </span>
           </div>
         </div>
         {error && (
@@ -175,7 +170,7 @@ export default function DashboardPage() {
 
         {/* Quishing Early Warning Banner */}
         {data?.activeQuishingAlert && (
-          <div className="p-5 rounded-lg bg-[#FEF2F2] border border-[#FCA5A5] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="p-5 rounded-xl bg-[#FEF2F2] border border-[#FCA5A5] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-start gap-3">
               <AlertTriangle className="w-5 h-5 text-[#B91C1C] shrink-0 mt-0.5" />
               <div className="text-sm">
@@ -198,7 +193,7 @@ export default function DashboardPage() {
           </div>
         )}
 
-        {/* Interactive Metric-Tab KPI Strip (Stripe + Mercury Pattern) */}
+        {/* Interactive Metric-Tab KPI Strip */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <button
             type="button"
@@ -206,15 +201,10 @@ export default function DashboardPage() {
             className={`text-left rounded-xl p-5 border transition cursor-pointer ${
               activeMetric === "pos"
                 ? "bg-white border-[#059669] ring-1 ring-[#059669]/20 shadow-sm"
-                : "bg-white border-[#0B1120]/8 hover:border-[#0B1120]/20"
+                : "bg-white border-[#0B1120]/10 hover:border-[#0B1120]/25"
             }`}
           >
-            <div className="flex items-center justify-between text-sm text-[#64748B]">
-              <span>Total POS Shift Terakhir</span>
-              <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-[#F4F4F2] text-[#0B1120]">
-                POS
-              </span>
-            </div>
+            <div className="text-sm text-[#64748B]">Total POS Shift Terakhir</div>
             <div className="text-2xl sm:text-[28px] font-semibold font-mono tabular-nums mt-2 text-[#0B1120]">
               {loading && !data ? "..." : latest ? maskRp(latest.total_pos_idr) : maskRp(0)}
             </div>
@@ -229,15 +219,10 @@ export default function DashboardPage() {
             className={`text-left rounded-xl p-5 border transition cursor-pointer ${
               activeMetric === "bank"
                 ? "bg-white border-[#059669] ring-1 ring-[#059669]/20 shadow-sm"
-                : "bg-white border-[#0B1120]/8 hover:border-[#0B1120]/20"
+                : "bg-white border-[#0B1120]/10 hover:border-[#0B1120]/25"
             }`}
           >
-            <div className="flex items-center justify-between text-sm text-[#64748B]">
-              <span>Dana Cair di Bank</span>
-              <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-[#ECFDF5] text-[#065F46]">
-                SETTLED
-              </span>
-            </div>
+            <div className="text-sm text-[#64748B]">Dana Cair di Bank</div>
             <div className="text-2xl sm:text-[28px] font-semibold font-mono tabular-nums text-[#059669] mt-2">
               {loading && !data ? "..." : latest ? maskRp(latest.total_bank_settled_idr) : maskRp(0)}
             </div>
@@ -252,15 +237,10 @@ export default function DashboardPage() {
             className={`text-left rounded-xl p-5 border transition cursor-pointer ${
               activeMetric === "shortfall"
                 ? "bg-white border-[#059669] ring-1 ring-[#059669]/20 shadow-sm"
-                : "bg-white border-[#0B1120]/8 hover:border-[#0B1120]/20"
+                : "bg-white border-[#0B1120]/10 hover:border-[#0B1120]/25"
             }`}
           >
-            <div className="flex items-center justify-between text-sm text-[#64748B]">
-              <span>Selisih / Dana Tertahan</span>
-              <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-[#FEF2F2] text-[#991B1B]">
-                GAP
-              </span>
-            </div>
+            <div className="text-sm text-[#64748B]">Selisih / Dana Tertahan</div>
             <div
               className={`text-2xl sm:text-[28px] font-semibold font-mono tabular-nums mt-2 ${
                 (latest?.total_shortfall_idr ?? 0) > 0 ? "text-[#B91C1C]" : "text-[#0B1120]"
@@ -279,15 +259,10 @@ export default function DashboardPage() {
             className={`text-left rounded-xl p-5 border transition cursor-pointer ${
               activeMetric === "disputes"
                 ? "bg-white border-[#059669] ring-1 ring-[#059669]/20 shadow-sm"
-                : "bg-white border-[#0B1120]/8 hover:border-[#0B1120]/20"
+                : "bg-white border-[#0B1120]/10 hover:border-[#0B1120]/25"
             }`}
           >
-            <div className="flex items-center justify-between text-sm text-[#64748B]">
-              <span>Berkas Sengketa Siap Kirim</span>
-              <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-[#FFFBEB] text-[#92400E]">
-                PDF
-              </span>
-            </div>
+            <div className="text-sm text-[#64748B]">Berkas Sengketa Siap Kirim</div>
             <div className="text-2xl sm:text-[28px] font-semibold font-mono tabular-nums text-[#B45309] mt-2">
               {data?.disputes.length ?? 0} Berkas
             </div>
@@ -299,7 +274,7 @@ export default function DashboardPage() {
 
         {/* 60/40 Bento Row: Settlement Trend Chart + Needs Attention Queue */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <section className="lg:col-span-7 bg-white border border-[#0B1120]/8 rounded-xl p-6 space-y-5">
+          <section className="lg:col-span-7 bg-white border border-[#0B1120]/10 rounded-xl p-6 space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h2 className="text-base font-semibold text-[#0B1120]">
@@ -312,8 +287,8 @@ export default function DashboardPage() {
                   Klik kartu KPI di atas untuk mengganti metrik grafik
                 </p>
               </div>
-              <span className="text-xs font-mono px-2.5 py-1 rounded-md bg-[#F4F4F2] text-[#475569]">
-                {shiftsChrono.length} Shift Terakhir
+              <span className="text-xs font-mono text-[#64748B]">
+                {shiftsChrono.length} shift terakhir
               </span>
             </div>
 
@@ -368,14 +343,14 @@ export default function DashboardPage() {
             )}
           </section>
 
-          <section className="lg:col-span-5 bg-white border border-[#0B1120]/8 rounded-xl p-6 flex flex-col justify-between space-y-4">
+          <section className="lg:col-span-5 bg-white border border-[#0B1120]/10 rounded-xl p-6 flex flex-col justify-between space-y-4">
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <div>
                   <h2 className="text-base font-semibold text-[#0B1120]">Perlu Tindakan</h2>
                   <p className="text-sm text-[#64748B]">Antrean persetujuan &amp; sengketa</p>
                 </div>
-                <span className="text-xs font-mono px-2.5 py-1 rounded-full bg-[#F4F4F2] text-[#0B1120]">
+                <span className="text-xs font-mono text-[#64748B]">
                   {pendingShifts.length + (data?.disputes.length ?? 0)} item
                 </span>
               </div>
@@ -471,7 +446,7 @@ export default function DashboardPage() {
         {/* Main 2-Column Grid: PJP Breakdown + Recent Shifts */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* PJP Breakdown */}
-          <section className="lg:col-span-5 bg-white border border-[#0B1120]/8 rounded-lg p-6 space-y-5">
+          <section className="lg:col-span-5 bg-white border border-[#0B1120]/10 rounded-xl p-6 space-y-5">
             <div className="flex items-center justify-between">
               <div>
                 <h2 className="text-base font-semibold">Perbandingan POS vs Cair Bank per PJP</h2>
@@ -489,7 +464,7 @@ export default function DashboardPage() {
                     <div key={row.provider} className="space-y-2">
                       <div className="flex items-center justify-between text-sm gap-2">
                         <span className="inline-flex items-center gap-2.5 font-semibold text-[#0B1120]">
-                          <span className="w-7 h-7 rounded-full bg-[#F4F4F2] border border-[#0B1120]/10 text-[11px] font-mono font-bold inline-flex items-center justify-center text-[#0B1120] shrink-0">
+                          <span className="w-8 h-8 rounded-md bg-[#F4F4F2] border border-[#0B1120]/10 text-[11px] font-mono font-bold inline-flex items-center justify-center text-[#0B1120] shrink-0">
                             {code}
                           </span>
                           <span>{row.provider}</span>
@@ -523,7 +498,7 @@ export default function DashboardPage() {
           </section>
 
           {/* Recent Shifts Table */}
-          <section className="lg:col-span-7 bg-white border border-[#0B1120]/8 rounded-xl overflow-hidden">
+          <section className="lg:col-span-7 bg-white border border-[#0B1120]/10 rounded-xl overflow-hidden">
             <div className="px-6 py-4 border-b border-[#0B1120]/8 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <h2 className="text-base font-semibold">Riwayat Audit Shift</h2>
