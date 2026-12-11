@@ -1,0 +1,6 @@
+order_code,occurred_at,cashier_name,pjp_provider,amount_idr,cash_refund_idr
+ORD-9001,2026-12-11T09:10:00Z,Rina (Kasir 1),GoPay,85000,0
+ORD-9002,2026-12-11T09:25:00Z,Rina (Kasir 1),BCA,250000,0
+ORD-9003,2026-12-11T09:42:00Z,Dimas (Kasir 2),ShopeePay,150000,0
+ORD-9004,2026-12-11T10:05:00Z,Dimas (Kasir 2),DANA,95000,0
+ORD-9005,2026-12-11T10:20:00Z,Rina (Kasir 1),Xendit,100,0
