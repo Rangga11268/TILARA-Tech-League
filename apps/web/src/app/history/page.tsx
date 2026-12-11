@@ -7,6 +7,23 @@ import { WorkspaceShell } from "@/components/WorkspaceShell";
 
 const formatRp = (n: number) => "Rp " + Math.round(n).toLocaleString("id-ID");
 
+const ACTION_LABEL: Record<string, string> = {
+  SHIFT_AUDITED: "Audit 3 Arah Selesai",
+  SHIFT_APPROVED: "Shift Disetujui Pemilik",
+  CASHIER_CHECK_VERIFIED: "Cek Struk Kasir Cocok",
+  CASHIER_CHECK_FLAGGED: "Cek Struk Kasir Dicurigai",
+  PJP_SETTLEMENT_INGESTED: "Webhook PJP Masuk",
+  POS_ORDER_INGESTED: "Webhook POS Masuk",
+};
+
+const ACTOR_LABEL: Record<string, string> = {
+  OWNER_HITL: "Pemilik Usaha",
+  CASHIER_AGENT: "Agen Kasir Lapis 1",
+  AUDIT_AGENT: "Agen Audit Lapis 2",
+  WEBHOOK_PJP: "Webhook PJP",
+  WEBHOOK_POS: "Webhook POS",
+};
+
 export default function HistoryPage() {
   const [merchantSlug, setMerchantSlug] = useState("kedai-kopi-dramaga");
   const [shifts, setShifts] = useState<ShiftSummary[]>([]);
@@ -36,56 +53,56 @@ export default function HistoryPage() {
   return (
     <WorkspaceShell
       title="Riwayat Tutup Shift & Audit Log Permanen"
-      subtitle="Seluruh keputusan pemilik usaha dan eksekusi agen tercatat persisten di Supabase PostgreSQL"
+      subtitle="Seluruh keputusan pemilik usaha dan eksekusi agen tercatat persisten di PostgreSQL"
       merchantSlug={merchantSlug}
       onMerchantChange={setMerchantSlug}
     >
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Shifts Table */}
-        <section className="lg:col-span-7 bg-white border border-[#0B1120]/8 rounded-lg overflow-hidden">
-          <div className="px-5 py-3.5 border-b border-[#0B1120]/8">
-            <h2 className="text-sm font-semibold">Daftar Tutup Shift</h2>
+        <section className="lg:col-span-7 bg-white border border-[#0B1120]/10 rounded-xl overflow-hidden">
+          <div className="px-6 py-4 border-b border-[#0B1120]/8">
+            <h2 className="text-base font-semibold">Daftar Tutup Shift</h2>
           </div>
           {loading ? (
-            <div className="p-8 text-center text-xs text-[#64748B]">Memuat riwayat...</div>
+            <div className="p-8 text-center text-sm text-[#64748B]">Memuat riwayat...</div>
           ) : shifts.length === 0 ? (
-            <div className="p-8 text-center text-xs text-[#64748B]">
+            <div className="p-8 text-center text-sm text-[#64748B]">
               Belum ada shift tersimpan.
             </div>
           ) : (
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs">
-                <thead className="bg-[#FCFCFA] text-[#64748B] border-b border-[#0B1120]/8">
+              <table className="w-full text-left text-sm">
+                <thead className="bg-[#FCFCFA] text-[#64748B] border-b border-[#0B1120]/8 text-xs uppercase tracking-wider">
                   <tr>
-                    <th className="px-4 py-2.5 font-medium">Shift</th>
-                    <th className="px-4 py-2.5 font-medium text-right">POS</th>
-                    <th className="px-4 py-2.5 font-medium text-right">Selisih</th>
-                    <th className="px-4 py-2.5 font-medium">Disetujui</th>
-                    <th className="px-4 py-2.5 font-medium text-right">PDF</th>
+                    <th className="px-5 py-3 font-medium">Shift</th>
+                    <th className="px-5 py-3 font-medium text-right">POS</th>
+                    <th className="px-5 py-3 font-medium text-right">Selisih</th>
+                    <th className="px-5 py-3 font-medium">Status / Penyetuju</th>
+                    <th className="px-5 py-3 font-medium text-right">PDF</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#0B1120]/8">
                   {shifts.map((s) => (
-                    <tr key={s.id}>
-                      <td className="px-4 py-3">
-                        <div className="font-medium">{s.shift_label}</div>
-                        <div className="text-[11px] font-mono text-[#64748B]">{s.shift_date}</div>
+                    <tr key={s.id} className="hover:bg-[#FCFCFA]">
+                      <td className="px-5 py-3.5">
+                        <div className="font-medium text-[#0B1120]">{s.shift_label}</div>
+                        <div className="text-xs font-mono text-[#64748B]">{s.shift_date}</div>
                       </td>
-                      <td className="px-4 py-3 text-right font-mono tabular-nums">
+                      <td className="px-5 py-3.5 text-right font-mono tabular-nums">
                         {formatRp(s.total_pos_idr)}
                       </td>
-                      <td className="px-4 py-3 text-right font-mono tabular-nums text-[#B91C1C]">
+                      <td className="px-5 py-3.5 text-right font-mono tabular-nums text-[#B91C1C]">
                         {s.total_shortfall_idr > 0 ? `-${formatRp(s.total_shortfall_idr)}` : "Rp 0"}
                       </td>
-                      <td className="px-4 py-3 text-[#475569]">
-                        {s.approved_by ?? s.status}
+                      <td className="px-5 py-3.5 text-[#475569]">
+                        {s.approved_by ?? (s.status === "APPROVED" ? "Disetujui" : "Menunggu Persetujuan")}
                       </td>
-                      <td className="px-4 py-3 text-right">
+                      <td className="px-5 py-3.5 text-right">
                         <a
                           href={`/api/shifts/${s.id}/report-pdf`}
-                          className="inline-flex items-center gap-1 text-[#059669] hover:underline font-medium"
+                          className="inline-flex items-center gap-1.5 text-[#059669] hover:underline font-medium"
                         >
-                          <Download className="w-3.5 h-3.5" /> PDF
+                          <Download className="w-4 h-4" /> PDF
                         </a>
                       </td>
                     </tr>
@@ -97,22 +114,26 @@ export default function HistoryPage() {
         </section>
 
         {/* Audit Logs Timeline */}
-        <section className="lg:col-span-5 bg-white border border-[#0B1120]/8 rounded-lg p-5 space-y-3">
-          <h2 className="text-sm font-semibold">Audit Log Eksekusi (Immutable)</h2>
+        <section className="lg:col-span-5 bg-white border border-[#0B1120]/10 rounded-xl p-6 space-y-4">
+          <h2 className="text-base font-semibold">Audit Log Eksekusi</h2>
           {logs.length === 0 ? (
-            <p className="text-xs text-[#64748B]">Belum ada aktivitas tercatat.</p>
+            <p className="text-sm text-[#64748B]">Belum ada aktivitas tercatat.</p>
           ) : (
-            <div className="space-y-3 max-h-[540px] overflow-y-auto pr-1">
+            <div className="space-y-3.5 max-h-[540px] overflow-y-auto pr-1">
               {logs.map((log) => (
                 <div
                   key={log.id}
-                  className="border-b border-[#0B1120]/8 pb-2.5 last:border-0 text-xs"
+                  className="border-b border-[#0B1120]/8 pb-3 last:border-0 text-sm"
                 >
-                  <div className="flex items-center justify-between font-mono text-[10px] text-[#64748B]">
-                    <span className="font-semibold text-[#0B1120]">{log.action}</span>
-                    <span>{log.actor}</span>
+                  <div className="flex items-center justify-between gap-2 text-xs text-[#64748B]">
+                    <span className="font-semibold text-[#0B1120]">
+                      {ACTION_LABEL[log.action] ?? log.action}
+                    </span>
+                    <span className="shrink-0">
+                      {ACTOR_LABEL[log.actor] ?? log.actor}
+                    </span>
                   </div>
-                  <p className="text-[#475569] mt-1 leading-relaxed">{log.detail}</p>
+                  <p className="text-[#475569] mt-1 text-xs leading-relaxed">{log.detail}</p>
                 </div>
               ))}
             </div>

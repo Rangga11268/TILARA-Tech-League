@@ -7,6 +7,14 @@ import { WorkspaceShell } from "@/components/WorkspaceShell";
 
 const formatRp = (n: number) => "Rp " + Math.round(n).toLocaleString("id-ID");
 
+const DISPUTE_TYPE_LABEL: Record<string, string> = {
+  MDR_OVERCHARGE: "Kelebihan Potong MDR",
+  UNSETTLED_T2: "Dana Belum Cair (T+2)",
+  FAKE_RECEIPT_INCIDENT: "Indikasi Struk Palsu / Quishing",
+  CASH_REFUND_HOLD: "Refund Tunai Tanpa Izin",
+  AMOUNT_MISMATCH: "Selisih Nominal",
+};
+
 export default function DisputesPage() {
   const [merchantSlug, setMerchantSlug] = useState("kedai-kopi-dramaga");
   const [merchant, setMerchant] = useState<MerchantProfile | null>(null);
@@ -33,11 +41,15 @@ export default function DisputesPage() {
     loadDisputes(merchantSlug);
   }, [merchantSlug, loadDisputes]);
 
+  function getTypeLabel(type: string): string {
+    return DISPUTE_TYPE_LABEL[type] ?? type;
+  }
+
   function buildWhatsAppLink(d: DisputeRecord): string {
     const msg = [
       `Halo Tim CS ${d.pjp_provider},`,
       `Saya pemilik usaha ${merchant?.name ?? "UMKM"} (NMID: ${merchant?.nmid ?? "-"}).`,
-      `Mohon bantuan tindak lanjut ${d.dispute_type} untuk pesanan ${d.order_code} (RRN: ${d.rrn ?? "TIDAK ADA"}) senilai ${formatRp(d.claim_amount_idr)}.`,
+      `Mohon bantuan tindak lanjut ${getTypeLabel(d.dispute_type)} untuk pesanan ${d.order_code} (RRN: ${d.rrn ?? "Tanpa RRN"}) senilai ${formatRp(d.claim_amount_idr)}.`,
       `Dasar aturan: ${d.bi_reference}.`,
       `Rincian: ${d.summary}`,
     ].join("\n");
@@ -45,7 +57,7 @@ export default function DisputesPage() {
   }
 
   function buildMailtoLink(d: DisputeRecord): string {
-    const subject = `[Komplain QRIS] ${d.dispute_type} - ${d.order_code} (${d.rrn ?? "No RRN"})`;
+    const subject = `[Komplain QRIS] ${getTypeLabel(d.dispute_type)} - ${d.order_code} (${d.rrn ?? "Tanpa RRN"})`;
     const body = [
       `Yth. Tim Merchant Settlement ${d.pjp_provider},`,
       "",
@@ -71,11 +83,11 @@ export default function DisputesPage() {
     >
       <div className="space-y-4">
         {loading ? (
-          <div className="bg-white border border-[#0B1120]/8 rounded-lg p-8 text-center text-xs text-[#64748B]">
-            Memuat berkas sengketa dari Supabase...
+          <div className="bg-white border border-[#0B1120]/10 rounded-xl p-8 text-center text-sm text-[#64748B]">
+            Memuat berkas sengketa dari PostgreSQL...
           </div>
         ) : disputes.length === 0 ? (
-          <div className="bg-white border border-[#0B1120]/8 rounded-lg p-8 text-center text-xs text-[#64748B]">
+          <div className="bg-white border border-[#0B1120]/10 rounded-xl p-8 text-center text-sm text-[#64748B]">
             Belum ada berkas sengketa. Jalankan <strong>Audit Tutup Shift</strong> lalu klik{" "}
             <strong>Approve</strong> untuk menghasilkan PDF Surat Komplain RRN secara otomatis.
           </div>
@@ -84,50 +96,61 @@ export default function DisputesPage() {
             {disputes.map((d) => (
               <article
                 key={d.id}
-                className="bg-white border border-[#0B1120]/8 rounded-lg p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-5"
+                className="bg-white border border-[#0B1120]/10 rounded-xl p-6 space-y-4"
               >
-                <div className="space-y-1.5 max-w-2xl">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-mono text-xs font-bold text-[#0B1120]">
-                      {d.order_code}
-                    </span>
-                    <span className="px-2 py-0.5 rounded bg-[#FEF2F2] text-[#991B1B] text-[10px] font-semibold">
-                      {d.dispute_type}
-                    </span>
-                    <span className="text-xs font-medium text-[#475569]">
-                      {d.pjp_provider} &bull;{" "}
-                      <span className="font-mono">{d.rrn ?? "NO-RRN"}</span>
-                    </span>
+                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 border-b border-[#0B1120]/8 pb-4">
+                  <div className="space-y-1">
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <span className="font-mono text-sm font-bold text-[#0B1120]">
+                        {d.order_code}
+                      </span>
+                      <span className="px-2.5 py-0.5 rounded bg-[#FEF2F2] text-[#991B1B] text-xs font-semibold">
+                        {getTypeLabel(d.dispute_type)}
+                      </span>
+                    </div>
+                    <div className="text-xs text-[#64748B]">
+                      Penyedia: <strong className="text-[#0B1120]">{d.pjp_provider}</strong> · RRN:{" "}
+                      <span className="font-mono text-[#0B1120]">{d.rrn ?? "Tanpa RRN"}</span>
+                    </div>
                   </div>
 
-                  <p className="text-xs text-[#334155] leading-relaxed">{d.summary}</p>
-                  <div className="text-[11px] text-[#64748B] font-mono">
-                    Dasar BI: {d.bi_reference} &bull; Nilai Klaim:{" "}
-                    <strong className="text-[#B91C1C]">{formatRp(d.claim_amount_idr)}</strong>
+                  <div className="sm:text-right shrink-0">
+                    <div className="text-xs text-[#64748B]">Nilai Klaim</div>
+                    <div className="text-lg font-mono font-semibold tabular-nums text-[#B91C1C]">
+                      {formatRp(d.claim_amount_idr)}
+                    </div>
                   </div>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-2 shrink-0">
-                  <a
-                    href={`/api/disputes/${d.id}/pdf`}
-                    className="h-9 px-3.5 rounded-md bg-[#0B1120] hover:bg-[#1E293B] text-white text-xs font-semibold inline-flex items-center gap-1.5"
-                  >
-                    <Download className="w-3.5 h-3.5" /> Unduh Surat PDF
-                  </a>
-                  <a
-                    href={buildWhatsAppLink(d)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="h-9 px-3.5 rounded-md bg-[#059669] hover:bg-[#047857] text-white text-xs font-semibold inline-flex items-center gap-1.5"
-                  >
-                    <MessageCircle className="w-3.5 h-3.5" /> Kirim WA
-                  </a>
-                  <a
-                    href={buildMailtoLink(d)}
-                    className="h-9 px-3 rounded-md border border-[#0B1120]/15 bg-white hover:bg-[#F4F4F2] text-xs font-medium inline-flex items-center gap-1.5"
-                  >
-                    <Mail className="w-3.5 h-3.5" /> Email
-                  </a>
+                <p className="text-sm text-[#334155] leading-relaxed">{d.summary}</p>
+
+                <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pt-1">
+                  <div className="text-xs text-[#64748B]">
+                    Dasar Aturan BI: <span className="text-[#0B1120] font-medium">{d.bi_reference}</span>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2 shrink-0">
+                    <a
+                      href={`/api/disputes/${d.id}/pdf`}
+                      className="min-h-[40px] h-10 px-4 rounded-md bg-[#0B1120] hover:bg-[#1E293B] text-white text-sm font-semibold inline-flex items-center gap-2"
+                    >
+                      <Download className="w-4 h-4" /> Unduh Surat PDF
+                    </a>
+                    <a
+                      href={buildWhatsAppLink(d)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="min-h-[40px] h-10 px-4 rounded-md bg-[#059669] hover:bg-[#047857] text-white text-sm font-semibold inline-flex items-center gap-2"
+                    >
+                      <MessageCircle className="w-4 h-4" /> Kirim WA
+                    </a>
+                    <a
+                      href={buildMailtoLink(d)}
+                      className="min-h-[40px] h-10 px-4 rounded-md border border-[#0B1120]/15 bg-white hover:bg-[#F4F4F2] text-sm font-medium inline-flex items-center gap-2"
+                    >
+                      <Mail className="w-4 h-4" /> Email
+                    </a>
+                  </div>
                 </div>
               </article>
             ))}
