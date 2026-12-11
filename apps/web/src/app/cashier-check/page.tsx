@@ -6,6 +6,7 @@ import {
   CheckCircle2,
   ShieldX,
   Upload,
+  X,
 } from "lucide-react";
 import type { CashierCheckRecord } from "../../../../../packages/shared/src";
 import { WorkspaceShell } from "@/components/WorkspaceShell";
@@ -17,6 +18,8 @@ export default function CashierCheckPage() {
   const [merchantSlug, setMerchantSlug] = useState("kedai-kopi-dramaga");
   const [cashierName, setCashierName] = useState("Dimas (Kasir 2)");
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  const [checkedPreviewUrl, setCheckedPreviewUrl] = useState<string | null>(null);
   const [rrnManual, setRrnManual] = useState("");
   const [amountManual, setAmountManual] = useState("");
   const [pjpManual, setPjpManual] = useState("GoPay");
@@ -42,6 +45,24 @@ export default function CashierCheckPage() {
     loadHistory(merchantSlug);
   }, [merchantSlug, loadHistory]);
 
+  function handleFileChange(file: File | null) {
+    if (previewUrl) URL.revokeObjectURL(previewUrl);
+    if (!file) {
+      setSelectedFile(null);
+      setPreviewUrl(null);
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      setError("Ukuran foto maksimal 5 MB.");
+      setSelectedFile(null);
+      setPreviewUrl(null);
+      return;
+    }
+    setError(null);
+    setSelectedFile(file);
+    setPreviewUrl(URL.createObjectURL(file));
+  }
+
   async function handleSubmitForm(e: React.FormEvent) {
     e.preventDefault();
     setChecking(true);
@@ -55,6 +76,7 @@ export default function CashierCheckPage() {
         form.append("receipt", selectedFile);
         res = await fetch("/api/cashier-check", { method: "POST", body: form });
       } else {
+        setCheckedPreviewUrl(null);
         res = await fetch("/api/cashier-check", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -71,7 +93,9 @@ export default function CashierCheckPage() {
       const json = await res.json();
       if (!res.ok) throw new Error(json.error || "Gagal memverifikasi struk");
       setLatestResult(json.check);
-      setSelectedFile(null);
+      if (selectedFile && previewUrl) {
+        setCheckedPreviewUrl(previewUrl);
+      }
       await loadHistory(merchantSlug);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Terjadi kesalahan");
@@ -146,26 +170,52 @@ export default function CashierCheckPage() {
               </select>
             </div>
 
-            {/* Real Image Dropzone */}
+            {/* Real Image Dropzone with Live Preview */}
             <div>
               <label className="block text-xs font-medium text-[#334155] mb-1">
-                Foto / Screenshot Bukti Bayar (JPG/PNG/WebP)
+                Foto / Screenshot Bukti Bayar (JPG/PNG/WebP, maks. 5 MB)
               </label>
-              <label className="flex flex-col items-center justify-center border border-dashed border-[#0B1120]/20 hover:border-[#059669] rounded-lg p-5 bg-[#FCFCFA] cursor-pointer transition-colors">
-                <Upload className="w-5 h-5 text-[#059669] mb-2" />
-                <span className="text-xs font-medium text-[#0B1120]">
-                  {selectedFile ? selectedFile.name : "Pilih foto layar HP pembeli"}
-                </span>
-                <span className="text-[11px] text-[#64748B] mt-0.5">
-                  Diekstrak otomatis oleh Gemini Vision
-                </span>
-                <input
-                  type="file"
-                  accept="image/*"
-                  className="hidden"
-                  onChange={(e) => setSelectedFile(e.target.files?.[0] ?? null)}
-                />
-              </label>
+              {previewUrl && selectedFile ? (
+                <div className="rounded-lg border border-[#059669]/40 bg-[#FCFCFA] p-3 space-y-2.5">
+                  <div className="relative flex justify-center bg-white rounded-md border border-[#0B1120]/10 p-2">
+                    <img
+                      src={previewUrl}
+                      alt="Preview bukti bayar QRIS"
+                      className="max-h-56 w-auto rounded object-contain"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => handleFileChange(null)}
+                      aria-label="Hapus foto struk"
+                      className="absolute top-2 right-2 w-7 h-7 rounded-md bg-[#0B1120]/80 hover:bg-[#0B1120] text-white inline-flex items-center justify-center cursor-pointer"
+                    >
+                      <X className="w-4 h-4" />
+                    </button>
+                  </div>
+                  <div className="flex items-center justify-between text-xs text-[#475569] px-1">
+                    <span className="truncate font-medium text-[#0B1120]">{selectedFile.name}</span>
+                    <span className="font-mono shrink-0 ml-2">
+                      {(selectedFile.size / 1024).toFixed(0)} KB
+                    </span>
+                  </div>
+                </div>
+              ) : (
+                <label className="flex flex-col items-center justify-center border border-dashed border-[#0B1120]/20 hover:border-[#059669] rounded-lg p-5 bg-[#FCFCFA] cursor-pointer transition-colors">
+                  <Upload className="w-5 h-5 text-[#059669] mb-2" />
+                  <span className="text-xs font-medium text-[#0B1120]">
+                    Pilih foto layar HP pembeli
+                  </span>
+                  <span className="text-[11px] text-[#64748B] mt-0.5">
+                    Preview tampil langsung &amp; diekstrak oleh Gemini Vision
+                  </span>
+                  <input
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp"
+                    className="hidden"
+                    onChange={(e) => handleFileChange(e.target.files?.[0] ?? null)}
+                  />
+                </label>
+              )}
             </div>
 
             <div className="relative flex items-center py-1">
@@ -328,6 +378,20 @@ export default function CashierCheckPage() {
               <p className="text-xs leading-relaxed text-[#1E293B]">
                 {latestResult.explanation}
               </p>
+
+              {checkedPreviewUrl && (
+                <div className="bg-white/90 rounded-lg p-2.5 border border-black/10 flex items-center gap-3">
+                  <img
+                    src={checkedPreviewUrl}
+                    alt="Bukti bayar yang diperiksa"
+                    className="w-16 h-16 rounded object-cover border border-black/10 shrink-0"
+                  />
+                  <div className="text-xs text-[#475569]">
+                    <div className="font-semibold text-[#0B1120]">Foto Struk yang Diperiksa</div>
+                    <div>Hasil ekstraksi Gemini Vision dibandingkan langsung ke ledger PJP.</div>
+                  </div>
+                </div>
+              )}
 
               <div className="grid grid-cols-3 gap-3 bg-white/80 rounded-lg p-3 border border-black/5 text-xs">
                 <div>
