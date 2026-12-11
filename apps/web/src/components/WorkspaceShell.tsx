@@ -8,6 +8,7 @@ import {
   History,
   LayoutDashboard,
   LogIn,
+  Menu,
   Plug,
   Plus,
   ScanLine,
@@ -25,13 +26,23 @@ interface MerchantListItem {
   tier: "UMI" | "UKM_REGULER" | "PENDIDIKAN" | "SPBU";
 }
 
-const NAV_ITEMS = [
-  { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
-  { href: "/cashier-check", label: "Cek Cepat Kasir", icon: ScanLine },
-  { href: "/audit", label: "Audit Tutup Shift", icon: Scale },
-  { href: "/disputes", label: "Pusat Sengketa", icon: FileWarning },
-  { href: "/integrations", label: "Integrasi POS & QRIS", icon: Plug },
-  { href: "/history", label: "Riwayat & Log", icon: History },
+const NAV_GROUPS = [
+  {
+    label: "Operasional",
+    items: [
+      { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
+      { href: "/cashier-check", label: "Cek Cepat Kasir", icon: ScanLine },
+      { href: "/audit", label: "Audit Tutup Shift", icon: Scale },
+      { href: "/disputes", label: "Pusat Sengketa", icon: FileWarning },
+    ],
+  },
+  {
+    label: "Koneksi & Log",
+    items: [
+      { href: "/integrations", label: "Integrasi POS & QRIS", icon: Plug },
+      { href: "/history", label: "Riwayat & Log", icon: History },
+    ],
+  },
 ];
 
 interface WorkspaceShellProps {
@@ -41,6 +52,13 @@ interface WorkspaceShellProps {
   onMerchantChange?: (slug: string) => void;
   topAction?: React.ReactNode;
   children: React.ReactNode;
+}
+
+function getInitials(name: string): string {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return "TQ";
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return (parts[0][0] + parts[1][0]).toUpperCase();
 }
 
 export function WorkspaceShell({
@@ -58,6 +76,7 @@ export function WorkspaceShell({
   const [newStoreName, setNewStoreName] = useState("");
   const [newStoreTier, setNewStoreTier] = useState<"UKM_REGULER" | "UMI">("UKM_REGULER");
   const [savingStore, setSavingStore] = useState(false);
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
   useEffect(() => {
     setSession(getDemoSession());
@@ -66,9 +85,7 @@ export function WorkspaceShell({
       .then((json) => {
         if (Array.isArray(json.merchants)) setMerchants(json.merchants);
       })
-      .catch(() => {
-        // Fallback handled gracefully
-      });
+      .catch(() => {});
   }, []);
 
   async function handleCreateStore(e: React.FormEvent) {
@@ -96,141 +113,180 @@ export function WorkspaceShell({
   const activeMerchant =
     merchants.find((m) => m.slug === merchantSlug) ?? merchants[0] ?? null;
 
+  const ownerName = session ? session.ownerName : "Mode Demo";
+  const ownerSub = session ? session.email : "Tim makan kripik asik";
+
   return (
     <div className="min-h-screen flex flex-col lg:flex-row bg-[#FCFCFA] text-[#0B1120]">
-      {/* Left Rail (Mercury / Ramp warm stone 260px) */}
-      <aside className="lg:w-[260px] shrink-0 bg-[#F4F4F2] border-b lg:border-b-0 lg:border-r border-[#0B1120]/8 flex flex-col">
+      {/* Sticky Left Rail (Mercury / Linear 264px) */}
+      <aside className="lg:w-[264px] shrink-0 bg-[#F4F4F2] border-b lg:border-b-0 lg:border-r border-[#0B1120]/10 flex flex-col lg:sticky lg:top-0 lg:h-screen">
+        {/* Brand Row */}
         <div className="h-16 px-5 flex items-center justify-between border-b border-[#0B1120]/8">
-          <Link href="/" className="flex items-center gap-2.5">
+          <Link href="/" className="flex items-center gap-2.5 group">
             <TilaraLogo size={26} />
             <div>
-              <div className="text-base font-bold tracking-tight leading-none">TILARA QRIS</div>
-              <div className="text-xs text-[#64748B] font-medium mt-0.5">
-                Audit &amp; Shield UMKM
+              <div className="text-sm font-bold tracking-tight leading-none text-[#0B1120]">
+                TILARA <span className="text-[#059669] font-semibold">QRIS</span>
+              </div>
+              <div className="text-[11px] text-[#64748B] font-medium mt-0.5">
+                Workspace UMKM
               </div>
             </div>
           </Link>
+
+          <button
+            type="button"
+            onClick={() => setMobileNavOpen((v) => !v)}
+            aria-label={mobileNavOpen ? "Tutup menu" : "Buka menu"}
+            className="lg:hidden min-h-[40px] min-w-[40px] rounded-md border border-[#0B1120]/12 bg-white inline-flex items-center justify-center text-[#0B1120] cursor-pointer"
+          >
+            {mobileNavOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+          </button>
         </div>
 
-        {/* Merchant Profile Switcher (Live from PostgreSQL) */}
-        <div className="p-4 border-b border-[#0B1120]/8">
-          <div className="flex items-center justify-between mb-2 px-1">
-            <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">
-              Profil Toko Aktif
-            </label>
-            {onMerchantChange && (
-              <button
-                type="button"
-                onClick={() => setAddingStore((v) => !v)}
-                className="text-[11px] font-semibold text-[#059669] hover:underline inline-flex items-center gap-0.5 cursor-pointer"
-              >
-                {addingStore ? <X className="w-3 h-3" /> : <Plus className="w-3 h-3" />}
-                {addingStore ? "Batal" : "Tambah"}
-              </button>
+        {/* Store Switcher Card */}
+        <div className="p-3.5">
+          <div className="rounded-xl bg-white border border-[#0B1120]/10 p-3 shadow-[0_1px_2px_rgba(11,17,32,0.04)] space-y-2.5">
+            <div className="flex items-center justify-between">
+              <span className="text-[11px] font-medium text-[#64748B]">Toko aktif</span>
+              {onMerchantChange && (
+                <button
+                  type="button"
+                  onClick={() => setAddingStore((v) => !v)}
+                  className="text-[11px] font-semibold text-[#059669] hover:underline inline-flex items-center gap-0.5 cursor-pointer"
+                >
+                  {addingStore ? <X className="w-3 h-3" /> : <Plus className="w-3 h-3" />}
+                  {addingStore ? "Batal" : "Tambah"}
+                </button>
+              )}
+            </div>
+
+            {addingStore ? (
+              <form onSubmit={handleCreateStore} className="space-y-2">
+                <input
+                  type="text"
+                  required
+                  value={newStoreName}
+                  onChange={(e) => setNewStoreName(e.target.value)}
+                  placeholder="Nama toko / cabang..."
+                  className="w-full px-2.5 py-1.5 text-xs rounded-md border border-[#0B1120]/15 focus:outline-none focus:border-[#059669]"
+                />
+                <div className="flex items-center gap-1.5">
+                  <select
+                    value={newStoreTier}
+                    onChange={(e) => setNewStoreTier(e.target.value as "UKM_REGULER" | "UMI")}
+                    className="flex-1 px-2 py-1.5 text-xs rounded-md border border-[#0B1120]/15 bg-white"
+                  >
+                    <option value="UKM_REGULER">UKM (0% &le; 100rb)</option>
+                    <option value="UMI">UMi (0% &le; 500rb)</option>
+                  </select>
+                  <button
+                    type="submit"
+                    disabled={savingStore}
+                    className="px-2.5 py-1.5 rounded-md bg-[#059669] text-white text-xs font-semibold cursor-pointer disabled:opacity-60"
+                  >
+                    {savingStore ? "..." : "Simpan"}
+                  </button>
+                </div>
+              </form>
+            ) : (
+              <>
+                <div className="relative flex items-center bg-[#FCFCFA] border border-[#0B1120]/10 rounded-lg px-2.5 py-2">
+                  <Store className="w-4 h-4 text-[#059669] mr-2 shrink-0" />
+                  <select
+                    aria-label="Pilih Profil Toko"
+                    value={activeMerchant?.slug ?? merchantSlug}
+                    onChange={(e) => onMerchantChange?.(e.target.value)}
+                    disabled={!onMerchantChange || merchants.length === 0}
+                    className="w-full bg-transparent text-xs sm:text-sm font-semibold text-[#0B1120] focus:outline-none cursor-pointer disabled:cursor-default truncate"
+                  >
+                    {merchants.length === 0 ? (
+                      <option value={merchantSlug}>Memuat toko...</option>
+                    ) : (
+                      merchants.map((m) => (
+                        <option key={m.slug} value={m.slug}>
+                          {m.name}
+                        </option>
+                      ))
+                    )}
+                  </select>
+                </div>
+
+                <div className="flex items-center gap-2 text-[11px] text-[#475569]">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#059669] shrink-0" />
+                  <span className="truncate">
+                    {activeMerchant?.tier === "UMI"
+                      ? "UMi · MDR 0% <= Rp500rb"
+                      : "UKM · MDR 0% <= Rp100rb"}
+                  </span>
+                </div>
+              </>
             )}
           </div>
-
-          {addingStore ? (
-            <form onSubmit={handleCreateStore} className="space-y-2 bg-white p-2.5 rounded-md border border-[#0B1120]/10">
-              <input
-                type="text"
-                required
-                value={newStoreName}
-                onChange={(e) => setNewStoreName(e.target.value)}
-                placeholder="Nama toko / cabang..."
-                className="w-full px-2.5 py-1.5 text-xs rounded border border-[#0B1120]/15 focus:outline-none focus:border-[#059669]"
-              />
-              <div className="flex items-center gap-1.5">
-                <select
-                  value={newStoreTier}
-                  onChange={(e) => setNewStoreTier(e.target.value as "UKM_REGULER" | "UMI")}
-                  className="flex-1 px-2 py-1.5 text-xs rounded border border-[#0B1120]/15 bg-white"
-                >
-                  <option value="UKM_REGULER">UKM (0% &le; 100rb)</option>
-                  <option value="UMI">UMi (0% &le; 500rb)</option>
-                </select>
-                <button
-                  type="submit"
-                  disabled={savingStore}
-                  className="px-2.5 py-1.5 rounded bg-[#059669] text-white text-xs font-semibold cursor-pointer disabled:opacity-60"
-                >
-                  {savingStore ? "..." : "Simpan"}
-                </button>
-              </div>
-            </form>
-          ) : (
-            <>
-              <div className="relative flex items-center bg-white border border-[#0B1120]/10 rounded-md px-3 py-2">
-                <Store className="w-4 h-4 text-[#059669] mr-2 shrink-0" />
-                <select
-                  aria-label="Pilih Profil Toko"
-                  value={activeMerchant?.slug ?? merchantSlug}
-                  onChange={(e) => onMerchantChange?.(e.target.value)}
-                  disabled={!onMerchantChange || merchants.length === 0}
-                  className="w-full bg-transparent text-sm font-medium text-[#0B1120] focus:outline-none cursor-pointer disabled:cursor-default"
-                >
-                  {merchants.length === 0 ? (
-                    <option value={merchantSlug}>Memuat toko...</option>
-                  ) : (
-                    merchants.map((m) => (
-                      <option key={m.slug} value={m.slug}>
-                        {m.name} ({m.tier === "UMI" ? "UMi" : "UKM"})
-                      </option>
-                    ))
-                  )}
-                </select>
-              </div>
-              <div className="mt-2 px-1 text-xs text-[#64748B]">
-                Tarif BI:{" "}
-                <span className="font-mono text-[#0B1120]">
-                  {activeMerchant?.tier === "UMI"
-                    ? "0% <= Rp500rb"
-                    : "0% <= Rp100rb"}
-                </span>
-              </div>
-            </>
-          )}
         </div>
 
-        {/* Primary Navigation */}
-        <nav className="p-3 flex lg:flex-col gap-1.5 overflow-x-auto lg:overflow-visible flex-1">
-          {NAV_ITEMS.map((item) => {
-            const Icon = item.icon;
-            const active = pathname === item.href;
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={`flex items-center gap-3 px-3.5 py-2.5 rounded-md text-sm font-medium whitespace-nowrap transition-colors ${
-                  active
-                    ? "bg-white text-[#0B1120] shadow-[0_1px_2px_rgba(11,17,32,0.06)] border border-[#0B1120]/8"
-                    : "text-[#475569] hover:text-[#0B1120] hover:bg-black/[0.03]"
-                }`}
-              >
-                <Icon
-                  className={`w-[18px] h-[18px] shrink-0 ${
-                    active ? "text-[#059669]" : "text-[#64748B]"
-                  }`}
-                />
-                {item.label}
-              </Link>
-            );
-          })}
+        {/* Grouped Navigation */}
+        <nav
+          className={`${
+            mobileNavOpen ? "flex" : "hidden lg:flex"
+          } flex-col flex-1 px-3.5 pb-4 space-y-5 overflow-y-auto`}
+        >
+          {NAV_GROUPS.map((group) => (
+            <div key={group.label} className="space-y-1">
+              <div className="px-2.5 pb-1 text-[11px] font-medium text-[#64748B]">
+                {group.label}
+              </div>
+              {group.items.map((item) => {
+                const Icon = item.icon;
+                const active = pathname === item.href;
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setMobileNavOpen(false)}
+                    className={`relative flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-colors ${
+                      active
+                        ? "bg-white text-[#0B1120] font-semibold shadow-[0_1px_2px_rgba(11,17,32,0.06)] border border-[#0B1120]/10"
+                        : "text-[#475569] font-medium hover:text-[#0B1120] hover:bg-white/60"
+                    }`}
+                  >
+                    {active && (
+                      <span
+                        aria-hidden="true"
+                        className="absolute left-0 top-2 bottom-2 w-0.5 rounded-r bg-[#059669]"
+                      />
+                    )}
+                    <Icon
+                      className={`w-[18px] h-[18px] shrink-0 ${
+                        active ? "text-[#059669]" : "text-[#64748B]"
+                      }`}
+                    />
+                    <span className="truncate">{item.label}</span>
+                  </Link>
+                );
+              })}
+            </div>
+          ))}
         </nav>
 
-        <div className="hidden lg:block p-4 pb-6 border-t border-[#0B1120]/8 text-xs text-[#64748B] leading-relaxed space-y-1.5">
-          <div className="font-semibold text-[#0B1120] truncate">
-            {session ? session.ownerName : "Mode Demo Tanpa Login"}
-          </div>
-          <div className="truncate">
-            {session ? session.email : "Tim makan kripik asik"}
-          </div>
+        {/* Bottom Profile Card */}
+        <div className="hidden lg:block p-3.5 pt-2">
           <Link
             href="/login"
-            className="inline-flex items-center gap-1.5 text-[11px] font-mono text-[#059669] hover:underline pt-0.5"
+            className="flex items-center justify-between gap-2.5 p-2.5 rounded-xl bg-white border border-[#0B1120]/10 hover:border-[#0B1120]/20 transition-colors group"
           >
-            <LogIn className="w-3.5 h-3.5" />
-            {session ? "Ganti Akun / Login" : "Masuk / Daftar Akun"}
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="w-8 h-8 rounded-lg bg-[#0B1120] text-white text-xs font-semibold flex items-center justify-center shrink-0">
+                {getInitials(ownerName)}
+              </div>
+              <div className="min-w-0">
+                <div className="text-xs font-semibold text-[#0B1120] truncate">
+                  {ownerName}
+                </div>
+                <div className="text-[11px] text-[#64748B] truncate">{ownerSub}</div>
+              </div>
+            </div>
+            <LogIn className="w-4 h-4 text-[#64748B] group-hover:text-[#059669] shrink-0" />
           </Link>
         </div>
       </aside>
@@ -247,7 +303,7 @@ export function WorkspaceShell({
           {topAction && <div className="shrink-0 flex flex-wrap items-center gap-2">{topAction}</div>}
         </header>
 
-        <main className="flex-1 p-6 sm:p-8 max-w-[1400px] w-full mx-auto">{children}</main>
+        <main className="flex-1 p-5 sm:p-8 max-w-[1400px] w-full mx-auto">{children}</main>
       </div>
     </div>
   );
