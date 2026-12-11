@@ -34,6 +34,13 @@ export default function AuditShiftPage() {
   const [posCsv, setPosCsv] = useState("");
   const [pjpCsv, setPjpCsv] = useState("");
   const [bankCsv, setBankCsv] = useState("");
+  const [csvMeta, setCsvMeta] = useState<{
+    pos?: { name: string; rows: number; kb: string };
+    pjp?: { name: string; rows: number; kb: string };
+    bank?: { name: string; rows: number; kb: string };
+  }>({});
+  const [auditProgress, setAuditProgress] = useState(0);
+  const [auditStage, setAuditStage] = useState("");
 
   const [running, setRunning] = useState(false);
   const [approving, setApproving] = useState(false);
@@ -46,17 +53,50 @@ export default function AuditShiftPage() {
   const [approverName, setApproverName] = useState("Pemilik Usaha (Ivano)");
   const [error, setError] = useState<string | null>(null);
 
-  async function readFileText(file: File | undefined, setter: (v: string) => void) {
-    if (!file) return;
+  async function readFileText(
+    key: "pos" | "pjp" | "bank",
+    file: File | undefined,
+    setter: (v: string) => void
+  ) {
+    if (!file) {
+      setter("");
+      setCsvMeta((prev) => ({ ...prev, [key]: undefined }));
+      return;
+    }
     const text = await file.text();
+    const lines = text.trim().split(/\r?\n/).filter(Boolean);
     setter(text);
+    setCsvMeta((prev) => ({
+      ...prev,
+      [key]: {
+        name: file.name,
+        rows: Math.max(0, lines.length - 1),
+        kb: (file.size / 1024).toFixed(1),
+      },
+    }));
+  }
+
+  function getCsvPreview(csv: string): string[][] {
+    return csv
+      .trim()
+      .split(/\r?\n/)
+      .filter(Boolean)
+      .slice(0, 3)
+      .map((line) => line.split(",").map((c) => c.trim()));
   }
 
   async function handleRunAudit(useSample: boolean) {
     setRunning(true);
+    setAuditProgress(25);
+    setAuditStage("Memparsing 3 sumber data (POS, Multi-PJP, Mutasi Bank)...");
     setError(null);
     setCreatedDisputes([]);
     setSelectedItem(null);
+
+    const t1 = setTimeout(() => {
+      setAuditProgress(65);
+      setAuditStage("Mencocokkan RRN 3 arah & menghitung tarif MDR BI 2026...");
+    }, 350);
 
     try {
       const res = await fetch("/api/shifts/audit", {
@@ -70,12 +110,16 @@ export default function AuditShiftPage() {
           bankCsv: useSample ? undefined : bankCsv,
         }),
       });
+      setAuditProgress(90);
+      setAuditStage("Menyimpan hasil audit ke PostgreSQL...");
       const json = await res.json();
       if (!res.ok) throw new Error(json.error || "Audit gagal dijalankan");
 
       const nextItems = (json.items ?? []) as ReconciliationItem[];
       setShift(json.shift);
       setItems(nextItems);
+      setAuditProgress(100);
+      setAuditStage("Audit 3 arah selesai.");
 
       const initialChecks: Record<string, boolean> = {};
       for (const it of nextItems) {
@@ -85,6 +129,7 @@ export default function AuditShiftPage() {
     } catch (err) {
       setError(err instanceof Error ? err.message : "Terjadi kesalahan");
     } finally {
+      clearTimeout(t1);
       setRunning(false);
     }
   }
@@ -174,55 +219,134 @@ export default function AuditShiftPage() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-3 items-end">
-            <label className="block border border-dashed border-[#0B1120]/15 rounded-md p-3 bg-[#FCFCFA] cursor-pointer hover:border-[#059669]">
-              <div className="flex items-center gap-2 text-xs font-medium">
-                <FileSpreadsheet className="w-4 h-4 text-[#059669]" />
-                {posCsv ? "POS CSV Siap" : "1. CSV Catatan POS"}
-              </div>
-              <input
-                type="file"
-                accept=".csv,text/csv"
-                className="hidden"
-                onChange={(e) => readFileText(e.target.files?.[0], setPosCsv)}
-              />
-            </label>
-
-            <label className="block border border-dashed border-[#0B1120]/15 rounded-md p-3 bg-[#FCFCFA] cursor-pointer hover:border-[#059669]">
-              <div className="flex items-center gap-2 text-xs font-medium">
-                <FileSpreadsheet className="w-4 h-4 text-[#059669]" />
-                {pjpCsv ? "PJP CSV Siap" : "2. CSV Multi-PJP"}
-              </div>
-              <input
-                type="file"
-                accept=".csv,text/csv"
-                className="hidden"
-                onChange={(e) => readFileText(e.target.files?.[0], setPjpCsv)}
-              />
-            </label>
-
-            <label className="block border border-dashed border-[#0B1120]/15 rounded-md p-3 bg-[#FCFCFA] cursor-pointer hover:border-[#059669]">
-              <div className="flex items-center gap-2 text-xs font-medium">
-                <FileSpreadsheet className="w-4 h-4 text-[#059669]" />
-                {bankCsv ? "Bank CSV Siap" : "3. CSV Mutasi Bank"}
-              </div>
-              <input
-                type="file"
-                accept=".csv,text/csv"
-                className="hidden"
-                onChange={(e) => readFileText(e.target.files?.[0], setBankCsv)}
-              />
-            </label>
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-3 items-stretch">
+            {(
+              [
+                { key: "pos" as const, label: "1. CSV Catatan POS", val: posCsv, meta: csvMeta.pos, setter: setPosCsv },
+                { key: "pjp" as const, label: "2. CSV Multi-PJP", val: pjpCsv, meta: csvMeta.pjp, setter: setPjpCsv },
+                { key: "bank" as const, label: "3. CSV Mutasi Bank", val: bankCsv, meta: csvMeta.bank, setter: setBankCsv },
+              ] as const
+            ).map((slot) =>
+              slot.meta ? (
+                <div
+                  key={slot.key}
+                  className="border border-[#059669]/40 bg-[#FCFCFA] rounded-lg p-3 flex flex-col justify-between gap-1.5"
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="flex items-center gap-2 min-w-0">
+                      <span className="w-2 h-2 rounded-full bg-[#059669] shrink-0" />
+                      <span className="text-xs font-semibold text-[#0B1120] truncate">
+                        {slot.meta.name}
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => readFileText(slot.key, undefined, slot.setter)}
+                      aria-label={`Hapus ${slot.label}`}
+                      className="text-[#64748B] hover:text-[#0B1120] cursor-pointer shrink-0"
+                    >
+                      <X className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                  <div className="text-[11px] font-mono text-[#64748B]">
+                    {slot.meta.rows} baris · {slot.meta.kb} KB · Siap
+                  </div>
+                </div>
+              ) : (
+                <label
+                  key={slot.key}
+                  className="block border border-dashed border-[#0B1120]/20 rounded-lg p-3 bg-[#FCFCFA] cursor-pointer hover:border-[#059669] transition-colors"
+                >
+                  <div className="flex items-center gap-2 text-xs font-medium text-[#0B1120]">
+                    <FileSpreadsheet className="w-4 h-4 text-[#059669] shrink-0" />
+                    <span>{slot.label}</span>
+                  </div>
+                  <div className="text-[11px] text-[#64748B] mt-1">Pilih file .csv</div>
+                  <input
+                    type="file"
+                    accept=".csv,text/csv"
+                    className="hidden"
+                    onChange={(e) => readFileText(slot.key, e.target.files?.[0], slot.setter)}
+                  />
+                </label>
+              )
+            )}
 
             <button
               type="button"
               disabled={running || !posCsv}
               onClick={() => handleRunAudit(false)}
-              className="h-[46px] px-4 rounded-md bg-[#0B1120] hover:bg-[#1E293B] text-white text-xs font-semibold cursor-pointer disabled:opacity-40"
+              className="min-h-[46px] px-4 rounded-lg bg-[#0B1120] hover:bg-[#1E293B] text-white text-xs sm:text-sm font-semibold cursor-pointer disabled:opacity-40"
             >
-              Audit File CSV Saya
+              {running ? "Sedang Memproses..." : "Audit File CSV Saya"}
             </button>
           </div>
+
+          {/* Upload & Audit Progress Bar */}
+          {running && (
+            <div className="space-y-1.5 pt-1">
+              <div className="flex items-center justify-between text-xs text-[#475569]">
+                <span>{auditStage}</span>
+                <span className="font-mono font-semibold">{auditProgress}%</span>
+              </div>
+              <div className="h-2 w-full rounded-full bg-[#F1F5F9] overflow-hidden">
+                <div
+                  className="h-full bg-[#059669] transition-all duration-300"
+                  style={{ width: `${auditProgress}%` }}
+                />
+              </div>
+            </div>
+          )}
+
+          {/* Live CSV Preview Table */}
+          {(posCsv || pjpCsv || bankCsv) && (
+            <div className="pt-2 border-t border-[#0B1120]/8 space-y-2.5">
+              <div className="text-xs font-semibold text-[#0B1120]">
+                Preview Data CSV Terunggah (2 Baris Pertama)
+              </div>
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
+                {[
+                  { label: "POS", csv: posCsv },
+                  { label: "Multi-PJP", csv: pjpCsv },
+                  { label: "Mutasi Bank", csv: bankCsv },
+                ]
+                  .filter((x) => x.csv)
+                  .map((x) => {
+                    const rows = getCsvPreview(x.csv);
+                    return (
+                      <div
+                        key={x.label}
+                        className="rounded-lg border border-[#0B1120]/10 bg-[#FCFCFA] overflow-x-auto"
+                      >
+                        <div className="px-3 py-1.5 border-b border-[#0B1120]/8 text-[11px] font-semibold text-[#475569]">
+                          Preview {x.label}
+                        </div>
+                        <table className="w-full text-left text-[11px] font-mono">
+                          <tbody>
+                            {rows.map((cols, idx) => (
+                              <tr
+                                key={idx}
+                                className={
+                                  idx === 0
+                                    ? "bg-white text-[#64748B] border-b border-[#0B1120]/8"
+                                    : "border-b border-[#0B1120]/5 last:border-0 text-[#0B1120]"
+                                }
+                              >
+                                {cols.slice(0, 4).map((cell, cIdx) => (
+                                  <td key={cIdx} className="px-2.5 py-1.5 truncate max-w-[110px]">
+                                    {cell}
+                                  </td>
+                                ))}
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    );
+                  })}
+              </div>
+            </div>
+          )}
         </section>
 
         {/* Results Workspace */}

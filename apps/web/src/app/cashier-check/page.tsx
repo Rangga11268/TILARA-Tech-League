@@ -34,6 +34,8 @@ export default function CashierCheckPage() {
   const [pjpManual, setPjpManual] = useState("GoPay");
 
   const [checking, setChecking] = useState(false);
+  const [uploadProgress, setUploadProgress] = useState(0);
+  const [uploadStage, setUploadStage] = useState("");
   const [latestResult, setLatestResult] = useState<CashierCheckRecord | null>(null);
   const [history, setHistory] = useState<CashierCheckRecord[]>([]);
   const [historyFilter, setHistoryFilter] = useState<"ALL" | "VALID" | "FLAGGED">("ALL");
@@ -83,7 +85,23 @@ export default function CashierCheckPage() {
   async function handleSubmitForm(e: React.FormEvent) {
     e.preventDefault();
     setChecking(true);
+    setUploadProgress(25);
+    setUploadStage(
+      selectedFile
+        ? "Mengunggah foto bukti bayar..."
+        : "Mengirim data RRN ke server..."
+    );
     setError(null);
+
+    const t1 = setTimeout(() => {
+      setUploadProgress(65);
+      setUploadStage(
+        selectedFile
+          ? "Membaca RRN & nominal via Gemini Vision..."
+          : "Mencocokkan RRN ke ledger PJP..."
+      );
+    }, 350);
+
     try {
       let res: Response;
       if (selectedFile) {
@@ -107,16 +125,20 @@ export default function CashierCheckPage() {
         });
       }
 
+      setUploadProgress(90);
+      setUploadStage("Memverifikasi ke PostgreSQL...");
       const json = await res.json();
       if (!res.ok) throw new Error(json.error || "Gagal memverifikasi struk");
       setLatestResult(json.check);
       if (selectedFile && previewUrl) {
         setCheckedPreviewUrl(previewUrl);
       }
+      setUploadProgress(100);
       await loadHistory(merchantSlug);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Terjadi kesalahan");
     } finally {
+      clearTimeout(t1);
       setChecking(false);
     }
   }
@@ -266,9 +288,12 @@ export default function CashierCheckPage() {
                     </button>
                   </div>
                   <div className="flex items-center justify-between text-xs text-[#475569] px-1">
-                    <span className="truncate font-medium text-[#0B1120]">{selectedFile.name}</span>
+                    <span className="inline-flex items-center gap-1.5 truncate font-medium text-[#0B1120]">
+                      <span className="w-2 h-2 rounded-full bg-[#059669] shrink-0" />
+                      {selectedFile.name}
+                    </span>
                     <span className="font-mono shrink-0 ml-2">
-                      {(selectedFile.size / 1024).toFixed(0)} KB
+                      {(selectedFile.size / 1024).toFixed(0)} KB · Siap
                     </span>
                   </div>
                 </div>
@@ -349,6 +374,21 @@ export default function CashierCheckPage() {
             >
               {checking ? "Memverifikasi ke Ledger PJP..." : "Verifikasi Bukti Bayar Sekarang"}
             </button>
+
+            {checking && (
+              <div className="space-y-1.5">
+                <div className="flex items-center justify-between text-xs text-[#475569]">
+                  <span>{uploadStage}</span>
+                  <span className="font-mono font-semibold">{uploadProgress}%</span>
+                </div>
+                <div className="h-2 w-full rounded-full bg-[#F1F5F9] overflow-hidden">
+                  <div
+                    className="h-full bg-[#059669] transition-all duration-300"
+                    style={{ width: `${uploadProgress}%` }}
+                  />
+                </div>
+              </div>
+            )}
           </form>
 
           {/* 3 Quick Test Presets */}
