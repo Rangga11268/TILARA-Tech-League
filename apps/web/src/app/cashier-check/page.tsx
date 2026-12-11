@@ -14,6 +14,13 @@ import { WorkspaceShell } from "@/components/WorkspaceShell";
 const formatRp = (n: number | null) =>
   n === null ? "-" : "Rp " + Math.round(n).toLocaleString("id-ID");
 
+const VERDICT_LABEL: Record<string, string> = {
+  VALID_MATCHED: "Cocok & Lunas",
+  FAKE_RECEIPT_NO_RRN: "RRN Tidak Ditemukan",
+  AMOUNT_MISMATCH: "Nominal Tidak Cocok",
+  UNREADABLE_IMAGE: "Foto Tidak Terbaca",
+};
+
 export default function CashierCheckPage() {
   const [merchantSlug, setMerchantSlug] = useState("kedai-kopi-dramaga");
   const [cashierName, setCashierName] = useState("Dimas (Kasir 2)");
@@ -369,7 +376,7 @@ export default function CashierCheckPage() {
                         : "TAHAN BARANG: BUKTI BAYAR TIDAK VALID"}
                     </div>
                     <div className="text-xs font-mono text-[#475569] mt-0.5">
-                      Verdict: {latestResult.verdict} • Meja: {latestResult.cashier_name}
+                      Status: {VERDICT_LABEL[latestResult.verdict] ?? latestResult.verdict} • Meja: {latestResult.cashier_name}
                     </div>
                   </div>
                 </div>
@@ -451,7 +458,7 @@ export default function CashierCheckPage() {
                       <tr key={c.id}>
                         <td className="px-4 py-2.5 font-medium">{c.cashier_name}</td>
                         <td className="px-4 py-2.5 font-mono text-[11px]">
-                          {c.extracted_rrn ?? "NO-RRN"}{" "}
+                          {c.extracted_rrn ?? "Tanpa RRN"}{" "}
                           <span className="text-[#64748B]">({c.extracted_pjp ?? "-"})</span>
                         </td>
                         <td className="px-4 py-2.5 text-right font-mono tabular-nums">
@@ -459,13 +466,13 @@ export default function CashierCheckPage() {
                         </td>
                         <td className="px-4 py-2.5">
                           <span
-                            className={`px-2 py-0.5 rounded text-[10px] font-semibold ${
+                            className={`px-2 py-0.5 rounded text-[11px] font-semibold ${
                               c.verdict === "VALID_MATCHED"
                                 ? "bg-[#ECFDF5] text-[#065F46]"
                                 : "bg-[#FEF2F2] text-[#991B1B]"
                             }`}
                           >
-                            {c.verdict}
+                            {VERDICT_LABEL[c.verdict] ?? c.verdict}
                           </span>
                         </td>
                       </tr>

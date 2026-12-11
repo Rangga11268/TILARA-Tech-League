@@ -508,9 +508,9 @@ export default function DashboardPage() {
                 {(
                   [
                     ["ALL", "Semua"],
-                    ["PENDING_APPROVAL", "Pending"],
+                    ["PENDING_APPROVAL", "Menunggu"],
                     ["SHORTFALL", "Ada Selisih"],
-                    ["APPROVED", "Approved"],
+                    ["APPROVED", "Disetujui"],
                   ] as const
                 ).map(([key, label]) => (
                   <button
@@ -562,7 +562,7 @@ export default function DashboardPage() {
                                 : "bg-[#FFFBEB] text-[#92400E]"
                             }`}
                           >
-                            {s.status}
+                            {s.status === "APPROVED" ? "Disetujui" : "Menunggu Persetujuan"}
                           </span>
                         </td>
                         <td className="px-5 py-3.5 text-right">
