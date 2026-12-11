@@ -553,13 +553,12 @@ export default function CashierCheckPage() {
                           {formatRp(c.extracted_amount_idr)}
                         </td>
                         <td className="px-5 py-3">
-                          <span
-                            className={`px-2.5 py-0.5 rounded text-xs font-semibold ${
-                              c.verdict === "VALID_MATCHED"
-                                ? "bg-[#ECFDF5] text-[#065F46]"
-                                : "bg-[#FEF2F2] text-[#991B1B]"
-                            }`}
-                          >
+                          <span className="inline-flex items-center gap-2 text-xs font-medium text-[#0B1120]">
+                            <span
+                              className={`w-2 h-2 rounded-full shrink-0 ${
+                                c.verdict === "VALID_MATCHED" ? "bg-[#059669]" : "bg-[#DC2626]"
+                              }`}
+                            />
                             {VERDICT_LABEL[c.verdict] ?? c.verdict}
                           </span>
                         </td>

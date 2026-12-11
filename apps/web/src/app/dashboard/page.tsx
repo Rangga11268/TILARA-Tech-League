@@ -469,8 +469,8 @@ export default function DashboardPage() {
                           </span>
                           <span>{row.provider}</span>
                           {row.anomalies > 0 && (
-                            <span className="px-2 py-0.5 rounded bg-[#FEF2F2] text-[#991B1B] text-xs font-medium">
-                              {row.anomalies} anomali
+                            <span className="text-xs font-medium text-[#B91C1C]">
+                              · {row.anomalies} anomali
                             </span>
                           )}
                         </span>
@@ -555,13 +555,12 @@ export default function DashboardPage() {
                           {s.total_shortfall_idr > 0 ? `-${maskRp(s.total_shortfall_idr)}` : maskRp(0)}
                         </td>
                         <td className="px-5 py-3.5">
-                          <span
-                            className={`px-2.5 py-1 rounded text-xs font-semibold ${
-                              s.status === "APPROVED"
-                                ? "bg-[#ECFDF5] text-[#065F46]"
-                                : "bg-[#FFFBEB] text-[#92400E]"
-                            }`}
-                          >
+                          <span className="inline-flex items-center gap-2 text-xs font-medium text-[#0B1120]">
+                            <span
+                              className={`w-2 h-2 rounded-full shrink-0 ${
+                                s.status === "APPROVED" ? "bg-[#059669]" : "bg-[#D97706]"
+                              }`}
+                            />
                             {s.status === "APPROVED" ? "Disetujui" : "Menunggu Persetujuan"}
                           </span>
                         </td>

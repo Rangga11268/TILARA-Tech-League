@@ -227,7 +227,8 @@ export default function DisputesPage() {
                             </div>
                           </td>
                           <td className="px-5 py-3.5">
-                            <span className="px-2.5 py-1 rounded bg-[#FEF2F2] text-[#991B1B] text-xs font-semibold">
+                            <span className="inline-flex items-center gap-2 text-xs font-medium text-[#0B1120]">
+                              <span className="w-2 h-2 rounded-full bg-[#DC2626] shrink-0" />
                               {getTypeLabel(d.dispute_type)}
                             </span>
                           </td>
