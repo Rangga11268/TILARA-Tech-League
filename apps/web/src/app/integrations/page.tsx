@@ -120,8 +120,8 @@ export default function IntegrationsPage() {
           <div className="bg-white border border-[#0B1120]/8 rounded-xl p-6 space-y-4 flex flex-col justify-between">
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <span className="font-mono text-[11px] uppercase tracking-wider text-[#64748B]">
-                  JALUR 1 · POS KASIR
+                <span className="text-xs font-medium text-[#64748B]">
+                  Jalur 1 · POS Kasir
                 </span>
                 <span className="px-2.5 py-0.5 rounded-full bg-[#ECFDF5] text-[#065F46] text-xs font-semibold">
                   Webhook + CSV Aktif
@@ -150,8 +150,8 @@ export default function IntegrationsPage() {
           <div className="bg-white border border-[#0B1120]/8 rounded-xl p-6 space-y-4 flex flex-col justify-between">
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <span className="font-mono text-[11px] uppercase tracking-wider text-[#64748B]">
-                  JALUR 2 · QRIS / PJP
+                <span className="text-xs font-medium text-[#64748B]">
+                  Jalur 2 · QRIS / PJP
                 </span>
                 <span className="px-2.5 py-0.5 rounded-full bg-[#ECFDF5] text-[#065F46] text-xs font-semibold">
                   Webhook + Email
@@ -188,8 +188,8 @@ export default function IntegrationsPage() {
           <div className="bg-white border border-[#0B1120]/8 rounded-xl p-6 space-y-4 flex flex-col justify-between">
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <span className="font-mono text-[11px] uppercase tracking-wider text-[#64748B]">
-                  JALUR 3 · MUTASI BANK
+                <span className="text-xs font-medium text-[#64748B]">
+                  Jalur 3 · Mutasi Bank
                 </span>
                 <span className="px-2.5 py-0.5 rounded-full bg-[#FFFBEB] text-[#92400E] text-xs font-semibold">
                   Simulasi Sandbox

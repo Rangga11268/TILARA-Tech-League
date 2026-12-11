@@ -11,7 +11,7 @@ import type { CashierCheckRecord } from "../../../../../packages/shared/src";
 import { WorkspaceShell } from "@/components/WorkspaceShell";
 
 const formatRp = (n: number | null) =>
-  n === null ? "—" : "Rp " + Math.round(n).toLocaleString("id-ID");
+  n === null ? "-" : "Rp " + Math.round(n).toLocaleString("id-ID");
 
 export default function CashierCheckPage() {
   const [merchantSlug, setMerchantSlug] = useState("kedai-kopi-dramaga");
@@ -315,8 +315,8 @@ export default function CashierCheckPage() {
                       }`}
                     >
                       {latestResult.verdict === "VALID_MATCHED"
-                        ? "TERVERIFIKASI ASLI — SERAHKAN BARANG"
-                        : "TAHAN BARANG — BUKTI BAYAR TIDAK VALID"}
+                        ? "TERVERIFIKASI ASLI: SERAHKAN BARANG"
+                        : "TAHAN BARANG: BUKTI BAYAR TIDAK VALID"}
                     </div>
                     <div className="text-xs font-mono text-[#475569] mt-0.5">
                       Verdict: {latestResult.verdict} • Meja: {latestResult.cashier_name}

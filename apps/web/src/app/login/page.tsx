@@ -77,14 +77,11 @@ export default function LoginPage() {
 
         <div className="w-full max-w-[420px] mx-auto my-10 space-y-6">
           <div className="space-y-2">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#ECFDF5] text-[#065F46] text-xs font-mono font-medium">
-              MODE DEMO AKTIF · TANPA KREDENSIAL BANK ASLI
-            </span>
             <h1 className="font-serif text-3xl sm:text-4xl text-[#0B1120] leading-tight">
               Masuk ke workspace toko Anda
             </h1>
             <p className="text-sm text-[#475569]">
-              Pantau cek struk kasir, audit 3 arah POS-PJP-Bank, dan berkas sengketa QRIS.
+              Pantau cek struk kasir, audit 3 arah POS-PJP-Bank, dan berkas sengketa QRIS dalam Mode Demo tanpa kredensial bank asli.
             </p>
           </div>
 
@@ -211,8 +208,8 @@ export default function LoginPage() {
 
       {/* Right 40%: Dark Editorial Value Panel */}
       <div className="hidden lg:flex lg:col-span-5 bg-[#070B14] text-white p-12 flex-col justify-between border-l border-white/10">
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-mono text-[#00D492] w-fit">
-          <ShieldCheck className="w-4 h-4" /> PENJAGA ARUS KAS QRIS 2 LAPIS
+        <div className="inline-flex items-center gap-2 text-xs font-medium text-[#00D492]">
+          <ShieldCheck className="w-4 h-4" /> Penjaga Arus Kas QRIS 2 Lapis
         </div>
 
         <div className="space-y-6 max-w-md">
@@ -236,8 +233,8 @@ export default function LoginPage() {
         </div>
 
         <div className="p-5 rounded-xl bg-[#0F172A] border border-white/10 space-y-1.5">
-          <div className="font-mono text-[11px] uppercase tracking-wider text-[#00D492]">
-            Akses Evaluasi Terbuka
+          <div className="text-xs font-semibold text-[#00D492]">
+            Akses evaluasi terbuka
           </div>
           <p className="text-xs text-white/70 leading-relaxed">
             Seluruh fitur inti (Dashboard, Cek Struk Kasir, Audit CSV, Webhook, dan PDF Sengketa) bisa diuji langsung tanpa registrasi berbayar.

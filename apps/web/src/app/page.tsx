@@ -61,19 +61,7 @@ const CAPABILITY_MATRIX = [
 export default function LandingPage() {
   return (
     <div className="min-h-screen bg-[#FCFCFA] text-[#0B1120]">
-      {/* ==================== 1. STICKY HEADER + LIVE TELEMETRY STRIP ==================== */}
-      <div className="bg-[#070B14] border-b border-white/10 text-white/80 text-xs py-2 px-6">
-        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-          <span className="font-mono">
-            STATUS SISTEM: <strong className="text-[#00D492]">AKTIF</strong> • Aturan MDR BI 1 Okt 2026 Terpasang
-          </span>
-          <span className="hidden sm:inline font-mono">
-            Tech League GDGoC IPB 2026/2027 • Tim makan kripik asik
-          </span>
-        </div>
-      </div>
-
-      {/* ==================== 2. ATMOSPHERIC EDITORIAL HERO + INTERACTIVE 3D FRAME ==================== */}
+      {/* ==================== 1. ATMOSPHERIC EDITORIAL HERO + INTERACTIVE 3D FRAME ==================== */}
       <section className="tilara-hero-atmosphere text-white relative overflow-hidden">
         <Hero3DBackdropCanvas />
         <header className="relative z-10 max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
@@ -280,9 +268,6 @@ export default function LandingPage() {
           {/* Unified Dark CTA Panel */}
           <div className="rounded-2xl bg-[#0F172A] border border-white/10 p-7 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="space-y-2.5 max-w-2xl">
-              <div className="font-mono text-[11px] uppercase tracking-wider text-[#00D492]">
-                TILARA QRIS · PENJAGA 2 LAPIS
-              </div>
               <h3 className="font-serif text-3xl sm:text-4xl leading-tight">
                 Jaga arus kas QRIS. Ambil keputusan dengan yakin.
               </h3>

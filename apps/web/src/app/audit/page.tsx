@@ -440,7 +440,7 @@ export default function AuditShiftPage() {
                           className="mt-0.5 rounded"
                         />
                         <span>
-                          <strong className="font-mono">{a.order_code}</strong> ({a.pjp_provider}) &mdash;{" "}
+                          <strong className="font-mono">{a.order_code}</strong> ({a.pjp_provider}):{" "}
                           {STATUS_BADGE[a.status].label}{" "}
                           <span className="font-mono text-[#B91C1C]">
                             ({formatRp(a.status === "MDR_OVERCHARGE" ? a.mdr_variance_idr : a.shortfall_idr)})

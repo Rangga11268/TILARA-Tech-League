@@ -107,7 +107,7 @@ export async function POST(req: NextRequest) {
         "Nomor referensi (RRN) dan nominal tidak terbaca dari bukti bayar. Minta pembeli memperlihatkan detail transaksi asli di aplikasi bank/e-wallet.";
     } else if (!matchedPjp) {
       verdict = "FAKE_RECEIPT_NO_RRN";
-      explanation = `Kode RRN "${rrnInput ?? "TIDAK ADA"}" TIDAK ditemukan di catatan masuk PJP ${merchant.name}. TAHAN BARANG — indikasi kuat struk editan AI atau uang masuk ke rekening stiker palsu.`;
+      explanation = `Kode RRN "${rrnInput ?? "TIDAK ADA"}" TIDAK ditemukan di catatan masuk PJP ${merchant.name}. TAHAN BARANG: indikasi kuat struk editan AI atau uang masuk ke rekening stiker palsu.`;
     } else if (amountInput !== null && matchedPjp.gross_amount_idr !== amountInput) {
       verdict = "AMOUNT_MISMATCH";
       explanation = `RRN ${matchedPjp.rrn} ditemukan di ${matchedPjp.pjp_provider}, tetapi nominal masuk asli hanya Rp ${matchedPjp.gross_amount_idr.toLocaleString("id-ID")} (berbeda dengan bukti Rp ${amountInput.toLocaleString("id-ID")}). TAHAN BARANG.`;

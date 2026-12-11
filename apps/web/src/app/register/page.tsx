@@ -65,14 +65,11 @@ export default function RegisterPage() {
       <div className="max-w-5xl w-full mx-auto my-8 bg-white border border-[#0B1120]/10 rounded-2xl shadow-sm overflow-hidden grid grid-cols-1 lg:grid-cols-12">
         <div className="lg:col-span-7 p-7 sm:p-10 space-y-6">
           <div className="space-y-1.5">
-            <div className="font-mono text-[11px] uppercase tracking-wider text-[#059669]">
-              PENDAFTARAN MERCHANT DEMO · 30 DETIK
-            </div>
             <h1 className="font-serif text-3xl text-[#0B1120]">
               Buat akun toko TILARA QRIS
             </h1>
             <p className="text-sm text-[#475569]">
-              Mulai di Mode Sandbox tanpa dokumen KYB terlebih dahulu.
+              Pendaftaran merchant Mode Sandbox dalam 30 detik, tanpa dokumen KYB terlebih dahulu.
             </p>
           </div>
 
@@ -208,9 +205,6 @@ export default function RegisterPage() {
         {/* Right Column: Trust & Value Proof */}
         <div className="lg:col-span-5 bg-[#070B14] text-white p-7 sm:p-10 flex flex-col justify-between space-y-8">
           <div className="space-y-5">
-            <div className="font-mono text-[11px] uppercase tracking-wider text-[#00D492]">
-              KENAPA TILARA QRIS
-            </div>
             <h2 className="font-serif text-2xl sm:text-3xl leading-snug">
               Siap dipakai dalam hitungan menit, dari kasir hingga tutup shift.
             </h2>

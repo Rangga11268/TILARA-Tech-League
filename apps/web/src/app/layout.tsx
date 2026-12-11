@@ -32,7 +32,7 @@ const pixelifySans = Pixelify_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "TILARA QRIS — Penjaga 2 Lapis & Audit 3 Arah QRIS UMKM",
+  title: "TILARA QRIS | Penjaga 2 Lapis & Audit 3 Arah QRIS UMKM",
   description:
     "Agen AI penjaga arus kas QRIS 2 lapis untuk UMKM Indonesia: cek cepat struk di depan kasir, rekonsiliasi 3 arah POS–PJP–Bank, audit MDR BI 1 Okt 2026, dan surat sengketa PDF siap kirim.",
 };

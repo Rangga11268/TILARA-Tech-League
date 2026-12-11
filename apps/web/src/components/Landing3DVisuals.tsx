@@ -270,7 +270,7 @@ export function Vault3DSculpture() {
 
       {/* Inner Tilted Glass Vault Core */}
       <div
-        className="absolute w-32 h-32 rounded-2xl border border-[#00D492]/40 bg-gradient-to-br from-[#0F2924]/90 via-[#0B1120]/95 to-[#064E3B]/80 shadow-[0_24px_60px_rgba(0,212,146,0.22)] flex flex-col items-center justify-center gap-1.5 backdrop-blur-md"
+        className="absolute w-32 h-32 rounded-2xl border border-[#00D492]/35 bg-[#0F172A] shadow-xl flex flex-col items-center justify-center gap-1.5"
         style={{
           transform: "rotateX(16deg) rotateY(-18deg)",
         }}

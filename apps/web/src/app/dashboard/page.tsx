@@ -180,7 +180,7 @@ export default function DashboardPage() {
               <AlertTriangle className="w-5 h-5 text-[#B91C1C] shrink-0 mt-0.5" />
               <div className="text-sm">
                 <div className="font-semibold text-[#991B1B]">
-                  Peringatan Dini Quishing — {data.activeQuishingAlert.cashier_name}
+                  Peringatan Dini Quishing ({data.activeQuishingAlert.cashier_name})
                 </div>
                 <p className="text-[#7F1D1D] mt-1">
                   {data.activeQuishingAlert.consecutive_unmatched} bukti bayar beruntun tidak
@@ -216,7 +216,7 @@ export default function DashboardPage() {
               </span>
             </div>
             <div className="text-2xl sm:text-[28px] font-semibold font-mono tabular-nums mt-2 text-[#0B1120]">
-              {latest ? maskRp(latest.total_pos_idr) : maskRp(0)}
+              {loading && !data ? "..." : latest ? maskRp(latest.total_pos_idr) : maskRp(0)}
             </div>
             <div className="text-xs text-[#64748B] mt-2">
               {latest ? `Shift ${latest.shift_date}` : "Belum ada audit shift"}
@@ -239,7 +239,7 @@ export default function DashboardPage() {
               </span>
             </div>
             <div className="text-2xl sm:text-[28px] font-semibold font-mono tabular-nums text-[#059669] mt-2">
-              {latest ? maskRp(latest.total_bank_settled_idr) : maskRp(0)}
+              {loading && !data ? "..." : latest ? maskRp(latest.total_bank_settled_idr) : maskRp(0)}
             </div>
             <div className="text-xs text-[#64748B] mt-2">
               {data?.merchant.bank_name ?? "BCA"} {data?.merchant.bank_account_masked ?? ""}
@@ -266,7 +266,7 @@ export default function DashboardPage() {
                 (latest?.total_shortfall_idr ?? 0) > 0 ? "text-[#B91C1C]" : "text-[#0B1120]"
               }`}
             >
-              {latest ? maskRp(latest.total_shortfall_idr) : maskRp(0)}
+              {loading && !data ? "..." : latest ? maskRp(latest.total_shortfall_idr) : maskRp(0)}
             </div>
             <div className="text-xs text-[#64748B] mt-2">
               {latest ? `${latest.anomaly_count} anomali terdeteksi` : "0 anomali"}
